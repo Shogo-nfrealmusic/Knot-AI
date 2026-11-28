@@ -33,6 +33,7 @@ import type { VibeDemoKind } from "@/app/free/vibe/VibeDemos";
 import type { CodesDemoKind } from "@/app/free/codes/CodesDemos";
 import type { LearnDemoKind } from "@/app/free/learn/LearnDemos";
 import type { ConnectDemoKind } from "@/app/free/connect/ConnectDemos";
+import type { DuelDemoKind } from "@/app/free/duel/DuelDemos";
 
 export type ToolIcon =
   | "palette"
@@ -211,6 +212,8 @@ export type DropChapter = {
   learn?: LearnDemoKind;
   /** a live figure drawn for /free/81 (src/app/free/connect) */
   connect?: ConnectDemoKind;
+  /** a live figure drawn for /free/86 (src/app/free/duel) */
+  duel?: DuelDemoKind;
 };
 
 export type DropAbout = {
@@ -478,7 +481,193 @@ const CN_POSTHOG = "https://github.com/PostHog/posthog/tree/master/services/mcp"
 const CN_PLAYWRIGHT = "https://github.com/microsoft/playwright-mcp";
 const CN_COMPOSIO = "https://github.com/ComposioHQ/composio";
 
+// free/86: the Duel skill (README.md, skills/duel/SKILL.md, references/protocol.md, examples/pricing.packet.json and scripts/duel.py read on Nov 29, 2026).
+// The same address, install and usage lines as src/app/free/duel/data.ts; src/app/free/duel/data.test.mjs keeps them equal.
+const DUEL_REPO = "https://github.com/Jakeschincariol/duel-skill";
+const DUEL_AUTHOR = "https://github.com/Jakeschincariol";
+const DUEL_PRICING = "https://openai.com/api/pricing/";
+const DUEL_DATA = "https://platform.openai.com/docs/guides/your-data";
+
 const drops: FreeDrop[] = [
+  {
+    number: 86,
+    slug: "86-duel-skill",
+    title: "The Duel skill: make Claude defend its answer against an OpenAI model",
+    description:
+      "A free, MIT Claude Code skill by Jake Schincariol. Claude answers, an OpenAI model critiques it, and Claude defends or revises, for up to three rounds. You get the revised answer and a claim ledger. The skill is free; the critic runs through the OpenAI API and is billed per use. What it costs, how to set it up, and the README's example as a round stepper.",
+    date: "2026-11-29",
+    keyword: "FACE OFF",
+    kind: "setup guide",
+    tools: [
+      {
+        name: "The Duel skill",
+        what: "Claude defends its answer against an OpenAI critic for up to three rounds, then returns the revised answer and a claim ledger. Free, MIT. The critic calls are billed by the OpenAI API.",
+        href: DUEL_REPO,
+        icon: "council",
+      },
+    ],
+    about: {
+      intro: [
+        "The Duel skill, also called Face Off, is a free, MIT-licensed Claude Code skill made by ",
+        { text: "Jake Schincariol", href: DUEL_AUTHOR },
+        ". Claude answers, an OpenAI model critiques it, and Claude defends what holds up and revises what does not. Cost first: the skill is free, but the critic runs through the OpenAI API and is billed per use. A normal run makes up to three critic calls, ",
+        { code: "--quick" },
+        " makes one. “ChatGPT” is only the friendly name: it is not your ChatGPT app or subscription. ",
+        { text: "Open the repo", href: DUEL_REPO },
+        ". Read from the repo on 2026-11-29.",
+      ],
+      chaptersLabel: "The guide",
+      chapters: [
+        {
+          title: "How a duel runs",
+          text: [
+            "Claude prepares a packet with the task, its answer and its claims. The OpenAI critic challenges it. Claude defends or revises. That repeats for up to three rounds, and you get the revised answer and a claim ledger. The stepper below walks the README's own example packet, the $500 to $700 coaching price question with its three claims C1 to C3. It is an illustrative example from the README, not a live duel, so the critic's reply and each claim's final status are left for a real run.",
+          ],
+          bullets: [
+            "Claude Code is the defender and writes the final synthesis. There is no neutral judge and no guarantee the resulting answer is correct.",
+            "Debate is a way to surface weaknesses. In the README's words, it is not independent verification of every fact.",
+          ],
+          duel: "stepper",
+        },
+        {
+          title: "What it costs",
+          text: [
+            [
+              "The skill is free under the MIT license. Claude Code usage and ",
+              { text: "OpenAI API usage", href: DUEL_PRICING },
+              " are billed under their respective plans. The normal run makes up to three critic calls; ",
+              { code: "--quick" },
+              " makes one. Actual cost depends on the model and the amount of text sent and returned.",
+            ],
+          ],
+          bullets: [
+            "“ChatGPT” is only the friendly name. The critic runs through the OpenAI API, not your ChatGPT app or subscription, so a ChatGPT plan does not cover it.",
+            "No Anthropic API key is needed: the current Claude Code session is the defender.",
+            [
+              "Each call has a default output budget of 8,192 tokens and no automatic retries. A token cap is not a dollar budget. ",
+              { code: "--manual" },
+              " makes no API call at all.",
+            ],
+          ],
+          duel: "cost",
+        },
+        {
+          title: "Set it up",
+          text: [
+            "Requires Claude Code and Python 3.9 or newer. The helper uses Python's standard library, so there is nothing to pip install. Pick one of the README's three ways.",
+          ],
+          bullets: [
+            [
+              "For a project-only install, copy ",
+              { code: "skills/duel" },
+              " into that project's ",
+              { code: ".claude/skills/" },
+              " instead.",
+            ],
+            [
+              "Plugin installs use ",
+              { code: "/duel-skill:duel" },
+              ". The copied skill uses ",
+              { code: "/duel" },
+              ".",
+            ],
+          ],
+          code: [
+            {
+              label: "Paste this into Claude Code",
+              body: "https://github.com/Jakeschincariol/duel-skill\n\nInstall this skill, then confirm /duel is available. Do not run a paid duel yet.",
+            },
+            {
+              label: "Or install manually",
+              body: "git clone https://github.com/Jakeschincariol/duel-skill.git\nmkdir -p ~/.claude/skills\ncp -R duel-skill/skills/duel ~/.claude/skills/duel",
+            },
+          ],
+          commands: ["/plugin marketplace add Jakeschincariol/duel-skill", "/plugin install duel-skill@duel-skill"],
+        },
+        {
+          title: "Connect the critic",
+          text: [
+            [
+              "Set ",
+              { code: "OPENAI_API_KEY" },
+              " yourself, through your own secret manager or shell setup, in the environment that launches Claude Code. Never paste it into chat or put it in the repository.",
+            ],
+            [
+              "The default critic is ",
+              { code: "gpt-6-astra" },
+              ". Set ",
+              { code: "DUEL_OPENAI_MODEL" },
+              " to use a different Responses API model available to your account, or pass ",
+              { code: "--model" },
+              " to ",
+              { code: "/duel" },
+              ".",
+            ],
+          ],
+          bullets: [
+            [
+              "No API key? Use ",
+              { code: "--manual" },
+              ": have an external model critique the prepared packet yourself, then paste its actual response back into Claude. The skill labels this manual mode and cannot invent an external model's participation.",
+            ],
+          ],
+        },
+        {
+          title: "Use it",
+          text: [
+            [
+              "Say “Duel this with ChatGPT” or run ",
+              { code: "/duel" },
+              ". On its own, ",
+              { code: "/duel" },
+              " uses the answer you want challenged and its original task. With a new task, Claude first writes an answer. Three rounds is the default; ",
+              { code: "--quick" },
+              " selects one, and ",
+              { code: "--rounds" },
+              " accepts 1, 2, or 3. A run can end early if the critique adds nothing substantive.",
+            ],
+          ],
+          commands: [
+            "/duel",
+            "/duel --quick",
+            "/duel --manual --quick",
+            "/duel --rounds 2 Should I raise my coaching price from $500 to $700?",
+            "Duel this with ChatGPT.",
+            "Face off this answer.",
+          ],
+        },
+        {
+          title: "What gets sent and saved",
+          bullets: [
+            [
+              "The helper sends only the prepared packet and its critic instructions to ",
+              { code: "https://api.openai.com/v1/responses" },
+              ". It does not upload the repository or conversation wholesale. Review the packet before using sensitive material.",
+            ],
+            [
+              "Requests use ",
+              { code: "store: false" },
+              ". That disables Responses API application-state storage; it does not promise zero retention. See ",
+              { text: "OpenAI's API data controls", href: DUEL_DATA },
+              ".",
+            ],
+            "The critic receives no tools. Each call makes one request, with an input limit of 128 KiB (and 100,000 text characters).",
+            [
+              "Local run records live under ",
+              { code: ".duel/" },
+              ". Keep real run packets and responses out of commits.",
+            ],
+          ],
+        },
+      ],
+      notes: [
+        "Every install line, usage line and quoted claim on this page is copied from the repo's README.md, skills/duel/SKILL.md, references/protocol.md and examples/pricing.packet.json (MIT), read on 2026-11-29. Check the repo for changes before you install.",
+        "The stepper is drawn for this page. It does not call OpenAI, and it never shows a critic's reply or a claim's status, because the example packet is illustrative offline input, not a live duel or a model verdict.",
+        "Claude is Anthropic's product; ChatGPT and the OpenAI API are OpenAI's. This page is not affiliated with the repo's author, Anthropic or OpenAI.",
+        ["Source: ", { text: "github.com/Jakeschincariol/duel-skill", href: DUEL_REPO }, " · made by ", { text: "Jake Schincariol", href: DUEL_AUTHOR }],
+      ],
+    },
+  },
   {
     number: 82,
     slug: "82-learn-anything-codes",

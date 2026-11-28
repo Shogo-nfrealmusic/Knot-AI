@@ -25,11 +25,12 @@ test("copy all holds all ten prompts", () => {
   assert.equal(codeFor("socrates").n, 9);
 });
 
-test("/free/82 opens this page with the reel's keyword, first in the list", () => {
+test("/free/82 opens this page with the reel's keyword, before 81 in the list", () => {
   const drop = getDropByNumber("82");
   assert.equal(drop?.slug, SLUG);
   assert.equal(drop?.keyword, "LEARN");
-  assert.equal(getDrops()[0].number, 82);
+  const order = getDrops().map((d) => d.number);
+  assert.ok(order.indexOf(82) < order.indexOf(81));
 });
 
 test("the figures sit on their chapters, in order", () => {
