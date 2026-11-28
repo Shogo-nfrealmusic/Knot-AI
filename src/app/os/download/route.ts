@@ -14,7 +14,9 @@ export async function GET(request: Request) {
   const source = process.env.OS_KIT_URL;
   if (!source) return NextResponse.json({ error: "Download isn't set up yet. Reply to your receipt email and I'll send the files." }, { status: 503 });
 
-  const file = await fetch(source, { cache: "no-store" });
+  // A private Vercel Blob needs the store's token; a public URL works without it.
+  const token = process.env.BLOB_READ_WRITE_TOKEN;
+  const file = await fetch(source, { cache: "no-store", headers: token ? { Authorization: `Bearer ${token}` } : undefined });
   if (!file.ok || !file.body) {
     console.error(`Copilot OS kit fetch failed: ${file.status}`);
     return NextResponse.json({ error: "Download failed. Try again in a minute." }, { status: 502 });
