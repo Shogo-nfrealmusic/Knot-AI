@@ -103,11 +103,13 @@ test("the figure sends the call, the tool works, the answer comes back, in that 
   assert.ok(TOTAL_MS <= 5000);
 });
 
-test("/free/81 opens this page with the reel's keyword, first in the list", () => {
+test("/free/81 opens this page with the reel's keyword, listed before 80", () => {
   const drop = getDropByNumber("81");
   assert.equal(drop?.slug, SLUG);
   assert.equal(drop?.keyword, "CONNECT");
-  assert.equal(getDrops()[0].number, 81);
+  // newest first: 81 is listed before 80 (it was first until /free/82 went on top)
+  const order = getDrops().map((d) => d.number);
+  assert.ok(order.indexOf(81) < order.indexOf(80));
   assert.deepEqual(
     drop?.tools.map((t) => [t.name, t.href]),
     CONNECTORS.map((c) => [c.name, c.href]),
