@@ -82,8 +82,8 @@ test("four parts, in order, use all five tools exactly once", () => {
     [1, 2, 3, 4],
   );
   assert.deepEqual(
-    PARTS.flatMap((p) => p.tools),
-    ["taste", "emil", "impeccable", "figma", "playwright"],
+    PARTS.map((p) => p.tools),
+    [["taste"], ["emil", "impeccable"], ["figma"], ["playwright"]],
   );
   for (const p of PARTS) assert.ok(p.title && p.why, `part ${p.n}`);
 });
@@ -169,6 +169,12 @@ test("/free/87 opens this page with the reel's keyword, first in the list", () =
     getDrop(SLUG)?.tools.map((t) => t.href),
     TOOLS.map((t) => t.href),
   );
+});
+
+test("the chapters follow the reel: Taste Skill alone, then Emil's skills with Impeccable", () => {
+  const titles = (getDrop(SLUG)?.about?.chapters ?? []).map((c) => c.title);
+  assert.ok(titles.includes("#1 Give it taste: Taste Skill"));
+  assert.ok(titles.includes("#2 Give it the words: Emil Kowalski's skills and Impeccable"));
 });
 
 test("the two figures sit on the first two chapters: the setup, then without / with", () => {

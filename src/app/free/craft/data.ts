@@ -90,21 +90,21 @@ export function toolFor(id: string): Tool | undefined {
 
 export type Part = { n: 1 | 2 | 3 | 4; title: string; short: string; why: string; tools: ToolId[] };
 
-/** The four parts of the setup, in the reel's order. Part 1 is two skills that do the same job. */
+/** The four parts of the setup, exactly as the reel groups them. Part 2 is two tools used together. */
 export const PARTS: Part[] = [
   {
     n: 1,
     title: "Give it taste",
     short: "Taste",
-    why: "Left alone, Claude builds the average of every landing page it has seen. Taste skills tell it what a professional site looks like and what to avoid.",
-    tools: ["taste", "emil"],
+    why: "Left alone, Claude builds the average of every landing page it has seen. Taste Skill tells it what a professional company site looks like instead.",
+    tools: ["taste"],
   },
   {
     n: 2,
     title: "Give it the words",
     short: "Vocabulary",
-    why: "“Make it look better” is not an instruction. Named moves are: one command for spacing, one for type, one for motion, one final pass.",
-    tools: ["impeccable"],
+    why: "“Make it look better” is not an instruction. Emil Kowalski's skills teach the craft of design engineering, and Impeccable names the moves: one command for spacing, one for type, one for motion, one final pass.",
+    tools: ["emil", "impeccable"],
   },
   {
     n: 3,

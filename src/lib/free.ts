@@ -559,14 +559,14 @@ const drops: FreeDrop[] = [
     ],
     about: {
       intro: [
-        "Ask Claude for a website and you get the average landing page: centered, a soft gradient, three identical cards. This setup fixes it in four parts: give it taste, give it the words for design, give it a real design to work from, and make it look at what it built. Five free tools, each with the exact install line. Read from each source on 2026-11-29.",
+        "Ask Claude for a website and you get the average landing page: centered, a soft gradient, three identical cards. This setup fixes it in four parts: give it taste, give it the words for design, give it a real design to work from, and make it look at what it built. Five tools, each with the exact install line or setup link. Read from each source on 2026-11-29.",
       ],
       chaptersLabel: "The setup",
       chapters: [
         {
           title: "The four parts",
           text: [
-            "Pick a step to see its tools, what each one does, and the line to copy. Part 1 has two options for the same job: use either or both.",
+            "Pick a step to see its tools, what each one does, and the line to copy. Part 2 is two tools used together: Emil Kowalski's skills and Impeccable.",
           ],
           craft: "setup",
         },
@@ -582,25 +582,25 @@ const drops: FreeDrop[] = [
           craft: "compare",
         },
         {
-          title: "#1 Give it taste: Taste Skill and Emil Kowalski's skills",
+          title: "#1 Give it taste: Taste Skill",
           text: [
             [
               "In its README's words, ",
               { text: "Taste Skill", href: CRAFT_TASTE },
               " “makes coding agents build professional company websites at the figma.com and x.ai level instead of assembling a generic landing page.” Its checker renders the page in headless Chrome at 1440, 1024, 768 and 390 pixels wide. It needs Node 22 or later and Chrome, Edge or Chromium, and no API keys.",
             ],
-            [
-              { text: "Emil Kowalski's skills", href: CRAFT_EMIL },
-              " are “Skills For Designers and Engineers.”: 19 of them, with emil-design-eng as the main one, plus animate, review-animations, apple-design, break-ui, learn-taste and more. The README is blunt about why: “Agents don't have great taste”.",
-            ],
           ],
-          bullets: ["I run Emil Kowalski's skills in my own Claude Code."],
-          commands: [CRAFT_TASTE_INSTALL, ...CRAFT_TASTE_PLUGIN, CRAFT_EMIL_INSTALL],
+          commands: [CRAFT_TASTE_INSTALL, ...CRAFT_TASTE_PLUGIN],
         },
         {
-          title: "#2 Give it the words: Impeccable",
+          title: "#2 Give it the words: Emil Kowalski's skills and Impeccable",
           text: [
             [
+              { text: "Emil Kowalski's skills", href: CRAFT_EMIL },
+              " are “Skills For Designers and Engineers.”: 19 of them, with emil-design-eng as the main one, plus animate, review-animations, apple-design, break-ui, learn-taste and more. The README is blunt about why: “Agents don't have great taste”. I run Emil Kowalski's skills in my own Claude Code.",
+            ],
+            [
+              "Use them together with ",
               { text: "Impeccable", href: CRAFT_IMPECCABLE },
               " is “The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, and catch AI slop before it ships.” Install it, run ",
               { code: "/impeccable init" },
@@ -618,7 +618,7 @@ const drops: FreeDrop[] = [
               " to keep it in your chat.",
             ],
           ],
-          commands: ["npx impeccable install", "/impeccable init", "/impeccable layout", "/impeccable typeset", "/impeccable animate", "/impeccable polish"],
+          commands: [CRAFT_EMIL_INSTALL, "npx impeccable install", "/impeccable init", "/impeccable layout", "/impeccable typeset", "/impeccable animate", "/impeccable polish"],
         },
         {
           title: "#3 Give it a real design: Figma MCP",
