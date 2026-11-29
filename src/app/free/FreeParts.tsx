@@ -48,6 +48,7 @@ import { SpaceDemo } from "@/app/free/space/SpaceDemos";
 import { TvDemo } from "@/app/free/tv/TvDemos";
 import { TraderDemo } from "@/app/free/trader/TraderDemos";
 import { LinkedinDemo } from "@/app/free/linkedin/LinkedinDemos";
+import { InstagramDemo } from "@/app/free/instagram/InstagramDemos";
 import { OrbsDemo } from "@/app/free/orbs/OrbsDemos";
 import { VibeDemo } from "@/app/free/vibe/VibeDemos";
 import { CodesDemo } from "@/app/free/codes/CodesDemos";
@@ -354,6 +355,7 @@ export function DropAboutBlock({ about }: { about: DropAbout }) {
                   {chapter.tv ? <TvDemo kind={chapter.tv} /> : null}
                   {chapter.trader ? <TraderDemo kind={chapter.trader} /> : null}
                   {chapter.linkedin ? <LinkedinDemo kind={chapter.linkedin} /> : null}
+                  {chapter.instagram ? <InstagramDemo kind={chapter.instagram} /> : null}
                   {chapter.orbs ? <OrbsDemo kind={chapter.orbs} /> : null}
                   {chapter.vibe ? <VibeDemo kind={chapter.vibe} /> : null}
                   {chapter.codes ? <CodesDemo kind={chapter.codes} /> : null}

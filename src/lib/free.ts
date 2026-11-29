@@ -28,6 +28,7 @@ import type { SpaceDemoKind } from "@/app/free/space/SpaceDemos";
 import type { TvDemoKind } from "@/app/free/tv/TvDemos";
 import type { TraderDemoKind } from "@/app/free/trader/TraderDemos";
 import type { LinkedinDemoKind } from "@/app/free/linkedin/LinkedinDemos";
+import type { InstagramDemoKind } from "@/app/free/instagram/InstagramDemos";
 import type { OrbsDemoKind } from "@/app/free/orbs/OrbsDemos";
 import type { VibeDemoKind } from "@/app/free/vibe/VibeDemos";
 import type { CodesDemoKind } from "@/app/free/codes/CodesDemos";
@@ -203,6 +204,8 @@ export type DropChapter = {
   trader?: TraderDemoKind;
   /** a live figure drawn for /free/77 (src/app/free/linkedin) */
   linkedin?: LinkedinDemoKind;
+  /** a live figure drawn for /free/88 (src/app/free/instagram) */
+  instagram?: InstagramDemoKind;
   /** a live figure drawn for /free/78 (src/app/free/orbs) */
   orbs?: OrbsDemoKind;
   /** a live figure drawn for /free/79 (src/app/free/vibe) */
@@ -506,7 +509,102 @@ const CRAFT_PLAYWRIGHT_INSTALL = ["npm install -g @playwright/cli@latest", "play
 const CRAFT_PLAYWRIGHT_PROMPT =
   "Use playwright skills to test https://demo.playwright.dev/todomvc/. Take screenshots for all successful and failing scenarios.";
 
+// free/88: the Instagram agent skill (README.md, templates/voice.md, skills/ig-profile/rubric.json, skills/ig-reel/hooks.json and
+// skills/ig-viral/SKILL.md read on Nov 30, 2026). The same address as src/app/free/instagram/data.ts; its data.test.mjs keeps them equal.
+const INSTAGRAM_REPO = "https://github.com/Jakeschincariol/instagram-agent-skill";
+
 const drops: FreeDrop[] = [
+  {
+    number: 88,
+    slug: "88-instagram-agent",
+    title: "The Instagram agent skill: 13 free Claude skills, the install, the outlier multiple and the 100-point profile",
+    description:
+      "A free, MIT pack of 13 Claude skills by Jake Schincariol that writes your Reels off 26 hook formulas, your captions, comments and replies, plans the week, scores your profile out of 100, and finds the reels in your niche that beat their own account. It writes; you post. Install it, try the outlier multiple, tick the profile rubric, and read the fine print.",
+    date: "2026-11-30",
+    keyword: "GRAM",
+    kind: "setup guide",
+    tools: [
+      {
+        name: "The Instagram agent skill",
+        what: "13 Claude skills that run an Instagram account: Reels off 26 scored hook formulas, a viral research skill, a caption linter, comments, replies, a 100-point profile score, the week's plan and a humanizer. Free, MIT, no signup, no API key. It never posts for you.",
+        href: INSTAGRAM_REPO,
+        icon: "plug",
+      },
+    ],
+    about: {
+      intro: [
+        "The Instagram agent skill is a free, MIT-licensed pack of 13 Claude skills made by ",
+        { text: "Jake Schincariol", href: "https://opusjake.ai" },
+        ", the same author as the LinkedIn agent skill. No signup, no API key, nothing to connect: each skill writes, and you paste what it wrote. This page is the guide from the reel: what the thirteen do, the three ways to install them and the voice file they all read, the outlier multiple the viral research skill ranks by, the 100-point profile rubric, and the fine print. ",
+        { text: "Open the repo", href: INSTAGRAM_REPO },
+        ".",
+      ],
+      chaptersLabel: "The guide",
+      chapters: [
+        {
+          title: "What it is: thirteen skills",
+          text: [
+            "Each skill is a slash command with one job: Reels, the viral research, captions, carousels, stories, the profile, the week's plan, the humanizer, comments on other people's posts, the replies under yours, DMs, repurposing and a post-mortem. All of them read one file about you, voice.md. Tap a skill in the figure for the README's line on it.",
+          ],
+          bullets: [
+            "Free, MIT, no signup, no API key, nothing to connect.",
+            "/ig-reel writes three hooks from 26 formulas and scores them with hookscore.py before you film.",
+            "The skills only write. Nothing is posted to Instagram by any of them (chapter 5).",
+          ],
+          instagram: "thirteen",
+        },
+        {
+          title: "Install it, then fill in voice.md",
+          text: [
+            "The README gives three routes: paste the repo link into Claude with one line, clone it and copy the skill folders into ~/.claude/skills/, or add it as a plugin in Claude Code. Then the step it asks you not to skip: voice.md.",
+          ],
+          bullets: [
+            "Project-local instead of global: copy the same folders into your repo's .claude/skills/.",
+            "No Claude Code at all? A single SKILL.md pasted at the top of a chat runs as a mode, without the five Python tools.",
+          ],
+          instagram: "install",
+        },
+        {
+          title: "The viral research skill: the outlier multiple",
+          text: [
+            "/ig-viral does not rank reels by views. It divides a reel's views by that account's own recent median, so a small account's breakout outranks a big account's quiet day. It names the hook formula each one used and writes a swipe file the other skills read. Put two numbers into the figure to see the multiple.",
+          ],
+          bullets: [
+            "Raw views are not evidence.",
+            ["In a terminal: ", { code: "python3 swipe.py captured.tsv --out ~/.claude/instagram/swipe.md" }],
+            "It reads, it does not scrape: you collect a dozen reels per account by hand, at human speed.",
+          ],
+          instagram: "outlier",
+        },
+        {
+          title: "The 100-point profile score",
+          text: [
+            "/ig-profile scores a profile against rubric.json: twelve items adding up to 100, weighted toward the name field, the first bio line and the three pinned posts. Then it rewrites the parts that lost points, the biggest loss first. Tick the items your profile already gets full marks on to see your total and what to fix first.",
+          ],
+          bullets: ["The rubric's own note: most first-pass profiles land in the 30s and 40s."],
+          instagram: "profile",
+        },
+        {
+          title: "The fine print",
+          text: [
+            "Nothing gets posted until you say yes. These skills write. You post.",
+            "That line is the README's, and it is the design rather than a setting: posting through the official API needs a Meta developer app and app review, and browser automation breaks Instagram's Terms of Use. Every skill ends with a copy-ready block.",
+          ],
+          instagram: "fineprint",
+        },
+      ],
+      notes: [
+        "Read from the repo's README.md, templates/voice.md, skills/ig-viral/SKILL.md, skills/ig-reel/hooks.json and skills/ig-profile/rubric.json on Nov 30, 2026. The repo changes, so check it for the current steps.",
+        "This page is not affiliated with the repo's author, Anthropic or Instagram. The five figures are drawn for this page; the commands, quoted lines and rubric are the repo's own (MIT).",
+        [
+          "Source: ",
+          { text: "github.com/Jakeschincariol/instagram-agent-skill", href: INSTAGRAM_REPO },
+          " · made by ",
+          { text: "Jake Schincariol", href: "https://opusjake.ai" },
+        ],
+      ],
+    },
+  },
   {
     number: 87,
     slug: "87-website-design-setup",
