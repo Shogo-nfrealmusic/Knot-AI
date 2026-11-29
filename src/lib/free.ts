@@ -527,7 +527,7 @@ const drops: FreeDrop[] = [
       },
       {
         name: "Emil Kowalski's skills",
-        what: "19 skills for design engineering, led by emil-design-eng, with animate, review-animations, apple-design, break-ui, learn-taste and more. By Emil Kowalski (MIT).",
+        what: "20 skills for design engineering, led by emil-design-eng, with animate, review-animations, apple-design, break-ui, learn-taste and more. By Emil Kowalski (MIT).",
         href: CRAFT_EMIL,
         icon: "wand",
         install: [CRAFT_EMIL_INSTALL],
@@ -543,7 +543,7 @@ const drops: FreeDrop[] = [
       },
       {
         name: "Figma MCP",
-        what: "Figma's official MCP server. Claude reads a real design: the layout and code for a selection, a screenshot of it, and its variables and styles. Needs a Figma account.",
+        what: "Figma's official MCP server. Claude reads a real design: the layout and code for a selection, a screenshot of it, and its variables and styles. Free Figma seats get 20 tool calls a month; regular use needs a paid Dev or Full seat.",
         href: CRAFT_FIGMA,
         icon: "cube",
         cta: "Open Figma's MCP docs",
@@ -597,7 +597,7 @@ const drops: FreeDrop[] = [
           text: [
             [
               { text: "Emil Kowalski's skills", href: CRAFT_EMIL },
-              " are “Skills For Designers and Engineers.”: 19 of them, with emil-design-eng as the main one, plus animate, review-animations, apple-design, break-ui, learn-taste and more. The README is blunt about why: “Agents don't have great taste”. I run Emil Kowalski's skills in my own Claude Code.",
+              " are “Skills For Designers and Engineers”: 20 of them, with emil-design-eng as the main one, plus animate, review-animations, apple-design, break-ui, learn-taste and more. The README is blunt about why: “Agents don't have great taste”. I run Emil Kowalski's skills in my own Claude Code.",
             ],
             [
               "Use them together with ",
@@ -626,7 +626,7 @@ const drops: FreeDrop[] = [
             [
               "Instead of guessing, Claude reads the design itself through ",
               { text: "Figma's official MCP server", href: CRAFT_FIGMA },
-              ". You need a Figma account. Setup is in Figma's docs; the remote server is the one Figma recommends. Among ",
+              ". On a free (Starter, View or Collab) seat you get 20 tool calls a month; regular use needs a paid Dev or Full seat. Setup is in Figma's docs; the remote server is the one Figma recommends. Among ",
               { text: "its tools", href: CRAFT_FIGMA_TOOLS },
               ":",
             ],
@@ -653,7 +653,7 @@ const drops: FreeDrop[] = [
       notes: [
         "Every install line and quoted line on this page is copied from each project's README, or from Figma's MCP server docs, read on 2026-11-29. Check the source before you install: they change.",
         "Both figures are drawn for this page. The without / with pages are a schematic, not a screenshot of any tool's output.",
-        "Taste Skill, Emil Kowalski's skills, Impeccable and Playwright CLI are free and open source. Figma MCP needs a Figma account, and Figma's desktop server needs a paid Dev or Full seat: check Figma's docs for what your plan includes.",
+        "Taste Skill, Emil Kowalski's skills, Impeccable and Playwright CLI are free and open source. Figma MCP is not: free seats get 20 tool calls a month, paid Dev or Full seats get up to 200 a day, and the desktop server needs a paid Dev or Full seat. Limits checked in Figma's docs on 2026-11-30.",
         [
           "Sources: ",
           { text: "Leonxlnx/taste-skill", href: CRAFT_TASTE },
