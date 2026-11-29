@@ -160,11 +160,12 @@ test("the morph starts at one wireframe and ends at the other", () => {
   assert.equal(mid.x, (a[0].x + b[0].x) / 2);
 });
 
-test("/free/87 opens this page with the reel's keyword, first in the list", () => {
+test("/free/87 opens this page with the reel's keyword, listed before 86", () => {
   const drop = getDropByNumber("87");
   assert.equal(drop?.slug, SLUG);
   assert.equal(drop?.keyword, "CRAFT");
-  assert.equal(getDrops()[0].number, 87);
+  const nums = getDrops().map((d) => d.number);
+  assert.equal(nums.indexOf(87) + 1, nums.indexOf(86));
   assert.deepEqual(
     getDrop(SLUG)?.tools.map((t) => t.href),
     TOOLS.map((t) => t.href),
