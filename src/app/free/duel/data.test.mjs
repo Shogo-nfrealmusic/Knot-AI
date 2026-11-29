@@ -115,11 +115,12 @@ test("each Challenge is one billed OpenAI call, counted as the run goes", () => 
   );
 });
 
-test("/free/86 opens this page with the reel's keyword, first in the list", () => {
+test("/free/86 opens this page with the reel's keyword, before 82 in the list", () => {
   const drop = getDropByNumber("86");
   assert.equal(drop?.slug, SLUG);
   assert.equal(drop?.keyword, "FACE OFF");
-  assert.equal(getDrops()[0].number, 86);
+  const order = getDrops().map((d) => d.number);
+  assert.ok(order.indexOf(86) < order.indexOf(82));
   assert.deepEqual(getDrop(SLUG)?.tools.map((t) => t.href), [REPO]);
 });
 

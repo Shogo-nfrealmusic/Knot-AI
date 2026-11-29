@@ -54,6 +54,7 @@ import { CodesDemo } from "@/app/free/codes/CodesDemos";
 import { LearnDemo } from "@/app/free/learn/LearnDemos";
 import { ConnectDemo } from "@/app/free/connect/ConnectDemos";
 import { DuelDemo } from "@/app/free/duel/DuelDemos";
+import { CraftDemo } from "@/app/free/craft/CraftDemos";
 import { CodeBlock, CommandCopy } from "@/app/free/CodeCopy";
 import { GridPattern } from "@/app/components/ui/grid-pattern-dub";
 import {
@@ -359,6 +360,7 @@ export function DropAboutBlock({ about }: { about: DropAbout }) {
                   {chapter.learn ? <LearnDemo kind={chapter.learn} /> : null}
                   {chapter.connect ? <ConnectDemo kind={chapter.connect} /> : null}
                   {chapter.duel ? <DuelDemo kind={chapter.duel} /> : null}
+                  {chapter.craft ? <CraftDemo kind={chapter.craft} /> : null}
                   {chapter.commands?.length ? (
                     <div className="mt-3 space-y-2">
                       {chapter.commands.map((command) => (
