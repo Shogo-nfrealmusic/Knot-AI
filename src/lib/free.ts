@@ -34,6 +34,7 @@ import type { CodesDemoKind } from "@/app/free/codes/CodesDemos";
 import type { LearnDemoKind } from "@/app/free/learn/LearnDemos";
 import type { ConnectDemoKind } from "@/app/free/connect/ConnectDemos";
 import type { DuelDemoKind } from "@/app/free/duel/DuelDemos";
+import type { CraftDemoKind } from "@/app/free/craft/CraftDemos";
 
 export type ToolIcon =
   | "palette"
@@ -214,6 +215,8 @@ export type DropChapter = {
   connect?: ConnectDemoKind;
   /** a live figure drawn for /free/86 (src/app/free/duel) */
   duel?: DuelDemoKind;
+  /** a live figure drawn for /free/87 (src/app/free/craft) */
+  craft?: CraftDemoKind;
 };
 
 export type DropAbout = {
@@ -488,7 +491,185 @@ const DUEL_AUTHOR = "https://github.com/Jakeschincariol";
 const DUEL_PRICING = "https://openai.com/api/pricing/";
 const DUEL_DATA = "https://platform.openai.com/docs/guides/your-data";
 
+// free/87: the 4-part website setup (the READMEs of the four repos and Figma's MCP server docs, read on Nov 29, 2026).
+// The same addresses and install lines as src/app/free/craft/data.ts; src/app/free/craft/data.test.mjs keeps them equal.
+const CRAFT_TASTE = "https://github.com/Leonxlnx/taste-skill";
+const CRAFT_TASTE_INSTALL = 'npx skills add https://github.com/Leonxlnx/taste-skill --skill "design-taste-frontend"';
+const CRAFT_TASTE_PLUGIN = ["/plugin marketplace add Leonxlnx/taste-skill", "/plugin install taste-skill@taste-skill"];
+const CRAFT_EMIL = "https://github.com/emilkowalski/skills";
+const CRAFT_EMIL_INSTALL = "npx skills@latest add emilkowalski/skills";
+const CRAFT_IMPECCABLE = "https://github.com/pbakaus/impeccable";
+const CRAFT_FIGMA = "https://developers.figma.com/docs/figma-mcp-server/";
+const CRAFT_FIGMA_TOOLS = "https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/";
+const CRAFT_PLAYWRIGHT = "https://github.com/microsoft/playwright-cli";
+const CRAFT_PLAYWRIGHT_INSTALL = ["npm install -g @playwright/cli@latest", "playwright-cli install --skills"];
+const CRAFT_PLAYWRIGHT_PROMPT =
+  "Use playwright skills to test https://demo.playwright.dev/todomvc/. Take screenshots for all successful and failing scenarios.";
+
 const drops: FreeDrop[] = [
+  {
+    number: 87,
+    slug: "87-website-design-setup",
+    title: "The 4-part setup that stops Claude from building AI-looking websites",
+    description:
+      "Taste skills, a design vocabulary, a real design to work from, and a browser to check the result: Taste Skill and Emil Kowalski's skills, Impeccable, Figma MCP and Playwright CLI. What each part is, why it helps, and the exact install line to copy.",
+    date: "2026-11-29",
+    keyword: "CRAFT",
+    kind: "4-part setup",
+    tools: [
+      {
+        name: "Taste Skill",
+        what: "Steers Claude away from the generic landing page, and checks the page in headless Chrome at four widths. By Leonxlnx (MIT).",
+        href: CRAFT_TASTE,
+        icon: "palette",
+        install: [CRAFT_TASTE_INSTALL],
+        note: "Run it in your terminal, in your project's folder. Or in Claude Code: /plugin marketplace add Leonxlnx/taste-skill, then /plugin install taste-skill@taste-skill. Needs Node 22+ and Chrome, Edge or Chromium; no API keys.",
+      },
+      {
+        name: "Emil Kowalski's skills",
+        what: "19 skills for design engineering, led by emil-design-eng, with animate, review-animations, apple-design, break-ui, learn-taste and more. By Emil Kowalski (MIT).",
+        href: CRAFT_EMIL,
+        icon: "wand",
+        install: [CRAFT_EMIL_INSTALL],
+        note: "Run it in your terminal, in your project's folder.",
+      },
+      {
+        name: "Impeccable",
+        what: "A design vocabulary for Claude: layout, typeset, animate, polish and more, plus a check that catches AI slop before it ships. By Paul Bakaus (Apache-2.0).",
+        href: CRAFT_IMPECCABLE,
+        icon: "review",
+        install: ["npx impeccable install", "/impeccable init"],
+        note: "Run the first line in your project's folder, then /impeccable init once in Claude Code.",
+      },
+      {
+        name: "Figma MCP",
+        what: "Figma's official MCP server. Claude reads a real design: the layout and code for a selection, a screenshot of it, and its variables and styles. Needs a Figma account.",
+        href: CRAFT_FIGMA,
+        icon: "cube",
+        cta: "Open Figma's MCP docs",
+      },
+      {
+        name: "Playwright CLI",
+        what: "Lets Claude open the page in a real browser, click through it and take screenshots, so it checks what it built. By Microsoft (Apache-2.0).",
+        href: CRAFT_PLAYWRIGHT,
+        icon: "browser",
+        install: CRAFT_PLAYWRIGHT_INSTALL,
+        note: "Run both lines in your terminal. The second one adds its skills for Claude Code.",
+      },
+    ],
+    about: {
+      intro: [
+        "Ask Claude for a website and you get the average landing page: centered, a soft gradient, three identical cards. This setup fixes it in four parts: give it taste, give it the words for design, give it a real design to work from, and make it look at what it built. Five tools, each with the exact install line or setup link. Read from each source on 2026-11-29.",
+      ],
+      chaptersLabel: "The setup",
+      chapters: [
+        {
+          title: "The four parts",
+          text: [
+            "Pick a step to see its tools, what each one does, and the line to copy. Part 2 is two tools used together: Emil Kowalski's skills and Impeccable.",
+          ],
+          craft: "setup",
+        },
+        {
+          title: "Without and with",
+          text: [
+            [
+              "What changes, drawn as a schematic: the generic page on one side, and on the other a page with a type scale, a grid and cards sized by what they hold. For a real comparison, ",
+              { text: "Impeccable's README", href: CRAFT_IMPECCABLE },
+              " shows the same model (Fable 5.1) given the same brief, with and without Impeccable.",
+            ],
+          ],
+          craft: "compare",
+        },
+        {
+          title: "#1 Give it taste: Taste Skill",
+          text: [
+            [
+              "In its README's words, ",
+              { text: "Taste Skill", href: CRAFT_TASTE },
+              " “makes coding agents build professional company websites at the figma.com and x.ai level instead of assembling a generic landing page.” Its checker renders the page in headless Chrome at 1440, 1024, 768 and 390 pixels wide. It needs Node 22 or later and Chrome, Edge or Chromium, and no API keys.",
+            ],
+          ],
+          commands: [CRAFT_TASTE_INSTALL, ...CRAFT_TASTE_PLUGIN],
+        },
+        {
+          title: "#2 Give it the words: Emil Kowalski's skills and Impeccable",
+          text: [
+            [
+              { text: "Emil Kowalski's skills", href: CRAFT_EMIL },
+              " are “Skills For Designers and Engineers.”: 19 of them, with emil-design-eng as the main one, plus animate, review-animations, apple-design, break-ui, learn-taste and more. The README is blunt about why: “Agents don't have great taste”. I run Emil Kowalski's skills in my own Claude Code.",
+            ],
+            [
+              "Use them together with ",
+              { text: "Impeccable", href: CRAFT_IMPECCABLE },
+              " is “The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, and catch AI slop before it ships.” Install it, run ",
+              { code: "/impeccable init" },
+              " once, then name the move you want. The four from the reel:",
+            ],
+          ],
+          bullets: [
+            [{ code: "layout" }, " fixes spacing and rhythm."],
+            [{ code: "typeset" }, " fixes fonts, hierarchy, and sizing."],
+            [{ code: "animate" }, " adds transitions and interaction feedback."],
+            [{ code: "polish" }, " is the final pass before shipping."],
+            [
+              "Safety tip: Impeccable's live mode can run a CLI agent with approvals off when no chat session is polling. Set ",
+              { code: "IMPECCABLE_LIVE_COPY_AGENT=chat" },
+              " to keep it in your chat.",
+            ],
+          ],
+          commands: [CRAFT_EMIL_INSTALL, "npx impeccable install", "/impeccable init", "/impeccable layout", "/impeccable typeset", "/impeccable animate", "/impeccable polish"],
+        },
+        {
+          title: "#3 Give it a real design: Figma MCP",
+          text: [
+            [
+              "Instead of guessing, Claude reads the design itself through ",
+              { text: "Figma's official MCP server", href: CRAFT_FIGMA },
+              ". You need a Figma account. Setup is in Figma's docs; the remote server is the one Figma recommends. Among ",
+              { text: "its tools", href: CRAFT_FIGMA_TOOLS },
+              ":",
+            ],
+          ],
+          bullets: [
+            [{ code: "get_design_context" }, ": the design context and code for a layer or selection."],
+            [{ code: "get_screenshot" }, ": a screenshot of your selection, so Claude can match it."],
+            [{ code: "get_variable_defs" }, ": the colors, spacing and typography your selection uses."],
+            [{ code: "get_metadata" }, ": a light outline of the selection, with layer names, positions and sizes."],
+          ],
+        },
+        {
+          title: "#4 Make it look at the result: Playwright CLI",
+          text: [
+            [
+              "Claude cannot see the page it wrote. ",
+              { text: "Playwright CLI", href: CRAFT_PLAYWRIGHT },
+              " (“Playwright CLI with SKILLS”) gives it a browser it drives: it opens the page, clicks through it and takes screenshots. Install it, add its skills, then try the prompt from its README:",
+            ],
+          ],
+          commands: [...CRAFT_PLAYWRIGHT_INSTALL, CRAFT_PLAYWRIGHT_PROMPT],
+        },
+      ],
+      notes: [
+        "Every install line and quoted line on this page is copied from each project's README, or from Figma's MCP server docs, read on 2026-11-29. Check the source before you install: they change.",
+        "Both figures are drawn for this page. The without / with pages are a schematic, not a screenshot of any tool's output.",
+        "Taste Skill, Emil Kowalski's skills, Impeccable and Playwright CLI are free and open source. Figma MCP needs a Figma account, and Figma's desktop server needs a paid Dev or Full seat: check Figma's docs for what your plan includes.",
+        [
+          "Sources: ",
+          { text: "Leonxlnx/taste-skill", href: CRAFT_TASTE },
+          " · ",
+          { text: "emilkowalski/skills", href: CRAFT_EMIL },
+          " · ",
+          { text: "pbakaus/impeccable", href: CRAFT_IMPECCABLE },
+          " · ",
+          { text: "Figma MCP server docs", href: CRAFT_FIGMA },
+          " · ",
+          { text: "microsoft/playwright-cli", href: CRAFT_PLAYWRIGHT },
+        ],
+        "An explainer by @copilot_shogo. Claude is Anthropic's product. Not affiliated with Anthropic, Figma, Microsoft or any of the authors.",
+      ],
+    },
+  },
   {
     number: 86,
     slug: "86-duel-skill",
