@@ -517,7 +517,139 @@ const INSTAGRAM_REPO = "https://github.com/Jakeschincariol/instagram-agent-skill
 const APPS_ARTICLE = "https://claude.com/resources/articles/install-as-app";
 const APPS_HELP = "https://support.claude.com/en/articles/18516354-install-an-artifact-as-an-app";
 
+// free/90: four add-ons for Claude Code. Read from each repo's README / INSTALL.md and the GitHub API on Dec 1, 2026.
+const SENIOR_SUPERPOWERS = "https://github.com/obra/superpowers";
+const SENIOR_KARPATHY = "https://github.com/multica-ai/andrej-karpathy-skills";
+const SENIOR_ADHD = "https://github.com/ayghri/i-have-adhd";
+const SENIOR_OCTOPUS = "https://github.com/nyldn/claude-octopus";
+
 const drops: FreeDrop[] = [
+  {
+    number: 90,
+    slug: "90-four-skills",
+    title: "4 plugins to install in Claude Code before you vibe code: Superpowers, Karpathy Skills, I Have ADHD and Claude Octopus",
+    description:
+      "Four free add-ons that change how Claude Code works: it asks before it codes, it writes less code, it puts the answer first, and it lets other models check its work. Each one has the link, the install lines as its README writes them, and what to know before you install.",
+    date: "2026-12-01",
+    keyword: "SENIOR",
+    kind: "4 plugins",
+    tools: [
+      {
+        name: "Superpowers",
+        what: "A set of skills that stops Claude from jumping into code. It asks what you are building, writes a spec you sign off on, then hands the tasks to subagents that write the tests first. MIT. 330,642 stars on Dec 1, 2026.",
+        href: SENIOR_SUPERPOWERS,
+        icon: "wand",
+        install: ["/plugin install superpowers@claude-plugins-official"],
+      },
+      {
+        name: "Karpathy Skills",
+        what: "One CLAUDE.md file with four rules, built from Andrej Karpathy's notes on how models over-build code: Think Before Coding, Simplicity First, Surgical Changes, Goal-Driven Execution. MIT per its README. 237,495 stars on Dec 1, 2026.",
+        href: SENIOR_KARPATHY,
+        icon: "file",
+        install: ["/plugin marketplace add forrestchang/andrej-karpathy-skills", "/plugin install andrej-karpathy-skills@karpathy-skills"],
+      },
+      {
+        name: "I Have ADHD",
+        what: "A skill with 10 rules that stops Claude from burying the answer: next action first, steps numbered, lists capped at five, no \"Great question\" and no \"Hope this helps\". MIT. 63,135 stars on Dec 1, 2026.",
+        href: SENIOR_ADHD,
+        icon: "brain",
+        install: ["claude plugin marketplace add ayghri/i-have-adhd", "claude plugin install i-have-adhd@i-have-adhd"],
+        note: "Installing it changes nothing by itself. Type /i-have-adhd in a session to turn it on.",
+      },
+      {
+        name: "Claude Octopus",
+        what: "Sends the same task to other models (up to 12 external providers such as Codex, Copilot and Grok) and flags where they disagree before you ship. MIT. 4,522 stars on Dec 1, 2026.",
+        href: SENIOR_OCTOPUS,
+        icon: "council",
+        install: ["claude plugin marketplace add https://github.com/nyldn/plugins.git", "claude plugin install octo@nyldn-plugins"],
+        note: "Run these two in your terminal, not inside a Claude Code session. Then run /octo:setup inside Claude Code.",
+      },
+    ],
+    about: {
+      intro: [
+        "These are the four from the reel. All four are free and their code is public. Below is what each one changes, in plain words, and what its own README says to know first. I use seven Superpowers skills on my own company's code. Read from the four repos on Dec 1, 2026.",
+      ],
+      chaptersLabel: "The four",
+      chapters: [
+        {
+          title: "1. Superpowers: a spec before any code",
+          text: [
+            "Without it, you type an idea and Claude starts writing code at once. With it, Claude first asks what you are really trying to do, shows you the spec in short pieces, and waits until you sign off. Then it writes a plan, and subagents work through the plan one task at a time, writing a failing test before the code.",
+            "The README says it is not uncommon for the agent to work for a couple of hours without leaving the plan you agreed on.",
+          ],
+          bullets: [
+            "Install inside Claude Code: /plugin install superpowers@claude-plugins-official",
+            "The skills trigger by themselves. You do not need to call them.",
+            "It also runs on Codex, Cursor, Gemini CLI and other agents. Install it once per tool.",
+          ],
+        },
+        {
+          title: "2. Karpathy Skills: four rules in one file",
+          text: [
+            "Andrej Karpathy wrote that models \"implement a bloated construction over 1000 lines when 100 would do\". This repo turns his notes into one CLAUDE.md file with four rules.",
+          ],
+          bullets: [
+            "Think Before Coding: don't assume, ask when unclear.",
+            "Simplicity First: the minimum code that solves the problem.",
+            "Surgical Changes: touch only what you must.",
+            "Goal-Driven Execution: define success, then loop until it is verified.",
+            "The repo moved from forrestchang to multica-ai. The README still writes the install lines with the old name, and they are shown here as written.",
+            "No plugin? Copy CLAUDE.md from the repo into your project folder. That is the whole thing.",
+          ],
+        },
+        {
+          title: "3. I Have ADHD: the answer first",
+          text: [
+            "It reshapes Claude's replies so you can act on them. The README shows the same reply before and after: a long paragraph that starts with \"Great question!\" becomes one action line, three numbered steps and one next step.",
+          ],
+          bullets: [
+            "Rule 1: lead with the next action.",
+            "Rule 2: number multi-step tasks.",
+            "Rule 9: cap lists to 5 items.",
+            "Rule 10: no preamble, no recap, no closers.",
+            "It is off until you type /i-have-adhd. It stays on for that session. Say \"stop adhd mode\" to turn it off.",
+            "You do not need an ADHD diagnosis to use it. The README says so in its first line.",
+          ],
+        },
+        {
+          title: "4. Claude Octopus: a second opinion from other models",
+          text: [
+            "Every model has blind spots. Octopus lets Claude send the same question to other models you already have access to, compares the answers, and stops when they disagree too much. The README calls this a 75% consensus gate.",
+          ],
+          bullets: [
+            "It works with just Claude. You need zero other providers to start, and you add them one at a time.",
+            "The 12 external providers in the README: Codex, Antigravity CLI, Copilot, Qwen, Ollama, Perplexity, OpenRouter, OrcaRouter, OpenCode, Cursor CLI, Grok and Kimi Code.",
+            "It stays asleep until you run a command that starts with /octo: (for example /octo:debate).",
+            "Other providers can cost money. Codex, Copilot and Cursor CLI use the subscription you already pay for. API keys are billed by use.",
+          ],
+        },
+        {
+          title: "Which one to start with",
+          text: ["If you only install one today, pick by the problem you have."],
+          bullets: [
+            "Claude builds the wrong thing: Superpowers.",
+            "Claude writes too much code: Karpathy Skills.",
+            "Claude's replies are too long to act on: I Have ADHD.",
+            "You are not sure Claude is right: Claude Octopus.",
+          ],
+        },
+      ],
+      notes: [
+        "Star counts are from the GitHub API on Dec 1, 2026 and will change. Install lines are copied from each repo's README or INSTALL.md on the same day; check the repo if a command fails.",
+        "This page is not affiliated with Anthropic or with the authors of these repos.",
+        [
+          "Sources: ",
+          { text: "obra/superpowers", href: SENIOR_SUPERPOWERS },
+          " · ",
+          { text: "multica-ai/andrej-karpathy-skills", href: SENIOR_KARPATHY },
+          " · ",
+          { text: "ayghri/i-have-adhd", href: SENIOR_ADHD },
+          " · ",
+          { text: "nyldn/claude-octopus", href: SENIOR_OCTOPUS },
+        ],
+      ],
+    },
+  },
   {
     number: 89,
     slug: "89-claude-apps",
