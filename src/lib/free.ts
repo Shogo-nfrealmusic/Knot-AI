@@ -513,7 +513,110 @@ const CRAFT_PLAYWRIGHT_PROMPT =
 // skills/ig-viral/SKILL.md read on Nov 30, 2026). The same address as src/app/free/instagram/data.ts; its data.test.mjs keeps them equal.
 const INSTAGRAM_REPO = "https://github.com/Jakeschincariol/instagram-agent-skill";
 
+// free/89: Claude's "Install as app" (beta, Nov 24, 2026). Read from Anthropic's article and the Claude Help Center on Nov 30, 2026.
+const APPS_ARTICLE = "https://claude.com/resources/articles/install-as-app";
+const APPS_HELP = "https://support.claude.com/en/articles/18516354-install-an-artifact-as-an-app";
+
 const drops: FreeDrop[] = [
+  {
+    number: 89,
+    slug: "89-claude-apps",
+    title: "Claude apps: install any artifact as a Mac or Windows app, step by step",
+    description:
+      "Claude can now install an artifact it built for you as a real desktop app, with its own window and icon. This guide covers the four install steps, where the app opens on Mac and Windows, the five permissions it can ask for, the one warning to read first, and five apps worth building on day one.",
+    date: "2026-11-30",
+    keyword: "APPS",
+    kind: "setup guide",
+    tools: [
+      {
+        name: "Install as app (Claude for Mac and Windows)",
+        what: "Turns an artifact into a desktop app with its own window and icon. In beta on Free, Pro, Max, Ultra, Team and Enterprise plans. Needs Claude for Mac or Claude for Windows, version 6.28899.0 or later.",
+        href: APPS_HELP,
+        icon: "browser",
+      },
+    ],
+    about: {
+      intro: [
+        "On Nov 24, 2026, Anthropic added ",
+        { text: "Install as app", href: APPS_ARTICLE },
+        " to Claude for Mac and Windows: anything Claude builds for you as an artifact can be installed as a desktop app. No packaging, no signing, no API key. This page is the guide from the reel. Everything below is from Anthropic's article and the ",
+        { text: "Claude Help Center", href: APPS_HELP },
+        ", read on Nov 30, 2026.",
+      ],
+      chaptersLabel: "The guide",
+      chapters: [
+        {
+          title: "1. Build the app as an artifact",
+          text: [
+            "Describe the app you want in a chat. Try it as an artifact first and ask Claude for changes until it does what you want. The Help Center's own example is a Pomodoro timer that lives in your menu bar.",
+          ],
+          bullets: [
+            "Make a Pomodoro timer that lives in my menu bar.",
+            "Make a small Mac app that reminds me to stretch every hour.",
+            "Make a Windows app that renames the photos in a folder by date.",
+          ],
+        },
+        {
+          title: "2. Install it (four steps)",
+          text: ["Update Claude for Mac or Windows first. If the option is missing: Claude > Check for Updates on macOS, Help > Check for Updates on Windows."],
+          bullets: [
+            "Open the artifact in the main Claude Desktop window.",
+            "Open the artifact's title menu, or right-click the artifact.",
+            "Select Install as app (it is also under Share).",
+            "Select Install to confirm.",
+          ],
+        },
+        {
+          title: "3. Where it opens",
+          text: ["The app gets its own window and icon and opens like any other app. It updates by itself when you edit the artifact in Claude."],
+          bullets: [
+            "macOS: the Claude Apps folder inside Applications in your home folder. To keep one in the Dock, right-click its icon and select Options > Keep in Dock. Spotlight finds it too.",
+            "Windows: the Start menu (Claude Apps folder) or the desktop shortcut.",
+            "From Claude: File > Apps > Open. Uninstall there too; uninstalling does not delete the artifact.",
+          ],
+        },
+        {
+          title: "4. The five permissions",
+          text: [
+            "By default an installed app can only do what it could do in a browser. For more, it has to ask, and you answer Allow or Don't allow. An Allow covers one version of the app, so Claude asks again after every update, even your own edits.",
+          ],
+          bullets: [
+            "Notifications: show notifications while you use other apps.",
+            "Keyboard shortcuts: respond to key combinations while you use other apps.",
+            "Float over other windows: draw above other windows and read where the mouse cursor is.",
+            "Menu bar item (macOS) or system tray icon (Windows).",
+            "Full access to this computer: run programs and read, change, or delete your files without asking each time.",
+          ],
+        },
+        {
+          title: "5. Read this before you allow full access",
+          text: [
+            "Anthropic doesn't review apps before you install them. Only allow full access if you trust everyone who wrote the app. On Free, Pro, Max and Ultra, full access is limited to apps you made yourself.",
+          ],
+          bullets: [
+            "You need to be online and signed in to Claude to open an app, and its requests to Claude count toward your plan's usage limits.",
+            "Not available: Linux, web and mobile; Docs, Slides and Sheets artifacts; HIPAA-ready organizations. On Enterprise it is off until an owner turns it on.",
+          ],
+        },
+        {
+          title: "Five apps worth building on day one",
+          text: ["Ideas to paste into a new chat. Each one needs at most the notifications or menu bar permission, not full access."],
+          bullets: [
+            "A Pomodoro timer in the menu bar that logs what you worked on.",
+            "A stretch or water reminder that sends a notification every hour.",
+            "A one-key quick-capture box (keyboard shortcut) that saves notes to a list.",
+            "A floating checklist for today's three tasks that stays above your other windows.",
+            "A simple invoice or quote calculator for your own prices.",
+          ],
+        },
+      ],
+      notes: [
+        "Read from Anthropic's article (claude.com/resources/articles/install-as-app, Nov 24, 2026) and the Claude Help Center article \"Install an artifact as an app\" on Nov 30, 2026. The feature is in beta and changes, so check the Help Center for the current steps.",
+        "This page is not affiliated with Anthropic.",
+        ["Sources: ", { text: "Anthropic's article", href: APPS_ARTICLE }, " · ", { text: "Claude Help Center", href: APPS_HELP }],
+      ],
+    },
+  },
   {
     number: 88,
     slug: "88-instagram-agent",

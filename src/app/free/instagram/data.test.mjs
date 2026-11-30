@@ -41,8 +41,9 @@ test("install routes are the README's three", () => {
   assert.ok(INSTALL.paste.text.endsWith("Install this skill, then confirm /ig-reel works."));
 });
 
-test("/free/88 opens this page with the reel's keyword, first in the list, one figure per chapter", () => {
-  assert.equal(getDrops()[0].number, 88);
+test("/free/88 opens this page with the reel's keyword, listed before 87, one figure per chapter", () => {
+  const nums = getDrops().map((d) => d.number);
+  assert.equal(nums.indexOf(88) + 1, nums.indexOf(87));
   const d = getDropByNumber("88");
   assert.ok(d);
   assert.equal(d.keyword, "GRAM");
