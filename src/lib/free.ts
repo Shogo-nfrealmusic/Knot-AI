@@ -610,7 +610,7 @@ const drops: FreeDrop[] = [
           title: "2. Add the Humanizer skill",
           text: [
             "A skill is a small set of instructions Claude loads when a task needs it. Humanizer has more than 75,000 stars on GitHub. It finds the habits that make text sound like AI (\"It's not just a feature; it's a whole new way to…\") and rewrites them in plain words.",
-            "The README shows a launch post before and after, and says judges in a blind test preferred the rewrite 16 times out of 16.",
+            "The README shows a launch post before and after. \"I'm thrilled to announce that shared drafts are finally here!\" becomes \"Shared drafts are out today.\"",
           ],
           bullets: [
             "Search \"blader humanizer\" and open the GitHub page.",
