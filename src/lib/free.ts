@@ -36,6 +36,7 @@ import type { LearnDemoKind } from "@/app/free/learn/LearnDemos";
 import type { ConnectDemoKind } from "@/app/free/connect/ConnectDemos";
 import type { DuelDemoKind } from "@/app/free/duel/DuelDemos";
 import type { CraftDemoKind } from "@/app/free/craft/CraftDemos";
+import type { ModsDemoKind } from "@/app/free/mods/ModsDemos";
 
 export type ToolIcon =
   | "palette"
@@ -220,6 +221,8 @@ export type DropChapter = {
   duel?: DuelDemoKind;
   /** a live figure drawn for /free/87 (src/app/free/craft) */
   craft?: CraftDemoKind;
+  /** a live figure drawn for /free/91 (src/app/free/mods) */
+  mods?: ModsDemoKind;
 };
 
 export type DropAbout = {
@@ -523,7 +526,216 @@ const SENIOR_KARPATHY = "https://github.com/multica-ai/andrej-karpathy-skills";
 const SENIOR_ADHD = "https://github.com/ayghri/i-have-adhd";
 const SENIOR_OCTOPUS = "https://github.com/nyldn/claude-octopus";
 
+// free/91: Claude Code mods. Every quoted line is from the official docs and the launch post, read on Dec 1, 2026.
+// The same addresses, quotes and prompts as src/app/free/mods/data.ts; src/app/free/mods/data.test.mjs keeps them equal.
+const MODS_OVERVIEW = "https://code.claude.com/docs/en/plugins/mods/overview";
+const MODS_CREATE = "https://code.claude.com/docs/en/plugins/mods/create";
+const MODS_API = "https://code.claude.com/docs/en/plugins/mods/api";
+const MODS_EVENTS = "https://code.claude.com/docs/en/plugins/mods/events";
+const MODS_MESSAGING = "https://code.claude.com/docs/en/cross-session-messaging";
+const MODS_BLOG = "https://claude.com/blog/claude-code-mods";
+const MODS_SAMPLES = "https://github.com/anthropics/claude-code-playground/tree/main/claude-code/mods";
+const MODS_RELEASE = "https://github.com/anthropics/claude-code/releases/tag/v2.1.287";
+
 const drops: FreeDrop[] = [
+  {
+    number: 91,
+    slug: "91-claude-mods",
+    title: "Claude Code mods: 3 things they can do, and how to ask for one",
+    description:
+      "A mod is a plugin that changes how Claude Code looks and behaves. This page shows three things the official docs say a mod can do, a starting prompt for each, the steps to have Claude write one for you, and the safety line to read before you install someone else's.",
+    date: "2026-12-01",
+    keyword: "MODS",
+    kind: "explainer",
+    tools: [
+      {
+        name: "Claude Code mods (official docs)",
+        what: "The overview page: what a mod can do, how to make or install one, where mods run, and how to decide whether to trust one. Mods need Claude Code v2.1.287 or later.",
+        href: MODS_OVERVIEW,
+        icon: "plug",
+        cta: "Open the docs",
+      },
+      {
+        name: "Official sample mods",
+        what: "Three complete mods shared by Anthropic to read before you ask for your own: token-weather, blast-radius and replay-theater.",
+        href: MODS_SAMPLES,
+        icon: "cube",
+      },
+    ],
+    about: {
+      intro: [
+        "I haven't built a mod yet — everything here comes from the official docs, with links. I use Claude Code for my company every day.",
+        " The prompts below are starting prompts. I have not run them, so treat them as a first draft to hand to Claude Code, not as a tested recipe.",
+      ],
+      chaptersLabel: "The explainer",
+      chapters: [
+        {
+          title: "What a mod is",
+          text: [
+            [
+              "The docs put it in one line: \"A mod is a plugin that changes how Claude Code looks and behaves.\" (",
+              { text: "Mods overview", href: MODS_OVERVIEW },
+              "). It is a small piece of code that Claude Code runs inside itself.",
+            ],
+          ],
+          bullets: [
+            "Where it works: \"Mods work in the Claude Code CLI, the Code tab of the Claude Desktop app, and the VS Code extension.\" This is Claude Code, not the chat at claude.ai.",
+            "Version: Claude Code v2.1.287 or later in the terminal. The Desktop app has its own copy of Claude Code, and mods work there from v2.1.286.",
+            [
+              "It is not a fresh launch: mods shipped on Oct 1, 2026 (",
+              { text: "launch post", href: MODS_BLOG },
+              " · ",
+              { text: "release v2.1.287", href: MODS_RELEASE },
+              ").",
+            ],
+          ],
+        },
+        {
+          title: "Where a mod can reach",
+          text: [
+            "The figure is a drawing of a Claude Code window. Pick one of the three uses and the part it touches lights up, with the docs' line and a starting prompt you can copy.",
+          ],
+          mods: "map",
+        },
+        {
+          title: "1. Sessions that message each other",
+          text: [
+            [
+              "What the docs say: \"A mod can send a plain-text message to another of your sessions, to one of this session's subagents, or to a teammate in its agent team.\" The call is ",
+              { code: "$.session.send({ to, text })" },
+              " (",
+              { text: "Use the mods API", href: MODS_API },
+              ").",
+            ],
+          ],
+          bullets: [
+            [
+              "Honest note: you do not need a mod for this. Cross-session messaging is built into Claude Code since v2.1.224 and works with nothing to turn on (",
+              { text: "Cross-session messaging", href: MODS_MESSAGING },
+              ").",
+            ],
+            "What a mod adds is a programmable way to send a message and to observe one.",
+            "Plain text only. A message is a piece of text, never the sender's conversation history or files.",
+            "Starting prompt, not tested by me (tap to copy):",
+          ],
+          commands: ["make a mod that adds a /ping command: it sends a plain-text message to another of my sessions and asks for a one-line status"],
+        },
+        {
+          title: "2. Change the interface",
+          text: [
+            [
+              "What the docs say: \"Draw an interface you can use: a pane beside the transcript or a band above the prompt, with tabs, buttons, and text fields.\" (",
+              { text: "Mods overview", href: MODS_OVERVIEW },
+              ").",
+            ],
+          ],
+          bullets: [
+            "Honest note: the docs say \"pane\", not \"dashboard\". The two places they name are a pane beside the transcript and a band above the prompt.",
+            [
+              "Three official samples to look at first (",
+              { text: "sample mods on GitHub", href: MODS_SAMPLES },
+              "):",
+            ],
+            "token-weather: draws a forecast of your context window above the prompt.",
+            "blast-radius: holds a risky shell command and shows what it would change, with buttons to proceed or cancel.",
+            "replay-theater: adds a /replay command that steps through the file edits Claude made in the last turn.",
+            "Starting prompt, not tested by me (tap to copy):",
+          ],
+          commands: ["make a mod that opens a pane beside the transcript with the current git branch and the last three commits, and a button to refresh it"],
+        },
+        {
+          title: "3. Send a request to a different model",
+          text: [
+            [
+              "What the docs say: \"To send a request to a different model, pass ",
+              { code: "next" },
+              " the event with ",
+              { code: "model" },
+              " changed, as in ",
+              { code: "yield* next({ ...e, model: 'haiku' })" },
+              ".\" (",
+              { text: "React to events", href: MODS_EVENTS },
+              ").",
+            ],
+          ],
+          bullets: [
+            "Honest note: there is no official example of a mod that detects \"simple\" requests and moves them by itself. The docs only show changing the model of a request.",
+            "If a mod calls a model to classify a request, that call is billed too.",
+            "If the alias haiku fails with a model error, update to Claude Code v2.1.309 or later, or use a full model id.",
+            "The prompt below switches with a command you run, so nothing has to guess. Starting prompt, not tested by me (tap to copy):",
+          ],
+          commands: ["make a mod that adds a /quick command: while it is on, send each request to haiku, and when I run /quick again go back to the model I picked"],
+        },
+        {
+          title: "How to ask for one",
+          text: [
+            [
+              "The docs: \"Describe the mod you want in an interactive Claude Code session, and Claude writes it.\" (",
+              { text: "Create a mod", href: MODS_CREATE },
+              "). You can also run ",
+              { code: "/plugin-authoring" },
+              " first to load the skill Claude works from. There is no ",
+              { code: "/mod" },
+              " command.",
+            ],
+          ],
+          bullets: [
+            "Describe the mod in plain words. The docs' own example prompt is the line below.",
+            "Approve the files Claude wants to write.",
+            "Answer the hot reloading question with \"Turn them on\".",
+            ["Check the Installed tab of ", { code: "/plugin" }, " to see that it loaded."],
+          ],
+          commands: ["make a mod that shows the current git branch above the prompt"],
+        },
+        {
+          title: "Check it and keep it",
+          text: ["A mod is a small plugin. The one Claude writes for you has three files."],
+          bullets: [
+            [{ code: ".claude-plugin/plugin.json" }, ": the plugin's manifest."],
+            [{ code: "hooks/hooks.json" }, ": points to the code file."],
+            [{ code: "hooks/register.tsx" }, ": the code. The small example in the docs uses register.js."],
+            ["A mod Claude wrote loads only in the session that made it. It is kept in ", { code: "~/.claude/dev-mods/<session id>/" }, "."],
+            "To keep it, copy the folder out (for example to ~/mods/<name>) and start Claude Code with the second line below. The first line checks a mod folder. Both run in your terminal, not inside a session.",
+          ],
+          commands: ["claude plugin validate <mod folder>", "claude --plugin-dir ~/mods/<name>"],
+        },
+        {
+          title: "Read this before you install someone else's mod",
+          text: [
+            [
+              "Two lines from the official docs: \"Mods aren't sandboxed.\" and \"Install mods only from authors and marketplaces you trust.\" (",
+              { text: "Mods overview", href: MODS_OVERVIEW },
+              ").",
+            ],
+            "A mod you asked Claude to write is code too. Read what it wrote before you keep it.",
+          ],
+        },
+      ],
+      notes: [
+        "Read from the official docs and the launch post on Dec 1, 2026. Mods change between releases, so check the docs if a step looks different.",
+        "I have not built or run a mod. The three prompts are untested starting points, and the figure is a drawing, not a screenshot.",
+        "This page is not affiliated with Anthropic.",
+        [
+          "Sources: ",
+          { text: "Mods overview", href: MODS_OVERVIEW },
+          " · ",
+          { text: "Create a mod", href: MODS_CREATE },
+          " · ",
+          { text: "Use the mods API", href: MODS_API },
+          " · ",
+          { text: "React to events", href: MODS_EVENTS },
+          " · ",
+          { text: "Cross-session messaging", href: MODS_MESSAGING },
+          " · ",
+          { text: "Launch post", href: MODS_BLOG },
+          " · ",
+          { text: "Official sample mods", href: MODS_SAMPLES },
+          " · ",
+          { text: "Release v2.1.287", href: MODS_RELEASE },
+        ],
+      ],
+    },
+  },
   {
     number: 90,
     slug: "90-four-skills",
