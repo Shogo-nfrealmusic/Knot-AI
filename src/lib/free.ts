@@ -537,7 +537,146 @@ const MODS_BLOG = "https://claude.com/blog/claude-code-mods";
 const MODS_SAMPLES = "https://github.com/anthropics/claude-code-playground/tree/main/claude-code/mods";
 const MODS_RELEASE = "https://github.com/anthropics/claude-code/releases/tag/v2.1.287";
 
+// free/92: the first three things to set up in Claude (memory, the Humanizer skill, the free courses) and moving a
+// ChatGPT memory over. Menu names and plan notes are from the Claude Help Center, the skill's README and Claude
+// Academy, read on Dec 2, 2026.
+const START_MEMORY = "https://support.claude.com/en/articles/11817273-using-claude-s-chat-search-and-memory-to-build-on-previous-context";
+const START_SKILLS = "https://support.claude.com/en/articles/12512180-using-skills-in-claude";
+const START_IMPORT = "https://support.claude.com/en/articles/12123587-importing-and-exporting-your-memory-from-claude";
+const START_HUMANIZER = "https://github.com/blader/humanizer";
+const START_ACADEMY = "https://academy.claude.com/courses";
+
 const drops: FreeDrop[] = [
+  {
+    number: 92,
+    slug: "92-claude-start",
+    title: "3 things to set up first in Claude: memory, the Humanizer skill and 29 free courses",
+    description:
+      "The beginner's guide from the reel. Turn on memory so Claude stops forgetting you, add a free skill that makes its writing sound less like AI, and let Claude pick which of Anthropic's 29 free courses fit you. Plus how to bring your ChatGPT memory over. Every menu name is the one the Help Center uses today.",
+    date: "2026-12-02",
+    keyword: "START",
+    kind: "beginner setup",
+    tools: [
+      {
+        name: "Humanizer",
+        what: "A free skill that rewrites AI-sounding text so it reads like a person wrote it, without changing what it says. It is built on Wikipedia's \"Signs of AI writing\" guide and checks for 26 patterns. MIT. 75,839 stars on Dec 2, 2026.",
+        href: START_HUMANIZER,
+        icon: "wand",
+        install: ["/plugin marketplace add blader/humanizer", "/plugin install humanizer@humanizer"],
+        note: "Those two lines are for Claude Code. In the Claude app you upload the ZIP instead (step 2 below).",
+      },
+      {
+        name: "Claude Academy",
+        what: "Anthropic's own course site. 29 courses on Dec 2, 2026, from Claude 101 to building with the API. The site's own line: \"Free courses on Claude and AI, from Anthropic.\"",
+        href: START_ACADEMY,
+        icon: "notebook",
+        cta: "Open Claude Academy",
+      },
+      {
+        name: "Memory and chat search (Help Center)",
+        what: "The official page for step 1: where the memory switches are, which plans have them, and how to read or delete what Claude has saved about you.",
+        href: START_MEMORY,
+        icon: "brain",
+        cta: "Open the Help Center",
+      },
+      {
+        name: "Import your memory (Help Center)",
+        what: "The official page for the bonus: the import flow, the prompt you copy into your other AI, and which plans and apps it works on.",
+        href: START_IMPORT,
+        icon: "plug",
+        cta: "Open the Help Center",
+      },
+    ],
+    about: {
+      intro: [
+        "These are the three steps from the reel, and the bonus, with the menu names Claude uses today. Claude is moving its settings to a new layout, so I list the older names too. I keep a similar skill in my own Claude Code setup for LinkedIn drafts. Read from the Help Center, the Humanizer repo and Claude Academy on Dec 2, 2026.",
+      ],
+      chaptersLabel: "The setup",
+      chapters: [
+        {
+          title: "1. Turn on memory",
+          text: [
+            "With memory on, Claude keeps what it learns about you and your work between chats. You stop explaining who you are every time you open a new one.",
+          ],
+          bullets: [
+            "Open Settings, then Your Claude. In the older layout it is Settings, then Memory.",
+            "Turn on \"Generate memory from chats\". The Help Center says memory is on by default on Free, Pro, Max and Ultra, so yours may already be on.",
+            "On a paid plan there is a second switch, \"Search and reference chats\". Keep it on so Claude can look things up in your past chats. The Free plan does not have this one.",
+            "Next to \"Your memory\", press Manage to read what Claude has saved. Delete anything that is wrong.",
+            "On Team and Enterprise, the owner decides whether memory is available.",
+          ],
+        },
+        {
+          title: "2. Add the Humanizer skill",
+          text: [
+            "A skill is a small set of instructions Claude loads when a task needs it. Humanizer has more than 75,000 stars on GitHub. It finds the habits that make text sound like AI (\"It's not just a feature; it's a whole new way to…\") and rewrites them in plain words.",
+            "The README shows a launch post before and after, and says judges in a blind test preferred the rewrite 16 times out of 16.",
+          ],
+          bullets: [
+            "Search \"blader humanizer\" and open the GitHub page.",
+            "Press Code, then Download ZIP. You get a file named humanizer-main.zip.",
+            "In Claude, open Customize, then Skills. Press +, then Create skill, then Upload a skill, and pick the ZIP.",
+            "Skills need \"Create and edit files\" turned on in Settings, then Capabilities. The older name is \"Code execution and file creation\".",
+            "To use it, type /humanizer and paste your text, or just say \"Please humanize this text\".",
+            "If Claude rejects the ZIP: the Help Center lists \"Skill folder name doesn't match the skill name\" as one cause. Unzip it, rename the folder to humanizer, zip it again and upload that. I have not tested the upload on my own account today.",
+            "It edits for human readers. The README says it does not try to get past AI detectors.",
+          ],
+        },
+        {
+          title: "3. Take the free courses, and let Claude pick yours",
+          text: [
+            "Claude Academy has 29 courses, and nobody needs all of them. The trick from the reel: give Claude the page and ask it to choose for you, using what it already knows about you from step 1.",
+          ],
+          bullets: [
+            "Open academy.claude.com/courses and copy the address.",
+            "Paste it into a new Claude chat with the prompt below.",
+            "If Claude cannot open the page, copy the course titles from the page and paste those in instead.",
+            "A good first three if you do not code: Claude 101, AI Fluency: Framework and foundations, Introduction to agent skills.",
+          ],
+          code: [
+            {
+              label: "Prompt",
+              body: "https://academy.claude.com/courses\nUse the context you know about me to summarize the core learnings of these courses.",
+            },
+          ],
+        },
+        {
+          title: "Bonus: move your ChatGPT memory to Claude",
+          text: [
+            "If you used ChatGPT for a year, it knows a lot about you. You can carry that over instead of starting from zero.",
+          ],
+          bullets: [
+            "Open Settings, then Your Claude, and press Start import. In the older layout it is Settings, then Memory.",
+            "Claude shows you a prompt. Copy it and paste it into ChatGPT (or any other AI you use).",
+            "Copy the answer, paste it into the box in Claude, and press Add to memory.",
+            "It works on every plan, Free included, on the web and in Claude Desktop.",
+            "The Help Center calls memory imports experimental. Afterwards, open Your memory, press Manage, and check what was saved.",
+          ],
+        },
+        {
+          title: "If you only do one today",
+          text: ["Do step 1. It is one switch, and every later chat can build on it."],
+        },
+      ],
+      notes: [
+        "Menu names, plan notes and quotes are from the Claude Help Center on Dec 2, 2026. The settings layout is changing, so a name can differ on your account. Star and course counts will change too.",
+        "The example answer in the reel was written for the video. Your own answer will depend on what Claude knows about you.",
+        "This page is not affiliated with Anthropic, OpenAI or the author of Humanizer.",
+        [
+          "Sources: ",
+          { text: "Claude Help Center: memory", href: START_MEMORY },
+          " · ",
+          { text: "Claude Help Center: skills", href: START_SKILLS },
+          " · ",
+          { text: "Claude Help Center: memory import", href: START_IMPORT },
+          " · ",
+          { text: "blader/humanizer", href: START_HUMANIZER },
+          " · ",
+          { text: "Claude Academy", href: START_ACADEMY },
+        ],
+      ],
+    },
+  },
   {
     number: 91,
     slug: "91-claude-mods",
