@@ -558,7 +558,102 @@ const START_IMPORT = "https://support.claude.com/en/articles/12123587-importing-
 const START_HUMANIZER = "https://github.com/blader/humanizer";
 const START_ACADEMY = "https://academy.claude.com/courses";
 
+// free/94: Cloudflare's security-audit skill. The install line, the requests, the six phases and the quotes are from the
+// repo's README and SKILL.md and from Cloudflare's blog post, read on Dec 3, 2026.
+const SEC_REPO = "https://github.com/cloudflare/security-audit-skill";
+const SEC_SKILL_MD = "https://github.com/cloudflare/security-audit-skill/blob/main/skills/security-audit/SKILL.md";
+const SEC_BLOG = "https://blog.cloudflare.com/build-your-own-vulnerability-harness";
+const SEC_SKILLS_CLI = "https://skills.sh";
+
 const drops: FreeDrop[] = [
+  {
+    number: 94,
+    slug: "94-security-audit",
+    title: "Cloudflare's free security-audit skill: a team of AI agents that hunts for holes in your app, and a second agent that tries to prove each one wrong",
+    description:
+      "The skill from the reel. Install it in Claude Code with one line, ask it to audit your codebase, and it maps your app, sends isolated hunters through it, and hands every candidate to a fresh verifier before anything reaches the report. Here is the install line, what to type, the six phases, and what to know before you run it.",
+    date: "2026-12-03",
+    keyword: "FORTRESS",
+    kind: "the skill",
+    tools: [
+      {
+        name: "security-audit (Cloudflare)",
+        what: "A coding-agent skill that turns your agent into a security auditor. It runs a six-phase audit and writes confirmed, needs_validation and rejected findings to findings.json, each checked by an agent that did not find it. MIT. 81,589 stars on Dec 3, 2026.",
+        href: SEC_REPO,
+        icon: "shield",
+        install: ["npx skills add https://github.com/cloudflare/security-audit-skill --skill security-audit"],
+        note: "Run it in your terminal. Add --global to install it for every project. The Skills CLI asks which agent to install it for; pick Claude Code.",
+      },
+    ],
+    about: {
+      intro: [
+        "This is the skill from the reel. Cloudflare wrote it, ran it on its own code first, and grew it into a larger in-house system. The skill is free and its code is public. My own booking system already scans its packages for known problems every morning; this skill is different, because it reads the code you wrote yourself. Read from the repo and Cloudflare's blog on Dec 3, 2026.",
+      ],
+      chaptersLabel: "How to use it",
+      chapters: [
+        {
+          title: "1. Install it",
+          text: ["One line in your terminal. It uses the Skills CLI from skills.sh."],
+          code: [{ label: "Terminal", body: "npx skills add https://github.com/cloudflare/security-audit-skill \\\n  --skill security-audit" }],
+          bullets: [
+            "Add --global to install it for your user instead of one project.",
+            "Run npx skills --help to see how to pick the agent (Claude Code, Codex and others).",
+          ],
+        },
+        {
+          title: "2. Ask for an audit",
+          text: ["Open Claude Code in the project you want to check and ask in plain words. These three are the README's own examples."],
+          code: [{ label: "Any of these", body: "security audit this codebase\n\nfind security vulnerabilities in ./src\n\ndo a security review, output to ~/audits/my-project" }],
+          bullets: [
+            "A plain audit request runs the full audit. A security question gets a shorter answer instead (the README calls it guidance mode).",
+            "If you do not name a folder, the report goes to ~/security-audit-skill/<repo-name>/run-<N>, outside your project.",
+          ],
+        },
+        {
+          title: "3. What it does, in six phases",
+          text: ["These are the README's own names for the phases."],
+          bullets: [
+            "Reconnaissance: maps the architecture, trust boundaries and input surfaces into architecture.md and coverage-ledger.json.",
+            "Coverage-led hunting: isolated hunters work through the map, with separate classes for logins and auth, data isolation, APIs and messaging, and prompt injection in apps that use AI.",
+            "Candidate validation: every candidate goes to a fresh verifier that tries to disprove it. The README: \"The agent that checks a finding is never the agent that found it.\"",
+            "Structured output: confirmed, needs_validation and rejected records in findings.json, checked against report-schema.json.",
+            "Independent record verification: fresh agents check the final claims against the source again.",
+            "Target-neutral reporting: REPORT.md, FINDINGS-DETAIL.md and NEEDS-VALIDATION.md, built from the verified records.",
+          ],
+        },
+        {
+          title: "4. Know this before you run it",
+          bullets: [
+            "It needs an agent whose model can use tools and run sub-agents in parallel, plus Node.js for its two validators.",
+            "It will only run your app's code inside a sandbox with no internet access. Without one, it keeps those findings as needs_validation instead of running anything.",
+            "One run finds about half of what several runs find. The README says: \"In our test runs, a single run found roughly half of the vulnerabilities that repeated runs found in total.\" Run it more than once; later runs build on the earlier ones.",
+            "The skill is free. The audit uses your agent's model, so it uses your plan or API credits like any long task.",
+          ],
+        },
+        {
+          title: "Where the 7,000 comes from",
+          text: [
+            "Cloudflare's blog post says the in-house system that grew from this skill \"left 7,245 actionable findings for engineering teams to act on\". That number is for Cloudflare's own pipeline, not for one run of the skill, and the post says they are not live, unpatched holes in production.",
+          ],
+        },
+      ],
+      notes: [
+        "Star counts are from the GitHub API on Dec 3, 2026 and will change. The install line and quotes are copied from the README and SKILL.md on the same day; check the repo if a command fails.",
+        "The findings shown in the reel are the example records from the repo's own tests (validate-findings.test.cjs), not results from a real audit.",
+        "This page is not affiliated with Cloudflare or Anthropic.",
+        [
+          "Sources: ",
+          { text: "cloudflare/security-audit-skill", href: SEC_REPO },
+          " · ",
+          { text: "SKILL.md", href: SEC_SKILL_MD },
+          " · ",
+          { text: "Cloudflare blog: Build your own vulnerability harness", href: SEC_BLOG },
+          " · ",
+          { text: "skills.sh", href: SEC_SKILLS_CLI },
+        ],
+      ],
+    },
+  },
   {
     number: 92,
     slug: "92-claude-start",
