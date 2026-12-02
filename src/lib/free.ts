@@ -37,6 +37,7 @@ import type { ConnectDemoKind } from "@/app/free/connect/ConnectDemos";
 import type { DuelDemoKind } from "@/app/free/duel/DuelDemos";
 import type { CraftDemoKind } from "@/app/free/craft/CraftDemos";
 import type { ModsDemoKind } from "@/app/free/mods/ModsDemos";
+import type { CodingDemoKind } from "@/app/free/coding/CodingDemos";
 
 export type ToolIcon =
   | "palette"
@@ -223,6 +224,8 @@ export type DropChapter = {
   craft?: CraftDemoKind;
   /** a live figure drawn for /free/91 (src/app/free/mods) */
   mods?: ModsDemoKind;
+  /** a live figure drawn for /free/93 (src/app/free/coding) */
+  coding?: CodingDemoKind;
 };
 
 export type DropAbout = {
@@ -526,6 +529,15 @@ const SENIOR_KARPATHY = "https://github.com/multica-ai/andrej-karpathy-skills";
 const SENIOR_ADHD = "https://github.com/ayghri/i-have-adhd";
 const SENIOR_OCTOPUS = "https://github.com/nyldn/claude-octopus";
 
+// free/93: five plugins for vibe coding with Claude Code or Codex. Every command and quoted line is from each repo's README, read on Dec 2, 2026.
+// The same addresses, lines and quotes as src/app/free/coding/data.ts; src/app/free/coding/data.test.mjs keeps them equal.
+const CG_PLAYWRIGHT = "https://github.com/microsoft/playwright-cli";
+const CG_SUPABASE = "https://github.com/supabase-community/supabase-plugin";
+const CG_SUPABASE_DOCS = "https://supabase.com/docs/guides/ai-tools/plugins";
+const CG_STRIX = "https://github.com/usestrix/strix";
+const CG_SKILLUI = "https://github.com/amaancoderx/npxskillui";
+const CG_CONTEXT7 = "https://github.com/upstash/context7";
+
 // free/91: Claude Code mods. Every quoted line is from the official docs and the launch post, read on Dec 1, 2026.
 // The same addresses, quotes and prompts as src/app/free/mods/data.ts; src/app/free/mods/data.test.mjs keeps them equal.
 const MODS_OVERVIEW = "https://code.claude.com/docs/en/plugins/mods/overview";
@@ -732,6 +744,204 @@ const drops: FreeDrop[] = [
           { text: "Official sample mods", href: MODS_SAMPLES },
           " · ",
           { text: "Release v2.1.287", href: MODS_RELEASE },
+        ],
+      ],
+    },
+  },
+  // The list is sorted by number when it is read (getDrops), so the place of an entry in this file does not matter.
+  {
+    number: 93,
+    slug: "93-vibe-plugins",
+    title: "5 plugins for vibe coding with Claude Code or Codex",
+    description:
+      "The five from the reel: a browser your agent can drive, your Supabase database from the chat, a security scan, a design system turned into files, and current docs instead of old ones. For each: what it does, the exact install command from its README, and what you need before it works.",
+    date: "2026-12-02",
+    keyword: "CODING",
+    kind: "5 plugins",
+    tools: [
+      {
+        name: "Playwright CLI",
+        what: "A command-line browser for coding agents, from Microsoft. Its README: \"Token-efficient. Does not force page data into LLM.\" Apache-2.0. 15,604 stars on Dec 2, 2026.",
+        href: CG_PLAYWRIGHT,
+        icon: "browser",
+      },
+      {
+        name: "Supabase plugin",
+        what: "\"Official Supabase plugin for Claude Code, Cursor, Codex, Antigravity, and other AI coding agents\": the Supabase MCP server plus two skills.",
+        href: CG_SUPABASE,
+        icon: "cpu",
+      },
+      {
+        name: "Strix",
+        what: "\"The open-source AI pentesting tool. Autonomous AI hackers that find and fix your app's vulnerabilities.\" Apache-2.0. 78,645 stars on Dec 2, 2026.",
+        href: CG_STRIX,
+        icon: "shield",
+      },
+      {
+        name: "SkillUI",
+        what: "\"Reverse-engineer any design system into a Claude-ready skill. Pure static analysis. No AI. No API keys.\" MIT per its README. 2,528 stars on Dec 2, 2026.",
+        href: CG_SKILLUI,
+        icon: "palette",
+      },
+      {
+        name: "Context7",
+        what: "Up-to-date, version-specific documentation and code examples, handed to your coding agent. MIT. 65,770 stars on Dec 2, 2026.",
+        href: CG_CONTEXT7,
+        icon: "notebook",
+      },
+    ],
+    about: {
+      intro: [
+        "These are the five from the reel. For each one: what it does, the exact install command from its README, and what you need before it works. I already work with two of the tools behind them: my company's website keeps its blog in Supabase, and the browser tests of my booking system run on Playwright. Every command here was checked against its README on Dec 2, 2026.",
+      ],
+      chaptersLabel: "The five",
+      chapters: [
+        {
+          title: "Pick one, get its install line",
+          text: [
+            "Tap a name. Its card shows what it does, what you need before it works, and the line to copy. The full section for each is further down, in the reel's order.",
+          ],
+          bullets: [
+            "Four of the five install from your terminal. The Supabase plugin installs from your agent's plugin marketplace.",
+            "Read the \"before it works\" line first. Each one needs something on your machine or an account.",
+          ],
+          coding: "picker",
+        },
+        {
+          title: "1. Playwright CLI: a real browser your agent can drive",
+          text: [
+            [
+              { text: "Playwright CLI", href: CG_PLAYWRIGHT },
+              " is Microsoft's command-line browser for coding agents. The README's heading is \"Playwright CLI with SKILLS\", and its first point is \"Token-efficient. Does not force page data into LLM.\" Your agent runs short commands, and the page stays in the browser instead of filling the chat.",
+            ],
+          ],
+          bullets: [
+            "Before it works: Node.js 20 or newer.",
+            "Install: the two lines below, in your terminal, one at a time. The second one adds the skills your agent reads.",
+            "The figure steps through the README's demo: open a page, type, press Enter, take a screenshot.",
+            "To let the agent see what went wrong, the README lists two more commands: one for console messages, one for network requests.",
+          ],
+          coding: "playwright",
+          commands: ["npm install -g @playwright/cli@latest", "playwright-cli install --skills"],
+          code: [
+            {
+              label: "The README's demo",
+              body: "playwright-cli open https://demo.playwright.dev/todomvc/ --headed\nplaywright-cli type \"Buy groceries\"\nplaywright-cli press Enter\nplaywright-cli screenshot",
+            },
+            {
+              label: "Read the page",
+              body: "playwright-cli console [min-level]   # list console messages\nplaywright-cli requests              # list all network requests since loading the page",
+            },
+          ],
+        },
+        {
+          title: "2. Supabase plugin: your database, from the chat",
+          text: [
+            [
+              "The README calls it the \"Official Supabase plugin for Claude Code, Cursor, Codex, Antigravity, and other AI coding agents\" (",
+              { text: "supabase-community/supabase-plugin", href: CG_SUPABASE },
+              "). It gives your agent three things:",
+            ],
+          ],
+          bullets: [
+            ["the Supabase MCP server (", { code: "https://mcp.supabase.com/mcp" }, ") to manage your projects, databases, and Edge Functions"],
+            ["the ", { code: "supabase" }, " skill for general Supabase product guidance"],
+            ["the ", { code: "supabase-postgres-best-practices" }, " skill for Postgres performance and schema guidance"],
+            [
+              "Install: the README prints no command. Its words: \"Install the plugin from your agent's plugin marketplace, or follow the steps for your agent in the Supabase docs\" (",
+              { text: "supabase.com/docs/guides/ai-tools/plugins", href: CG_SUPABASE_DOCS },
+              ").",
+            ],
+            "Before it works: a Supabase account. \"The first time your agent uses the MCP server, it opens your browser so you can sign in to Supabase and authorize access.\"",
+            "My caution: an agent with database access can change real data. Start on a test project, not the one your customers use.",
+          ],
+          coding: "supabase",
+        },
+        {
+          title: "3. Strix: a security scan before you ship",
+          text: [
+            [
+              { text: "Strix", href: CG_STRIX },
+              " describes itself as \"The open-source AI pentesting tool. Autonomous AI hackers that find and fix your app's vulnerabilities.\" A pentest is a test where someone attacks your app on purpose to find the holes first.",
+            ],
+          ],
+          bullets: [
+            "Before it works: Docker (running) and an LLM API key from a supported provider.",
+            "Install and first run: the four lines below, in your terminal. The STRIX_LLM value is the README's example, so set it to the provider and model you use, and put your own key in the third line.",
+            ["\"Results are saved to ", { code: "strix_runs/<run-name>" }, "\"."],
+            "The open-source version is free, but you pay for your own LLM usage while it runs.",
+            "Only test apps you own or are allowed to test.",
+          ],
+          coding: "strix",
+          commands: [
+            "curl -sSL https://strix.ai/install | bash",
+            "export STRIX_LLM=\"vercel_ai_gateway/zai/glm-5.3\"",
+            "export LLM_API_KEY=\"your-api-key\"",
+            "strix --target ./app-directory",
+          ],
+        },
+        {
+          title: "4. SkillUI: a design system your agent can read",
+          text: [
+            [
+              { text: "SkillUI", href: CG_SKILLUI },
+              ": \"Reverse-engineer any design system into a Claude-ready skill. Pure static analysis. No AI. No API keys.\" You point it at a site, and it writes the colors, fonts and rules into files your agent loads.",
+            ],
+          ],
+          bullets: [
+            "Before it works: Node.js 18+.",
+            "Install: the line below. Then run the quick start and ask: \"Build me a landing page that matches this design system\".",
+            "What it writes, at the top level: notion-design.skill, SKILL.md, CLAUDE.md, DESIGN.md, references/, screens/, tokens/ and fonts/.",
+            "Ultra mode needs Playwright as well (the last block below).",
+            "My caution: copying another company's exact look for a public site is a brand and trademark question. Use it to learn how a system is built, or run it on your own site.",
+            "Licence: the README says MIT, but the repo has no LICENSE file.",
+          ],
+          coding: "skillui",
+          commands: ["npm install -g skillui"],
+          code: [
+            { label: "Quick start", body: "skillui --url https://notion.so\ncd notion-design && claude" },
+            { label: "For Ultra mode", body: "npm install playwright\nnpx playwright install chromium" },
+          ],
+        },
+        {
+          title: "5. Context7: current docs instead of old ones",
+          text: [
+            [
+              "The README: \"Context7 pulls up-to-date, version-specific documentation and code examples straight from the source — and gives them to your coding agent.\" (",
+              { text: "upstash/context7", href: CG_CONTEXT7 },
+              "). A model only knows the library versions it was trained on. This hands it the docs for the version you use.",
+            ],
+          ],
+          bullets: [
+            "Before it works: Node.js 22.13 or newer for the ctx7 CLI.",
+            "Install: the line below. The README on what it does: \"Authenticates via OAuth, generates an API key, and installs the appropriate skill\".",
+            "\"Get a free API key at context7.com/dashboard for higher rate limits.\"",
+            "To use it, add \"use context7\" to a prompt. The README's example is in the first block below.",
+            "The CLI has two commands of its own, in the second block.",
+          ],
+          coding: "context7",
+          commands: ["npx ctx7 setup"],
+          code: [
+            { label: "Prompt", body: "How do I set up a Next.js 16 proxy? use context7" },
+            { label: "CLI", body: "ctx7 library <name> <query>\nctx7 docs <libraryId> <query>" },
+          ],
+        },
+      ],
+      notes: [
+        "Every command and quoted line was checked against each repo's README on Dec 2, 2026. Star counts are from the same day and will change. Check each repo before you install.",
+        "The figures are drawings made for this page. The commands, file names and quoted lines in them are the READMEs' own; the browser page, the scan and the documents are illustrations.",
+        "This page is not affiliated with Microsoft, Supabase, Strix, Upstash, Anthropic, OpenAI or the author of SkillUI.",
+        [
+          "Sources (checked Dec 2, 2026): ",
+          { text: "microsoft/playwright-cli", href: CG_PLAYWRIGHT },
+          " · ",
+          { text: "supabase-community/supabase-plugin", href: CG_SUPABASE },
+          " · ",
+          { text: "usestrix/strix", href: CG_STRIX },
+          " · ",
+          { text: "amaancoderx/npxskillui", href: CG_SKILLUI },
+          " · ",
+          { text: "upstash/context7", href: CG_CONTEXT7 },
         ],
       ],
     },
