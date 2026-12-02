@@ -624,7 +624,7 @@ const drops: FreeDrop[] = [
         {
           title: "4. Know this before you run it",
           bullets: [
-            "It needs an agent whose model can use tools and run sub-agents in parallel, plus Node.js for its two validators.",
+            "It needs an agent whose model can use tools and run sub-agents in parallel, plus Node.js for its two validators. The Skills CLI itself needs Node.js 22.20 or later.",
             "It will only run your app's code inside a sandbox with no internet access. Without one, it keeps those findings as needs_validation instead of running anything.",
             "One run finds about half of what several runs find. The README says: \"In our test runs, a single run found roughly half of the vulnerabilities that repeated runs found in total.\" Run it more than once; later runs build on the earlier ones.",
             "The skill is free. The audit uses your agent's model, so it uses your plan or API credits like any long task.",
@@ -633,7 +633,7 @@ const drops: FreeDrop[] = [
         {
           title: "Where the 7,000 comes from",
           text: [
-            "Cloudflare's blog post says the in-house system that grew from this skill \"left 7,245 actionable findings for engineering teams to act on\". That number is for Cloudflare's own pipeline, not for one run of the skill, and the post says they are not live, unpatched holes in production.",
+            "Cloudflare's blog post says its in-house security pipeline \"left 7,245 actionable findings for engineering teams to act on\". That pipeline is the harness that grew from this skill plus findings from another harness, so the number is not for one run of the skill. The post also says they do not represent active, unpatched holes in its live production environment.",
           ],
         },
       ],
