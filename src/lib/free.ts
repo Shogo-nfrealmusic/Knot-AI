@@ -565,7 +565,89 @@ const SEC_SKILL_MD = "https://github.com/cloudflare/security-audit-skill/blob/ma
 const SEC_BLOG = "https://blog.cloudflare.com/build-your-own-vulnerability-harness";
 const SEC_SKILLS_CLI = "https://skills.sh";
 
+// free/95: OpenAI's dots on ChatGPT Plus. Plans, approvals and the example jobs are from OpenAI's posts and help pages,
+// read on Dec 4, 2026. The five requests are written from OpenAI's own examples; none of them was run.
+const DOTS_MORE = "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/";
+const DOTS_INTRO = "https://openai.com/index/introducing-dots/";
+const DOTS_NOTES = "https://help.openai.com/en/articles/6825453-chatgpt-release-notes";
+const DOTS_PLUS = "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus";
+const DOTS_POST = "https://x.com/OpenAI/status/2128136924430991456";
+
 const drops: FreeDrop[] = [
+  {
+    number: 95,
+    slug: "95-dots-plus",
+    title: "OpenAI's dots are on the $20 Plus plan: the first five jobs I'd hand a dot",
+    description:
+      "The five jobs from the reel, written out so you can paste them into your dot. Plus what a dot is, which plans have it, and how approvals work, from OpenAI's own pages.",
+    date: "2026-12-04",
+    keyword: "DOT",
+    kind: "5 jobs",
+    icon: "robot",
+    tools: [],
+    about: {
+      intro: [
+        "Dots are OpenAI's always-on agents in ChatGPT. Each one has its own cloud computer and browser, works with the apps you connect, and keeps working on your goals in the background. On Dec 2, 2026, OpenAI began rolling them out to ChatGPT Plus ($20 a month). I have not used one yet; the jobs below are the ones I would start with, written from OpenAI's own examples. Read from OpenAI's posts and help pages on Dec 4, 2026.",
+      ],
+      chaptersLabel: "Start here",
+      chapters: [
+        {
+          title: "Who has it",
+          bullets: [
+            "OpenAI, Dec 2, 2026: \"Dots are now available globally on Plus, Pro, Business Standard, and Business Premium plans and are enabled by default on ChatGPT Enterprise.\"",
+            "The same post adds the EEA, the UK and Switzerland. The release notes say Plus users need to be 18 or older and in a supported region.",
+            "Free and Go plans do not include dots (ChatGPT pricing page).",
+            "Plus is $20 a month (OpenAI Help Center). Dots come with \"temporarily extended usage\"; OpenAI has not published the long-term limits yet.",
+          ],
+        },
+        {
+          title: "How approvals work",
+          bullets: [
+            "OpenAI says a dot keeps \"checking with you before taking important actions\", \"such as drafting an email and waiting for your approval to send it.\"",
+            "Purchases with ChatGPT Wallet (US only for now): \"You review and approve every purchase.\"",
+            "OpenAI also says: \"Dots can still make mistakes, so always review consequential work.\"",
+          ],
+        },
+        {
+          title: "The first five jobs I'd hand a dot",
+          text: ["Paste one at a time. Jobs 3 and 5 tell the dot to wait for your OK before sending anything; the others only flag or remind."],
+          code: [
+            { label: "1. Bills that go up", body: "Keep an eye on my recurring bills and flag any unexpected increases." },
+            { label: "2. Morning brief", body: "Every weekday at 8 AM, tell me what needs me today: unpaid invoices, client emails I haven't answered, and today's calendar. Keep it to five lines." },
+            { label: "3. Late payments", body: "Track the invoices I send. When one is 7 days past due, draft a short, polite reminder to the client and show it to me. Don't send anything until I say so." },
+            { label: "4. Promises to clients", body: "Keep my sales pipeline moving: track what I've promised each prospect, and remind me the day before each promise is due." },
+            { label: "5. Price drops", body: "Check receipts in my inbox for things I've bought recently that have since dropped in price. Ask me before starting a refund request." },
+          ],
+          bullets: [
+            "Job 1 is OpenAI's own example wording. Job 5 is adapted from OpenAI's example (\"Check receipts in my inbox…\", \"ask me before starting a request\"). Jobs 2, 3 and 4 are built from OpenAI's examples (\"Tell me what needs me today\", the overdue-invoice demo video, and \"Keep your sales pipeline moving by tracking what you've promised each prospect\").",
+            "For the invoice and email jobs, the dot needs access to the app where those live (your email, or your invoicing tool if it is one of the connected apps).",
+          ],
+        },
+        {
+          title: "What the reel showed",
+          text: [
+            "The clips are OpenAI's own videos from Dec 2, 2026: a dot sends a morning brief with a nine-day overdue invoice, drafts the reminder, sends it after approval, and reports the payment that evening; and a dot spots a $300 price drop on a TV and drafts the refund request.",
+          ],
+        },
+      ],
+      notes: [
+        "Plans, prices and limits are from OpenAI's pages on Dec 4, 2026 and will change. Check the release notes for your region.",
+        "This page is not affiliated with OpenAI.",
+        [
+          "Sources: ",
+          { text: "Bringing dots to more people in ChatGPT", href: DOTS_MORE },
+          " · ",
+          { text: "Introducing dots", href: DOTS_INTRO },
+          " · ",
+          { text: "ChatGPT release notes", href: DOTS_NOTES },
+          " · ",
+          { text: "What is ChatGPT Plus?", href: DOTS_PLUS },
+          " · ",
+          { text: "@OpenAI on X", href: DOTS_POST },
+        ],
+      ],
+    },
+  },
   {
     number: 94,
     slug: "94-security-audit",
