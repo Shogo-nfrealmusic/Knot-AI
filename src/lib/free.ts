@@ -573,7 +573,86 @@ const DOTS_NOTES = "https://help.openai.com/en/articles/6825453-chatgpt-release-
 const DOTS_PLUS = "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus";
 const DOTS_POST = "https://x.com/OpenAI/status/2128136924430991456";
 
+// free/96: ECC (affaan-m/ECC). Commands, counts and quotes are from the repo's README, agents/ and commands/, read on Dec 4, 2026
+// (GitHub API: 316,244 stars, MIT, created Jan 18, 2026). Nothing on this page was installed or run by me.
+const ECC_REPO = "https://github.com/affaan-m/ECC";
+const ECC_README = "https://github.com/affaan-m/ECC#readme";
+const ECC_AGENTS = "https://github.com/affaan-m/ECC/tree/main/agents";
+const ECC_COMMANDS = "https://github.com/affaan-m/ECC/tree/main/commands";
+
 const drops: FreeDrop[] = [
+  {
+    number: 96,
+    slug: "96-ecc",
+    title: "ECC: 72 AI agents for Claude Code in one free install",
+    description:
+      "The two install commands from the reel, the four things to ask it, and what each one maps to in the repo. Written from ECC's own README, read on Dec 4, 2026.",
+    date: "2026-12-04",
+    keyword: "ECC",
+    kind: "Install guide",
+    icon: "robot",
+    tools: [],
+    about: {
+      intro: [
+        "ECC is an MIT-licensed open-source plugin for Claude Code. Its README lists \"72 agents, 328 skills, and 99 legacy command shims, plus hooks, rules, memory, continuous learning, and AgentShield security scanning.\" It also has paths for Codex, Cursor and other tools. Everything below is from the repo on Dec 4, 2026. I have not installed it myself; I run five agents of my own in Claude Code.",
+      ],
+      chaptersLabel: "Start here",
+      chapters: [
+        {
+          title: "Install it in Claude Code",
+          text: ["Type these two lines inside Claude Code (README, \"Claude Code details\"):"],
+          code: [
+            { label: "1. Add the marketplace", body: "/plugin marketplace add https://github.com/affaan-m/ECC" },
+            { label: "2. Install the plugin", body: "/plugin install ecc@ecc" },
+            { label: "Check what is installed", body: "/plugin list ecc@ecc" },
+          ],
+          bullets: [
+            "README: \"Do not stack install methods.\" Pick the plugin path or the guided setup, not both. Installing twice into the same tool can duplicate skills, commands and hooks.",
+            "README: install only from the official sources (the GitHub repo affaan-m/ECC, the npm packages ecc-universal and ecc-agentshield, the plugin slug ecc@ecc, and ecc.tools). It warns that unofficial mirrors may contain malware.",
+            "The guided setup needs Node.js 18 or newer.",
+          ],
+        },
+        {
+          title: "The four asks from the reel",
+          text: ["README: \"Start with the workflow you need, not the full catalog.\" Plugin commands use the ecc: prefix."],
+          code: [
+            { label: "Plan it (planner agent)", body: "/ecc:plan \"Add user authentication with OAuth\"" },
+            { label: "Build it (tdd-workflow skill)", body: "Use the tdd-workflow skill to build this feature, tests first." },
+            { label: "Secure it", body: "/security-scan" },
+            { label: "Test it", body: "/test-coverage" },
+          ],
+          bullets: [
+            "Plan: the planner agent is an \"Expert planning specialist for complex features and refactoring.\" For system design, the README pairs /ecc:plan with the architect agent.",
+            "Build: the tdd-guide agent is a \"Test-Driven Development specialist enforcing write-tests-first methodology.\"",
+            "Secure: the security-reviewer agent \"Flags secrets, SSRF, injection, unsafe crypto, and OWASP Top 10 vulnerabilities.\" The /security-scan command runs AgentShield on your agent setup, and AgentShield is a separate tool (the ecc-agentshield npm package) that you install and review yourself first.",
+            "Test: /test-coverage will \"Analyze coverage, identify gaps, and generate missing tests toward the target threshold.\" The README's production checklist says \"verify 80%+ coverage\".",
+          ],
+        },
+        {
+          title: "What the numbers mean",
+          bullets: [
+            "72 agents: the files in the repo's agents/ folder (planner, architect, code-reviewer, security-reviewer, tdd-guide, build-error-resolver and more).",
+            "328 skills and 99 command shims: the README's own count. The README calls skills \"the primary workflow surface\".",
+            "Stars: 316,244 on Dec 4, 2026 (GitHub API). The repo was created on Jan 18, 2026.",
+          ],
+        },
+      ],
+      notes: [
+        "Counts, commands and quotes are from ECC's README and repo files on Dec 4, 2026 and will change. Check the README before you install.",
+        "This page is not affiliated with ECC or Anthropic.",
+        [
+          "Sources: ",
+          { text: "affaan-m/ECC on GitHub", href: ECC_REPO },
+          " · ",
+          { text: "README", href: ECC_README },
+          " · ",
+          { text: "agents/", href: ECC_AGENTS },
+          " · ",
+          { text: "commands/", href: ECC_COMMANDS },
+        ],
+      ],
+    },
+  },
   {
     number: 95,
     slug: "95-dots-plus",
