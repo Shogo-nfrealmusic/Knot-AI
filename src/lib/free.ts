@@ -586,7 +586,99 @@ const CRAFT_APPS = "https://getartcraft.com/apps";
 const CRAFT_ORG = "https://github.com/storytold";
 const PHOTOCRAFT_REPO = "https://github.com/storytold/photocraft";
 
+// free/98: Qwen4-35B-A3B running locally. Model facts are from Qwen's post, model card and Hugging Face blog; memory numbers from
+// Unsloth, LM Studio and Ollama, read on Dec 5, 2026. Nothing here was installed or run by me.
+const QWEN_POST = "https://x.com/Alibaba_Qwen/status/2128672205282435077";
+const QWEN_CARD = "https://huggingface.co/Qwen/Qwen4-35B-A3B";
+const QWEN_BLOG = "https://huggingface.co/blog/qwen4";
+const QWEN_UNSLOTH = "https://unsloth.ai/docs/models/qwen4";
+const QWEN_LMSTUDIO = "https://lmstudio.ai/models/qwen4";
+const QWEN_LMSTUDIO_OFFLINE = "https://lmstudio.ai/docs/app/offline";
+const QWEN_OLLAMA = "https://ollama.com/library/qwen4";
+
 const drops: FreeDrop[] = [
+  {
+    number: 98,
+    slug: "98-qwen4-local",
+    title: "Run Qwen4 on your own computer, free and offline",
+    description:
+      "The four steps from the reel, how much memory you really need, and what a local model is good and bad at. Written from Qwen's, LM Studio's, Unsloth's and Ollama's own pages, read on Dec 5, 2026.",
+    date: "2026-12-05",
+    keyword: "QWEN",
+    kind: "Setup guide",
+    icon: "cpu",
+    tools: [],
+    about: {
+      intro: [
+        "Qwen4-35B-A3B is an AI model from Alibaba's Qwen team, released on Dec 4, 2026. It is open-weight under the Apache 2.0 license, so you can download it, run it on your own computer and use it commercially. Qwen describes it as \"A native multimodal MoE model (35B total, 3B activated), 1M-token native context.\" Alibaba's own claim is that it \"matches Qwen3.8-Flash-Next at ~1/3 the size\". The model card says it reads text, images and video; what you can actually feed it depends on the app you run it in. I have not run it myself.",
+      ],
+      chaptersLabel: "Start here",
+      chapters: [
+        {
+          title: "Why \"3B active\" does not mean small",
+          bullets: [
+            "The model has 35B parameters in total, but only 3B work on each word it writes. That makes it fast.",
+            "It does not make it light. LM Studio: \"the active parameter count is not the model's memory requirement\". All 35B still have to fit in your computer's memory.",
+          ],
+        },
+        {
+          title: "How much memory you need (as of Dec 5, 2026)",
+          bullets: [
+            [{ text: "LM Studio", href: QWEN_LMSTUDIO }, ": \"To run the smallest Qwen4, you need at least 22 GB of RAM.\" The download is 21.50 GB."],
+            [{ text: "Unsloth", href: QWEN_UNSLOTH }, ": \"3-bit GGUFs run on 18GB RAM, with 20GB engram on SSD.\" and \"Start with 4-bit UD-IQ4_XS on a Mac with 24 GB of unified memory or a 24 GB GPU\"."],
+            [{ text: "Ollama", href: QWEN_OLLAMA }, ": the default download is about 36 to 37 GB."],
+          ],
+        },
+        {
+          title: "The four steps from the reel",
+          bullets: [
+            "1. Check your RAM. LM Studio's version needs 22 GB or more.",
+            [
+              "2. Install LM Studio (free) from ",
+              { text: "lmstudio.ai", href: "https://lmstudio.ai" },
+              ".",
+            ],
+            "3. Search \"Qwen4\" in LM Studio and download qwen/qwen4-35b-a3b (about 21.5 GB).",
+            "4. Chat offline. LM Studio docs: \"Once you have an LLM onto your machine, the model will run locally and you should be good to go entirely offline.\"",
+          ],
+        },
+        {
+          title: "If you use the terminal: Ollama",
+          code: [{ label: "Download and run Qwen4 (Ollama)", body: "ollama run qwen4" }],
+          bullets: ["The default download is about 36 to 37 GB, so it needs more memory than LM Studio's smallest version."],
+        },
+        {
+          title: "Good for, and not for",
+          bullets: [
+            "Good for private drafts, like customer emails you'd rather keep off other companies' servers.",
+            "Good for long documents, and for trying things without paying per message.",
+            "Not a replacement for the top hosted models on hard coding work.",
+            "Needs a computer with a lot of memory. With 8 or 16 GB, even the smallest versions above will not fit.",
+          ],
+        },
+      ],
+      notes: [
+        "Model facts and memory numbers are from the pages below on Dec 5, 2026 and will change. The \"~1/3 the size\" comparison is Alibaba's own claim.",
+        "This page is not affiliated with Alibaba, Qwen, LM Studio, Unsloth or Ollama.",
+        [
+          "Sources: ",
+          { text: "@Alibaba_Qwen on X", href: QWEN_POST },
+          " · ",
+          { text: "Model card", href: QWEN_CARD },
+          " · ",
+          { text: "Hugging Face blog", href: QWEN_BLOG },
+          " · ",
+          { text: "Unsloth", href: QWEN_UNSLOTH },
+          " · ",
+          { text: "LM Studio", href: QWEN_LMSTUDIO },
+          " · ",
+          { text: "LM Studio offline docs", href: QWEN_LMSTUDIO_OFFLINE },
+          " · ",
+          { text: "Ollama", href: QWEN_OLLAMA },
+        ],
+      ],
+    },
+  },
   {
     number: 97,
     slug: "97-craft-apps",
