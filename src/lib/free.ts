@@ -580,7 +580,85 @@ const ECC_README = "https://github.com/affaan-m/ECC#readme";
 const ECC_AGENTS = "https://github.com/affaan-m/ECC/tree/main/agents";
 const ECC_COMMANDS = "https://github.com/affaan-m/ECC/tree/main/commands";
 
+// free/97: the Craft apps (storytold). Pairings are from each repo's docs/target-app-parity.md title; quotes from the READMEs and
+// getartcraft.com/apps, read on Dec 5, 2026 (GitHub API: PhotoCraft 83,045 stars, Apache-2.0). Nothing here was installed or run by me.
+const CRAFT_APPS = "https://getartcraft.com/apps";
+const CRAFT_ORG = "https://github.com/storytold";
+const PHOTOCRAFT_REPO = "https://github.com/storytold/photocraft";
+
 const drops: FreeDrop[] = [
+  {
+    number: 97,
+    slug: "97-craft-apps",
+    title: "The 7 free Craft apps that each go after an Adobe app",
+    description:
+      "Official download pages for all seven, which Adobe app each one targets, how PhotoCraft talks to AI agents over MCP, and what \"early alpha\" means. Written from the apps' own READMEs, read on Dec 5, 2026.",
+    date: "2026-12-05",
+    keyword: "CRAFT",
+    kind: "Download links",
+    icon: "palette",
+    tools: [],
+    about: {
+      intro: [
+        "The Craft apps are open-source desktop apps written from scratch in Rust by storytold (ArtCraft). The site says they are \"free to use\" and that \"Everything runs locally on your own files.\" Each app's own repo has a parity document that names the Adobe app it is measured against. They are young: the site marks several as early alpha and the rest as in development. I have not installed them myself; my photo company still pays for Adobe.",
+      ],
+      chaptersLabel: "The seven",
+      chapters: [
+        {
+          title: "Download pages (official)",
+          text: ["Download from the official page for each app. The site links its installers to the apps' GitHub releases."],
+          bullets: [
+            [{ text: "PhotoCraft", href: `${CRAFT_APPS}/photocraft` }, " (vs Adobe Photoshop)"],
+            [{ text: "FilmCraft", href: `${CRAFT_APPS}/filmcraft` }, " (vs Adobe Premiere Pro)"],
+            [{ text: "EffectCraft", href: `${CRAFT_APPS}/effectcraft` }, " (vs After Effects)"],
+            [{ text: "VectorCraft", href: `${CRAFT_APPS}/vectorcraft` }, " (vs Adobe Illustrator)"],
+            [{ text: "LightCraft", href: `${CRAFT_APPS}/lightcraft` }, " (vs Adobe Lightroom)"],
+            [{ text: "PdfCraft", href: `${CRAFT_APPS}/pdfcraft` }, " (vs Adobe Acrobat Pro)"],
+            [{ text: "DesignCraft", href: `${CRAFT_APPS}/designcraft` }, " (vs Adobe InDesign)"],
+          ],
+        },
+        {
+          title: "What the reel said, in the READMEs' words",
+          bullets: [
+            "PhotoCraft: \"Open, edit and save layered Photoshop documents.\"",
+            "FilmCraft: \"A timeline you already know.\" and \"No FFmpeg inside.\" Its H.264, HEVC, ProRes and AAC codecs are its own Rust code.",
+            "EffectCraft: \"308 built-in effects\" and \"3D cameras and lights\".",
+            "LightCraft: \"No account, no cloud, no telemetry, no subscription.\"",
+            "PhotoCraft lists macOS, Windows, Linux, FreeBSD and the web.",
+          ],
+        },
+        {
+          title: "Let an AI agent drive PhotoCraft (MCP)",
+          text: ["PhotoCraft README: \"Every action is a command, so you can drive the same engine from the UI, the CLI, a JSON control channel or an MCP server.\" It starts the MCP server with:"],
+          code: [
+            { label: "Start PhotoCraft's MCP server (README)", body: "photocraft-cli mcp" },
+          ],
+          bullets: [
+            "Add that command as an MCP server in your AI tool (Claude, for example). Check the README's \"Built for agents\" section for the current setup first.",
+          ],
+        },
+        {
+          title: "Before you cancel Adobe",
+          bullets: [
+            "PhotoCraft README: \"it is not yet a Photoshop replacement for daily professional work.\" Its status badge says early alpha.",
+            "Try the app on a copy of your files first, and keep your current tool for client work until it does what you need.",
+          ],
+        },
+      ],
+      notes: [
+        "Pairings, counts and quotes are from the apps' repos and getartcraft.com on Dec 5, 2026 and will change.",
+        "This page is not affiliated with storytold, ArtCraft or Adobe. Adobe product names are trademarks of Adobe.",
+        [
+          "Sources: ",
+          { text: "getartcraft.com/apps", href: CRAFT_APPS },
+          " · ",
+          { text: "storytold on GitHub", href: CRAFT_ORG },
+          " · ",
+          { text: "PhotoCraft README", href: PHOTOCRAFT_REPO },
+        ],
+      ],
+    },
+  },
   {
     number: 96,
     slug: "96-ecc",
