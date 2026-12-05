@@ -617,8 +617,8 @@ const drops: FreeDrop[] = [
         {
           title: "Why \"3B active\" does not mean small",
           bullets: [
-            "The model has 35B parameters in total, but only 3B work on each word it writes. That makes it fast.",
-            "It does not make it light. LM Studio: \"the active parameter count is not the model's memory requirement\". All 35B still have to fit in your computer's memory.",
+            "The model has 35B parameters in total, but only about 3B (Qwen's figure; LM Studio and Hugging Face say ~3.8B) work on each word it writes. That makes it fast.",
+            "It does not make it light. LM Studio: \"the active parameter count is not the model's memory requirement\". The whole model has to be loaded, not just the active part.",
           ],
         },
         {
@@ -653,7 +653,7 @@ const drops: FreeDrop[] = [
             "Good for private drafts, like customer emails you'd rather keep off other companies' servers.",
             "Good for long documents, and for trying things without paying per message.",
             "Not a replacement for the top hosted models on hard coding work.",
-            "Needs a computer with a lot of memory. With 8 or 16 GB, even the smallest versions above will not fit.",
+            "Needs a computer with a lot of memory. The versions above need 18 GB or more; Unsloth also lists 1-bit (10-11 GB) and 2-bit (12-16 GB) files, at lower quality. With 8 GB it will not fit.",
           ],
         },
       ],
