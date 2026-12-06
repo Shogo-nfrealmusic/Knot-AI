@@ -606,7 +606,107 @@ const PM_PATTERNS = "https://github.com/nidhinjs/prompt-master/blob/main/referen
 const PM_LICENSE = "https://github.com/nidhinjs/prompt-master/blob/main/LICENSE";
 const CLAUDE_SKILLS_HELP = "https://support.claude.com/en/articles/12512198-how-to-create-custom-skills";
 
+// free/101: SkillSpector (NVIDIA). Commands and quotes are from its README, read on Dec 6, 2026 (GitHub API: 28,914 stars,
+// Apache-2.0, created Mar 21, 2026). The 5.2% / 26.1% are the research the README cites (Liu et al., 2026), not NVIDIA's own
+// count. Nothing on this page was installed or run by me.
+const SKS_REPO = "https://github.com/NVIDIA/SkillSpector";
+const SKS_README = "https://github.com/NVIDIA/SkillSpector#readme";
+const SKS_DOCS = "https://docs.nvidia.com/skills/scanning-agent-skills";
+const NV_SKILLS = "https://github.com/NVIDIA/skills";
+
 const drops: FreeDrop[] = [
+  {
+    number: 101,
+    slug: "101-skillspector",
+    title: "SkillSpector: scan an AI agent skill before you install it",
+    description:
+      "NVIDIA's free scanner for Claude Code, Codex and MCP skills: how to install it, scan one skill or a whole folder, add it to Claude Code as an MCP, and read the 0–100 score. Written from its README, read on Dec 6, 2026.",
+    date: "2026-12-06",
+    keyword: "SCAN",
+    kind: "Setup guide",
+    icon: "shield",
+    tools: [],
+    about: {
+      intro: [
+        "A skill is a folder of text and scripts that your AI agent follows with your access. SkillSpector reads a skill before you install it and gives it a risk score from 0 to 100 with a verdict: safe, caution or do not install. It is open source (Apache-2.0) and free. Its README cites a study of 31,132 skills (Liu et al., 2026) in which 26.1% had a vulnerability and 5.2% showed likely malicious intent. I keep a list of the source and commit of every outside skill in my own setup; I have not installed SkillSpector myself yet.",
+      ],
+      chaptersLabel: "Setup",
+      chapters: [
+        {
+          title: "1. Install (README)",
+          text: ["Use Python 3.12 or 3.13. The README's quick install with uv, with the MCP server included:"],
+          code: [
+            { label: "Install with the MCP extra (README)", body: "uv tool install --python 3.13 'skillspector[mcp] @ git+https://github.com/NVIDIA/skillspector.git'" },
+            { label: "Check it", body: "skillspector --version" },
+          ],
+          bullets: [
+            "CLI only (no MCP): uv tool install --python 3.13 git+https://github.com/NVIDIA/skillspector.git",
+            "Once it is on PyPI the README also gives: python -m pip install --upgrade 'skillspector[mcp]'",
+          ],
+        },
+        {
+          title: "2. Scan one skill",
+          code: [
+            { label: "A skill folder, static checks only (nothing leaves your Mac)", body: "skillspector scan ./my-skill/ --no-llm" },
+            { label: "A skill on GitHub", body: "skillspector scan https://github.com/user/my-skill --no-llm" },
+          ],
+          bullets: [
+            "Without --no-llm it also runs an LLM review. That is the default, and it sends the skill's file contents to the provider you set in SKILLSPECTOR_PROVIDER (the default, nv_build, needs NVIDIA_INFERENCE_KEY). The README lists Anthropic, OpenAI, local Ollama and others.",
+          ],
+        },
+        {
+          title: "3. Scan a whole folder",
+          text: ["Point it at a folder whose sub-folders are skills. The README: \"Recursive output combines the child results in one report.\""],
+          code: [
+            { label: "Every skill in a folder (README)", body: "skillspector scan ./my-skills/ --recursive --no-llm" },
+          ],
+          bullets: [
+            "The default limit is 32 skills. Raise it with --max-skills 100.",
+          ],
+        },
+        {
+          title: "4. Add it to Claude Code as an MCP",
+          code: [
+            { label: "Register the server (README)", body: "claude mcp add skillspector -- skillspector mcp" },
+          ],
+          bullets: [
+            "It gives Claude one tool, scan_skill, which returns risk_score, severity, recommendation and safe_to_install. The README's idea: let the agent \"gate skill/MCP installs on the result\". Ask Claude to scan a skill before it installs one.",
+            "The README still notes a start-up hang on the stdio transport (issue #199). If Claude Code shows the server as not responding, check that issue.",
+          ],
+        },
+        {
+          title: "5. Read the score",
+          bullets: [
+            "0–20 LOW: SAFE",
+            "21–50 MEDIUM: CAUTION",
+            "51–80 HIGH and 81–100 CRITICAL: DO NOT INSTALL",
+            "An incomplete scan can turn SAFE into CAUTION. Read the report's completeness before you decide.",
+          ],
+        },
+        {
+          title: "What it does not do",
+          bullets: [
+            "README: \"SkillSpector is defense-in-depth, not a sandbox.\" It reads the files; it does not run the skill (\"Static analysis only, no dynamic execution\").",
+            "NVIDIA uses it in its Verified Skills pipeline, which \"scans, evaluates, and signs agent skills before publication\" for the NVIDIA skills catalog.",
+          ],
+        },
+      ],
+      notes: [
+        "Commands, numbers and quotes are from the SkillSpector README on Dec 6, 2026 and will change. Check the README before you run them.",
+        "This page is not affiliated with NVIDIA.",
+        [
+          "Sources: ",
+          { text: "SkillSpector on GitHub", href: SKS_REPO },
+          " · ",
+          { text: "README", href: SKS_README },
+          " · ",
+          { text: "NVIDIA's scanning guide", href: SKS_DOCS },
+          " · ",
+          { text: "NVIDIA skills catalog", href: NV_SKILLS },
+        ],
+      ],
+    },
+  },
   {
     number: 100,
     slug: "100-prompt-master",
