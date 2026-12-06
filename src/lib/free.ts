@@ -596,7 +596,142 @@ const QWEN_LMSTUDIO = "https://lmstudio.ai/models/qwen4";
 const QWEN_LMSTUDIO_OFFLINE = "https://lmstudio.ai/docs/app/offline";
 const QWEN_OLLAMA = "https://ollama.com/library/qwen4";
 
+// free/100: Prompt Master (nidhinjs/prompt-master). Steps, examples and patterns are quoted from its README, SKILL.md (v1.8.2) and
+// references/patterns.md; the ZIP note from Claude's help article "How to create custom skills". Read on Dec 6, 2026
+// (GitHub API: 16,604 stars, MIT). Nothing on this page was installed or run by me.
+const PM_REPO = "https://github.com/nidhinjs/prompt-master";
+const PM_README = "https://github.com/nidhinjs/prompt-master#readme";
+const PM_SKILL = "https://github.com/nidhinjs/prompt-master/blob/main/SKILL.md";
+const PM_PATTERNS = "https://github.com/nidhinjs/prompt-master/blob/main/references/patterns.md";
+const PM_LICENSE = "https://github.com/nidhinjs/prompt-master/blob/main/LICENSE";
+const CLAUDE_SKILLS_HELP = "https://support.claude.com/en/articles/12512198-how-to-create-custom-skills";
+
 const drops: FreeDrop[] = [
+  {
+    number: 100,
+    slug: "100-prompt-master",
+    title: "Prompt Master: a free Claude skill that writes your prompts for you",
+    description:
+      "How to add it to Claude, three ways to ask it, the 37 prompt mistakes it checks for, and its Memory Block. Written from the skill's own README and SKILL.md, read on Dec 6, 2026.",
+    date: "2026-12-06",
+    keyword: "PROMPT",
+    kind: "Install guide",
+    icon: "wand",
+    tools: [],
+    about: {
+      intro: [
+        "Prompt Master is a free, MIT-licensed Claude skill. Its README: \"A Claude skill that writes the accurate prompts for any AI tool.\" You tell it what you want and which tool it is for (Claude, ChatGPT, Cursor, Claude Code, Midjourney and more), and it hands back one prompt ready to paste. ",
+        { text: "nidhinjs/prompt-master on GitHub", href: PM_REPO },
+        " had 16,604 stars on Dec 6, 2026 (GitHub API). Everything below is from the repo and Claude's help center on that day.",
+      ],
+      chaptersLabel: "Start here",
+      chapters: [
+        {
+          title: "Add it to Claude (claude.ai)",
+          text: ["The README's recommended steps:"],
+          bullets: [
+            "1. Download this repo as a ZIP",
+            "2. Go to claude.ai → Sidebar → Customize → Skills → Upload a Skill",
+          ],
+        },
+        {
+          title: "Before you upload the ZIP",
+          text: [
+            [
+              "Claude's help article ",
+              { text: "How to create custom skills", href: CLAUDE_SKILLS_HELP },
+              " says: \"The ZIP should contain the skill folder as its root (not a subfolder).\" and \"Ensure the folder name matches your skill's name.\" The skill's name is prompt-master (SKILL.md).",
+            ],
+          ],
+          bullets: [
+            "Unzip, rename the folder to prompt-master, zip it again, then upload.",
+            "Code execution must be on. The same article: \"This feature requires code execution to be enabled.\"",
+            "After uploading, turn the skill on in Customize > Skills.",
+          ],
+        },
+        {
+          title: "Or add it to Claude Code",
+          text: ["The README's other way (it marks this one \"Not Suggested\"):"],
+          code: [
+            {
+              label: "Clone into your Claude Code skills folder",
+              body: "mkdir -p ~/.claude/skills\ngit clone https://github.com/nidhinjs/prompt-master.git ~/.claude/skills/prompt-master",
+            },
+          ],
+        },
+        {
+          title: "Three ways to ask it",
+          text: ["From the README's Usage section. Say which tool the prompt is for."],
+          code: [
+            { label: "Write a new prompt", body: "Write me a prompt for Cursor to refactor my auth module" },
+            { label: "Let it ask you first", body: "I need a prompt for Claude Code to build a REST API — ask me what you need to know" },
+            { label: "Fix a prompt you already have", body: "Here's a bad prompt I wrote for GPT-4o, fix it: [paste prompt]" },
+          ],
+          bullets: [
+            "It only switches on when you ask it to write, fix, improve or adapt a prompt. SKILL.md: it \"Does not activate for general conversation, coding tasks, document writing, or other non-prompt-engineering work.\"",
+            "If something important is missing, it asks first, but never more than 3 questions (SKILL.md: \"Do not ask more than 3 clarifying questions before producing a prompt\").",
+            "What you get back: one copyable prompt block and a one-line note on what it changed.",
+          ],
+        },
+        {
+          title: "The 37 mistakes it checks for",
+          text: ["The README calls them \"credit-killing patterns\": prompt habits that lead to wrong answers and re-prompts. They come in six groups (references/patterns.md):"],
+          table: {
+            head: ["Group", "Patterns"],
+            rows: [
+              ["Task (7)", "Vague task verb · Unrelated tasks in one prompt · No success criteria · Over-permissive agent · Emotional task description · Build-the-whole-thing · Implicit reference"],
+              ["Context (6)", "Assumed prior knowledge · No project context · Forgotten stack · Hallucination invite · Undefined audience · No mention of prior failures"],
+              ["Format (6)", "Missing output format · Implicit length · Missing domain perspective · Vague aesthetic adjectives · No negative prompts for image AI · Prose prompt for Midjourney"],
+              ["Scope (6)", "No scope boundary · No stack constraints · No stop condition for agents · No file path for IDE AI · Wrong template for tool · Pasting entire codebase"],
+              ["Reasoning (5)", "No audit contract for logic task · Requesting hidden reasoning · Expecting inter-session memory · Contradicting prior work · No grounding rule for factual tasks"],
+              ["Agentic (7)", "No starting state · No target state · Silent agent · Unlocked filesystem · No human review trigger · Vague first turn for an agentic model · Context rot on long sessions"],
+            ],
+          },
+        },
+        {
+          title: "Four of them, before and after",
+          text: ["Examples quoted from the skill's patterns file (code formatting removed)."],
+          table: {
+            head: ["Pattern", "Before", "After"],
+            rows: [
+              ["Vague task verb", "\"help me with my code\"", "\"Refactor getUserData() to use async/await and handle null returns\""],
+              ["No success criteria", "\"make it better\"", "\"Done when the function passes existing unit tests and handles null input without throwing\""],
+              ["Implicit length", "\"write a summary\"", "\"Write a summary in exactly 3 sentences\""],
+              ["No scope boundary", "\"fix my app\"", "\"Fix only the login form validation in src/auth.js. Touch nothing else.\""],
+            ],
+          },
+        },
+        {
+          title: "The Memory Block",
+          text: ["README: \"When your conversation has history, Prompt Master pulls out prior decisions and prepends a Memory Block so the AI never contradicts earlier work.\" Its example:"],
+          code: [
+            {
+              label: "Memory Block (README example)",
+              body: "## Memory (Carry Forward from Previous Context)\n- Stack: React 18 + TypeScript + Supabase\n- Auth uses JWT stored in httpOnly cookies, not localStorage\n- Component naming convention: PascalCase, no default exports\n- Design system: Tailwind only, no custom CSS files\n- Architecture: no Redux, context API only",
+            },
+          ],
+        },
+      ],
+      notes: [
+        "Steps, examples and counts are from the repo (SKILL.md version 1.8.2) and Claude's help center on Dec 6, 2026 and will change. Check the README before you install.",
+        "Prompt Master is MIT-licensed (Copyright (c) 2026 Nidhin Joseph Nelson). This page is not affiliated with its author or with Anthropic.",
+        [
+          "Sources: ",
+          { text: "nidhinjs/prompt-master on GitHub", href: PM_REPO },
+          " · ",
+          { text: "README", href: PM_README },
+          " · ",
+          { text: "SKILL.md", href: PM_SKILL },
+          " · ",
+          { text: "patterns.md", href: PM_PATTERNS },
+          " · ",
+          { text: "LICENSE", href: PM_LICENSE },
+          " · ",
+          { text: "Claude Help Center: How to create custom skills", href: CLAUDE_SKILLS_HELP },
+        ],
+      ],
+    },
+  },
   {
     number: 98,
     slug: "98-qwen4-local",
