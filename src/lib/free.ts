@@ -649,7 +649,7 @@ const drops: FreeDrop[] = [
             { label: "Prompt 1", body: "Turn this into an interactive 3D model of the house that I can walk through, with furniture in every room." },
           ],
           bullets: [
-            "Claude builds it as an artifact. Artifacts need Code execution and file creation turned on in Settings › Capabilities.",
+            "Claude builds it as an artifact. Turn on Settings › Capabilities › \"Create and edit files\" (the older name was code execution and file creation).",
             "If a room comes out wrong, say which wall or door moves and by how much. Ask for a top-down view and a walk mode if it does not add them.",
           ],
         },
@@ -657,7 +657,7 @@ const drops: FreeDrop[] = [
           title: "2. Connect SketchUp (official, by Trimble)",
           bullets: [
             "In Claude: Customize › Connectors › + › search for SketchUp › Connect.",
-            "You need a Trimble ID (free) as well as your Claude account. With a free SketchUp entitlement you can generate up to 30 models.",
+            "You need a Trimble ID as well as your Claude account. With a free SketchUp entitlement you can generate up to 30 models.",
             "Version 1 creates new .skp files. It cannot edit or render an existing .skp file. Download the file each time: models are not kept between sessions.",
           ],
           code: [
@@ -667,19 +667,20 @@ const drops: FreeDrop[] = [
         {
           title: "3. Add Higgsfield (custom connector)",
           bullets: [
-            "Higgsfield is not in Claude's connector directory. Add it yourself: Customize › Connectors › + › Add custom connector, with the URL below.",
+            "Higgsfield is not in Claude's connector directory. Add it yourself: Customize › Connectors › Add › Custom › Web, and paste the URL below.",
+            "In a chat, turn it on from + in the message box › Connectors, then send the prompt.",
             "It needs a paid Higgsfield plan, and every generation uses credits. On Claude's free plan you can add one custom connector.",
           ],
           code: [
             { label: "Connector URL (Higgsfield's help centre)", body: "https://mcp.higgsfield.ai/mcp" },
-            { label: "Prompt 3", body: "@Higgsfield Now make a photorealistic render of the living room and a video walking through the whole house." },
+            { label: "Prompt 3", body: "Now make a photorealistic render of the living room and a video walking through the whole house." },
           ],
         },
         {
           title: "What it does not replace",
           bullets: [
             "A model from a sketch is a picture of the layout, not a design: no structure, building codes or permits.",
-            "For comparison, a rendering studio's 2026 price guide lists $1,200–$4,500 per house project for 3D rendering (Maverick Frame, updated Oct 17, 2026).",
+            "For comparison, a rendering studio's 2026 price guide lists $1,200–$4,500 per project for house rendering and $250–$1,200 per 3D floor plan (Maverick Frame, updated Oct 17, 2026).",
           ],
         },
       ],
