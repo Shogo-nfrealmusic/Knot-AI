@@ -614,7 +614,95 @@ const SKS_README = "https://github.com/NVIDIA/SkillSpector#readme";
 const SKS_DOCS = "https://docs.nvidia.com/skills/scanning-agent-skills";
 const NV_SKILLS = "https://github.com/NVIDIA/skills";
 
+// free/102: floor plan → 3D house (Claude), SketchUp connector (Trimble), Higgsfield as a custom connector. Read on Dec 7, 2026:
+// claude.com/connectors/sketchup, help.sketchup.com (updated Aug 21, 2026), the Trimble blog, support.claude.com (connectors,
+// artifacts), Higgsfield's help centre. I did not run the SketchUp connector (it needs a Trimble ID sign-in).
+const SU_CONNECTOR = "https://claude.com/connectors/sketchup";
+const SU_HELP = "https://help.sketchup.com/en/sketchup-claude-connector";
+const SU_BLOG = "https://sketchup.trimble.com/en/blog/article/sketchup-claude-connector";
+const CLAUDE_CONNECTORS_HELP = "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities";
+const CLAUDE_ARTIFACTS_HELP = "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them";
+const HF_CONNECT = "https://higgsfield.ai/creator-hub/help-center/integrations/how-do-i-connect-higgsfield-to-ai-agent";
+
 const drops: FreeDrop[] = [
+  {
+    number: 102,
+    slug: "102-sketchup-house",
+    title: "Floor plan to 3D house: Claude, SketchUp and Higgsfield",
+    description:
+      "Three prompts that turn a photo of a floor plan (even a napkin sketch) into a walkable 3D house in Claude, a SketchUp model file, and a photoreal render and walkthrough. With the connector setup, read on Dec 7, 2026.",
+    date: "2026-12-07",
+    keyword: "HOUSE",
+    kind: "Prompt pack",
+    icon: "cube",
+    tools: [],
+    about: {
+      intro: [
+        "Upload a photo of a floor plan to Claude and it can build the house as an interactive 3D model you walk through. With Trimble's official SketchUp connector it can hand you a real .skp file, and with Higgsfield added as a custom connector it can make a photoreal render and a walkthrough video. In the reel, the 3D house was built by Claude (in Claude Code) from the plan, and the render and video were made with the Higgsfield connector in my own Claude.",
+      ],
+      chaptersLabel: "Prompts and setup",
+      chapters: [
+        {
+          title: "1. The 3D house in the chat",
+          text: ["Upload a photo of your floor plan (a sketch is fine; write the room sizes on it) and send:"],
+          code: [
+            { label: "Prompt 1", body: "Turn this into an interactive 3D model of the house that I can walk through, with furniture in every room." },
+          ],
+          bullets: [
+            "Claude builds it as an artifact. Artifacts need Code execution and file creation turned on in Settings › Capabilities.",
+            "If a room comes out wrong, say which wall or door moves and by how much. Ask for a top-down view and a walk mode if it does not add them.",
+          ],
+        },
+        {
+          title: "2. Connect SketchUp (official, by Trimble)",
+          bullets: [
+            "In Claude: Customize › Connectors › + › search for SketchUp › Connect.",
+            "You need a Trimble ID (free) as well as your Claude account. With a free SketchUp entitlement you can generate up to 30 models.",
+            "Version 1 creates new .skp files. It cannot edit or render an existing .skp file. Download the file each time: models are not kept between sessions.",
+          ],
+          code: [
+            { label: "Prompt 2 (in the same chat)", body: "Now turn this floor plan into a SketchUp model I can open and edit." },
+          ],
+        },
+        {
+          title: "3. Add Higgsfield (custom connector)",
+          bullets: [
+            "Higgsfield is not in Claude's connector directory. Add it yourself: Customize › Connectors › + › Add custom connector, with the URL below.",
+            "It needs a paid Higgsfield plan, and every generation uses credits. On Claude's free plan you can add one custom connector.",
+          ],
+          code: [
+            { label: "Connector URL (Higgsfield's help centre)", body: "https://mcp.higgsfield.ai/mcp" },
+            { label: "Prompt 3", body: "@Higgsfield Now make a photorealistic render of the living room and a video walking through the whole house." },
+          ],
+        },
+        {
+          title: "What it does not replace",
+          bullets: [
+            "A model from a sketch is a picture of the layout, not a design: no structure, building codes or permits.",
+            "For comparison, a rendering studio's 2026 price guide lists $1,200–$4,500 per house project for 3D rendering (Maverick Frame, updated Oct 17, 2026).",
+          ],
+        },
+      ],
+      notes: [
+        "Steps, limits and wording are from the official pages on Dec 7, 2026 and will change. Check them before you rely on them.",
+        "This page is not affiliated with Anthropic, Trimble or Higgsfield.",
+        [
+          "Sources: ",
+          { text: "SketchUp connector for Claude", href: SU_CONNECTOR },
+          " · ",
+          { text: "SketchUp help", href: SU_HELP },
+          " · ",
+          { text: "Trimble blog", href: SU_BLOG },
+          " · ",
+          { text: "Claude connectors", href: CLAUDE_CONNECTORS_HELP },
+          " · ",
+          { text: "Claude artifacts", href: CLAUDE_ARTIFACTS_HELP },
+          " · ",
+          { text: "Connect Higgsfield", href: HF_CONNECT },
+        ],
+      ],
+    },
+  },
   {
     number: 101,
     slug: "101-skillspector",
