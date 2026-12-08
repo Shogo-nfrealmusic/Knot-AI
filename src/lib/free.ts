@@ -624,7 +624,91 @@ const CLAUDE_CONNECTORS_HELP = "https://support.claude.com/en/articles/11176164-
 const CLAUDE_ARTIFACTS_HELP = "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them";
 const HF_CONNECT = "https://higgsfield.ai/creator-hub/help-center/integrations/how-do-i-connect-higgsfield-to-ai-agent";
 
+// free/104: Apple Design (one skill in emilkowalski/skills). Commands and quotes are from the repo's README and
+// skills/apple-design/SKILL.md, read on Dec 8, 2026 (GitHub API: 63,639 stars, MIT, last push Dec 2, 2026). The skill is
+// installed in my own ~/.claude/skills (commit 64eb3de); I did not run the plugin install shown below on this page.
+const EMIL_REPO = "https://github.com/emilkowalski/skills";
+const EMIL_README = "https://github.com/emilkowalski/skills#readme";
+const EMIL_APPLE = "https://github.com/emilkowalski/skills/blob/main/skills/apple-design/SKILL.md";
+const EMIL_APPLE_PAGE = "https://aiforui.dev/skills/apple-design";
+const EMIL_LICENSE = "https://github.com/emilkowalski/skills/blob/main/LICENSE";
+
 const drops: FreeDrop[] = [
+  {
+    number: 104,
+    slug: "104-apple-design",
+    title: "Apple Design: the Claude skill that fixes the AI-slop look",
+    description:
+      "Emil Kowalski's free Apple Design skill for Claude: what it covers, how to install it in Claude Code, and how to use it to build or review an interface. Written from the skill's own files, read on Dec 8, 2026.",
+    date: "2026-12-08",
+    keyword: "SKILL",
+    kind: "Setup guide",
+    icon: "palette",
+    tools: [],
+    about: {
+      intro: [
+        "Apple Design is one skill in Emil Kowalski's open-source collection (MIT, free). Its README line: \"Apple's principles for interface design and fluid motion, distilled from their WWDC design talks and translated for the web.\" The skill file has 17 sections, from response and springs to typography and Apple's eight design principles. It is not made by Apple. I keep it in my own Claude Code setup, pinned to one commit I reviewed.",
+      ],
+      chaptersLabel: "Setup",
+      chapters: [
+        {
+          title: "1. Install it in Claude Code (README)",
+          text: ["The collection installs as one plugin with about twenty skills. Run these two lines inside Claude Code:"],
+          code: [
+            { label: "Add the marketplace", body: "/plugin marketplace add emilkowalski/skills" },
+            { label: "Install the plugin", body: "/plugin install emil@emilkowalski" },
+          ],
+          bullets: [
+            "Or, outside Claude Code, the README gives: npx skills@latest add emilkowalski/skills",
+            "README: \"Plugin skills are namespaced, so you call them as /emil:animate, /emil:review-animations, and so on. Claude still picks them up on its own when your request matches.\"",
+            "Before installing any outside skill, open its files and read them. A skill runs with your access.",
+          ],
+        },
+        {
+          title: "2. Build with it",
+          text: ["The skill's description says to use it \"when building or reviewing gesture-driven UI, spring animations, drag/swipe/sheet interactions, … typography (optical sizing, tracking, leading), reduced-motion, or the design foundations\". Ask Claude for the interface as usual; it loads the skill when the request matches. To be sure, name it: \"use the apple-design skill\"."],
+        },
+        {
+          title: "3. Review something you already built",
+          text: ["Point Claude at a page or component and ask it to review it with the apple-design skill. Three rules from the file to check first:"],
+          code: [
+            { label: "Feedback on press, not on release (SKILL.md §1)", body: ".button:active {\n  transform: scale(0.97);\n  transition: transform 100ms ease-out;\n}" },
+            { label: "Big headings: tight leading, negative tracking (SKILL.md §15)", body: ".display {\n  font-size: clamp(2rem, 5vw, 4rem);\n  line-height: 1.05;\n  letter-spacing: -0.02em;\n}" },
+          ],
+          bullets: [
+            "Springs with no bounce by default; bounce only after a flick (§4).",
+            "Things leave the way they came in, and menus grow from the button that opened them (§7).",
+            "Respect prefers-reduced-motion with a short cross-fade instead of a slide (§14).",
+          ],
+        },
+        {
+          title: "What is inside (17 sections)",
+          bullets: [
+            "1 Response · 2 Direct manipulation · 3 Interruptibility · 4 Springs · 5 Velocity handoff · 6 Momentum projection",
+            "7 Spatial consistency · 8 Hinting · 9 Rubber-banding · 10 Gesture details · 11 Frame-level smoothness",
+            "12 Materials & depth · 13 Motion + sound + haptics · 14 Reduced motion · 15 Typography · 16 The eight principles · 17 Process",
+            "Its source, in the file's words: \"Apple's WWDC design talks — chiefly Designing Fluid Interfaces (WWDC 2018)\".",
+          ],
+        },
+      ],
+      notes: [
+        "Commands and quotes are from the repo on Dec 8, 2026 and will change. Check the README before you run them.",
+        "This page is not affiliated with Apple or with Emil Kowalski.",
+        [
+          "Sources: ",
+          { text: "emilkowalski/skills on GitHub", href: EMIL_REPO },
+          " · ",
+          { text: "README", href: EMIL_README },
+          " · ",
+          { text: "apple-design SKILL.md", href: EMIL_APPLE },
+          " · ",
+          { text: "skill page", href: EMIL_APPLE_PAGE },
+          " · ",
+          { text: "MIT license", href: EMIL_LICENSE },
+        ],
+      ],
+    },
+  },
   {
     number: 102,
     slug: "102-sketchup-house",
