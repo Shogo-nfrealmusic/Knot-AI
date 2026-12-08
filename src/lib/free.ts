@@ -633,7 +633,66 @@ const EMIL_APPLE = "https://github.com/emilkowalski/skills/blob/main/skills/appl
 const EMIL_APPLE_PAGE = "https://aiforui.dev/skills/apple-design";
 const EMIL_LICENSE = "https://github.com/emilkowalski/skills/blob/main/LICENSE";
 
+// free/103: OpenAI's Capture plugin for Codex. Quotes are from @OpenAIDevs' post (Dec 7, 2026), the Capture plugin page
+// (version 0.2.2) and OpenAI's plugin docs, read on Dec 8-9, 2026. I have not installed Capture myself.
+const CAPTURE_POST = "https://x.com/OpenAIDevs/status/2130036423755780118";
+const CAPTURE_PLUGIN = "https://chatgpt.com/plugins/plugin_connector_1p_278dbe8efe8881918f033811c3d6c37f";
+const CODEX_PLUGINS_DOCS = "https://learn.chatgpt.com/docs/plugins";
+
 const drops: FreeDrop[] = [
+  {
+    number: 103,
+    slug: "103-codex-capture",
+    title: "Capture: Codex records the demo of what it just built",
+    description:
+      "How to set up OpenAI's Capture plugin in Codex and three prompts to start with. Written from OpenAI's post, the plugin page and the plugin docs, read on Dec 8-9, 2026.",
+    date: "2026-12-09",
+    keyword: "CAPTURE",
+    kind: "Setup guide",
+    icon: "browser",
+    tools: [],
+    about: {
+      intro: [
+        "Capture is a plugin from OpenAI for Codex. OpenAI's post: \"With the new Capture plugin, Codex can record your app or project in action, edit the footage, and create demos ready to share with reviewers, teammates, or the world.\" The plugin page describes it as \"Capture and edit videos and screenshots\" (version 0.2.2 on Dec 8, 2026).",
+      ],
+      chaptersLabel: "Setup",
+      chapters: [
+        {
+          title: "1. Install it",
+          bullets: [
+            "Open the ChatGPT desktop app and go to Codex.",
+            "Plugin docs: \"Open the Plugins tab to browse and install plugins.\" Search for Capture.",
+            "Plugin docs: \"Select the plus button to install the plugin.\"",
+            "Capture runs in Codex in the ChatGPT desktop app. Plugin docs: \"The IDE extension doesn't support plugins.\"",
+          ],
+        },
+        {
+          title: "2. Three prompts to get started",
+          text: ["The first two are the plugin page's own examples. The third is the line typed in OpenAI's demo video, with your teammate's name in place of Jamie."],
+          code: [
+            { label: "A demo of what was just built", body: "Record a demo of what we just built" },
+            { label: "Screenshots of a UI change", body: "Show the UI change with annotated screenshots" },
+            { label: "Film the change in a pull request and send it", body: "@Capture the new behavior in the PR, send it to [teammate]" },
+          ],
+          bullets: [
+            "The plugin page also lists: \"What is my saved auto-capture setting for pull requests?\"",
+          ],
+        },
+      ],
+      notes: [
+        "Plugins and their availability change. Check the plugin page and the docs before you rely on this.",
+        "This page is not affiliated with OpenAI.",
+        [
+          "Sources: ",
+          { text: "@OpenAIDevs post", href: CAPTURE_POST },
+          " · ",
+          { text: "Capture plugin page", href: CAPTURE_PLUGIN },
+          " · ",
+          { text: "Codex plugin docs", href: CODEX_PLUGINS_DOCS },
+        ],
+      ],
+    },
+  },
   {
     number: 104,
     slug: "104-apple-design",
