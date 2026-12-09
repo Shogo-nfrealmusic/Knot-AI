@@ -643,17 +643,16 @@ const CODEX_PLUGINS_DOCS = "https://learn.chatgpt.com/docs/plugins";
 // README and Nous Research's posts, read on Dec 9, 2026 (GitHub API: 269,506 stars, last push Dec 9, 2026; v1.0.0 "The Olympus
 // Release" published Dec 8, 2026). I have not run Hermes myself; my own Jarvis (Sep 2026) was built on ElevenLabs Agents.
 const HERMES_REPO = "https://github.com/NousResearch/hermes-agent";
-const HERMES_SITE = "https://hermes-agent.nousresearch.com/";
-const HERMES_DOCS = "https://hermes-agent.nousresearch.com/docs/";
-const HERMES_QUICKSTART = "https://hermes-agent.nousresearch.com/docs/getting-started/quickstart";
-const HERMES_MESSAGING = "https://hermes-agent.nousresearch.com/docs/user-guide/messaging";
-const HERMES_MEMORY = "https://hermes-agent.nousresearch.com/docs/user-guide/features/memory";
-const HERMES_SKILLS = "https://hermes-agent.nousresearch.com/docs/user-guide/features/skills";
-const HERMES_MCP = "https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp";
-const HERMES_CRON = "https://hermes-agent.nousresearch.com/docs/user-guide/features/cron";
-const HERMES_SECURITY = "https://hermes-agent.nousresearch.com/docs/user-guide/security";
+const HERMES_SITE = "https://hermesagent.com/";
+const HERMES_DOCS = "https://hermesagent.com/docs/";
+const HERMES_QUICKSTART = "https://hermesagent.com/docs/getting-started/quickstart";
+const HERMES_MESSAGING = "https://hermesagent.com/docs/user-guide/messaging";
+const HERMES_MEMORY = "https://hermesagent.com/docs/user-guide/features/memory";
+const HERMES_SKILLS = "https://hermesagent.com/docs/user-guide/features/skills";
+const HERMES_MCP = "https://hermesagent.com/docs/user-guide/features/mcp";
+const HERMES_CRON = "https://hermesagent.com/docs/user-guide/features/cron";
+const HERMES_SECURITY = "https://hermesagent.com/docs/user-guide/security";
 const HERMES_V1 = "https://x.com/NousResearch/status/2130395444509323555";
-const HERMES_PROFILE_BUILDER = "https://x.com/NousResearch/status/2064760263224504719";
 const HERMES_LEARN = "https://x.com/NousResearch/status/2069526242236182697";
 const HERMES_LICENSE = "https://github.com/NousResearch/hermes-agent/blob/main/LICENSE";
 
@@ -682,9 +681,9 @@ const drops: FreeDrop[] = [
         },
         {
           title: "2. Install the harness",
-          text: ["The harness is the program that runs the agent: it holds the tools, memory and chats. On Linux, macOS or WSL2 (README, Quick Install):"],
+          text: ["The harness is the program that runs the agent: it holds the tools, memory and chats. On Linux, macOS or WSL2 (docs, Quickstart):"],
           code: [
-            { label: "Install", body: "curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash" },
+            { label: "Install", body: "curl -fsSL https://hermesagent.com/install.sh | bash" },
             { label: "Reload the shell, then start chatting", body: "source ~/.bashrc\nhermes" },
           ],
           bullets: ["Read any install script before you pipe it into bash. This one is in the repo."],
@@ -701,7 +700,7 @@ const drops: FreeDrop[] = [
           title: "4. Let it interview you",
           text: [
             "This is a prompt, not a command. Ask it, in your first chat: \"Interview me about my business, my clients and my goals, one question at a time, then save what you learn about me.\"",
-            "Nous also added a Profile Builder in the dashboard (Jun 10, 2026) to set the agent's identity, model, skills and tools in five steps.",
+            "In Hermes Desktop, each agent keeps its own identity, model, skills and tools, so you can set one up per job.",
           ],
         },
         {
@@ -758,8 +757,6 @@ const drops: FreeDrop[] = [
           { text: "security", href: HERMES_SECURITY },
           " · ",
           { text: "1.0.0 post", href: HERMES_V1 },
-          " · ",
-          { text: "Profile Builder post", href: HERMES_PROFILE_BUILDER },
           " · ",
           { text: "/learn post", href: HERMES_LEARN },
           " · ",
