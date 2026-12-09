@@ -639,7 +639,132 @@ const CAPTURE_POST = "https://x.com/OpenAIDevs/status/2130036423755780118";
 const CAPTURE_PLUGIN = "https://chatgpt.com/plugins/plugin_connector_1p_278dbe8efe8881918f033811c3d6c37f";
 const CODEX_PLUGINS_DOCS = "https://learn.chatgpt.com/docs/plugins";
 
+// free/106: build your own Jarvis in 9 steps with Hermes Agent (Nous Research, MIT). Commands and quotes are from the repo's
+// README and Nous Research's posts, read on Dec 9, 2026 (GitHub API: 269,506 stars, last push Dec 9, 2026; v1.0.0 "The Olympus
+// Release" published Dec 8, 2026). I have not run Hermes myself; my own Jarvis (Sep 2026) was built on ElevenLabs Agents.
+const HERMES_REPO = "https://github.com/NousResearch/hermes-agent";
+const HERMES_SITE = "https://hermesagent.com/";
+const HERMES_DOCS = "https://hermesagent.com/docs/";
+const HERMES_QUICKSTART = "https://hermesagent.com/docs/getting-started/quickstart";
+const HERMES_MESSAGING = "https://hermesagent.com/docs/user-guide/messaging";
+const HERMES_MEMORY = "https://hermesagent.com/docs/user-guide/features/memory";
+const HERMES_SKILLS = "https://hermesagent.com/docs/user-guide/features/skills";
+const HERMES_MCP = "https://hermesagent.com/docs/user-guide/features/mcp";
+const HERMES_CRON = "https://hermesagent.com/docs/user-guide/features/cron";
+const HERMES_SECURITY = "https://hermesagent.com/docs/user-guide/security";
+const HERMES_V1 = "https://x.com/NousResearch/status/2130395444509323555";
+const HERMES_LEARN = "https://x.com/NousResearch/status/2069526242236182697";
+const HERMES_LICENSE = "https://github.com/NousResearch/hermes-agent/blob/main/LICENSE";
+
 const drops: FreeDrop[] = [
+  {
+    number: 106,
+    slug: "106-hermes-jarvis",
+    title: "Build your own Jarvis in 9 steps (Hermes Agent)",
+    description:
+      "The nine steps from the reel, each with the command or page that does it in Hermes Agent, the free open-source agent by Nous Research. Written from its README, docs and Nous Research's own posts, read on Dec 9, 2026.",
+    date: "2026-12-09",
+    keyword: "JARVIS",
+    kind: "Setup guide",
+    icon: "robot",
+    tools: [],
+    about: {
+      intro: [
+        "Hermes Agent is Nous Research's open-source agent (MIT, free to install). Its README: \"Run it on a $5 VPS, a GPU cluster, or serverless infrastructure … talk to it from Telegram while it works on a cloud VM.\" Version 1.0.0 came out on Dec 8, 2026: \"We're officially out of beta.\" Below, each step from the reel with the line that does it. I built my own Jarvis in September on a different stack, and it stalled because nothing kept it running, which is why step one comes first. I have not run Hermes myself yet.",
+      ],
+      chaptersLabel: "The 9 steps",
+      chapters: [
+        {
+          title: "1. Give it a home",
+          text: ["A machine that stays on, so your Jarvis never sleeps. The README names a $5 VPS (a small rented server) as enough. Nous also runs Hermes in its own cloud if you would rather not manage a server."],
+          bullets: ["Pick any VPS you trust, with Linux, and log in to it over SSH. The next step runs there."],
+        },
+        {
+          title: "2. Install the harness",
+          text: ["The harness is the program that runs the agent: it holds the tools, memory and chats. On Linux, macOS or WSL2 (docs, Quickstart):"],
+          code: [
+            { label: "Install", body: "curl -fsSL https://hermesagent.com/install.sh | bash" },
+            { label: "Reload the shell, then start chatting", body: "source ~/.bashrc\nhermes" },
+          ],
+          bullets: ["Read any install script before you pipe it into bash. This one is in the repo."],
+        },
+        {
+          title: "3. Plug in a brain",
+          text: ["README: \"Use any model you want … Switch with hermes model — no code changes, no lock-in.\""],
+          code: [
+            { label: "Choose the provider and model", body: "hermes model" },
+            { label: "Or set everything at once (setup wizard)", body: "hermes setup" },
+          ],
+        },
+        {
+          title: "4. Let it interview you",
+          text: [
+            "This is a prompt, not a command. Ask it, in your first chat: \"Interview me about my business, my clients and my goals, one question at a time, then save what you learn about me.\"",
+            "In Hermes Desktop, each agent keeps its own identity, model, skills and tools, so you can set one up per job.",
+          ],
+        },
+        {
+          title: "5. Give it memory",
+          text: ["README: \"Agent-curated memory with periodic nudges … searches its own past conversations, and builds a deepening model of who you are across sessions.\" It is on by default; the memory docs show how to change the backend."],
+        },
+        {
+          title: "6. Teach it skills",
+          text: ["README: \"Autonomous skill creation after complex tasks. Skills self-improve during use.\" Nous's post (Jun 23, 2026): \"Hermes Agent can now /learn from anything\" — feed it docs or folders and it writes one skill from them."],
+          code: [
+            { label: "Browse your skills", body: "/skills" },
+            { label: "Make a skill from your own material", body: "/learn" },
+          ],
+        },
+        {
+          title: "7. Connect your tools",
+          text: ["Turn tools on or off, connect MCP servers (email, calendar, task apps that offer one), and schedule jobs in plain language with the built-in cron."],
+          code: [{ label: "Choose which tools are enabled", body: "hermes tools" }],
+        },
+        {
+          title: "8. Talk to it from Telegram or WhatsApp",
+          text: ["README: \"Telegram, Discord, Slack, WhatsApp, Signal, and CLI — all from a single gateway process.\""],
+          code: [{ label: "Set up and start the gateway, then message the bot", body: "hermes gateway setup\nhermes gateway start" }],
+          bullets: ["The security docs cover command approval and DM pairing, so only you can talk to it. Read them before you connect a chat app."],
+        },
+        {
+          title: "9. Build a dashboard",
+          text: ["Hermes Desktop and the web app show every chat, agent, skill and scheduled job in one place. Download it from the Hermes site."],
+        },
+      ],
+      notes: [
+        "Commands and quotes are from the repo and Nous Research on Dec 9, 2026. Hermes ships updates every few days, so check the README first.",
+        "This page is not affiliated with Nous Research.",
+        [
+          "Sources: ",
+          { text: "hermes-agent on GitHub", href: HERMES_REPO },
+          " · ",
+          { text: "Hermes site", href: HERMES_SITE },
+          " · ",
+          { text: "docs", href: HERMES_DOCS },
+          " · ",
+          { text: "quickstart", href: HERMES_QUICKSTART },
+          " · ",
+          { text: "messaging", href: HERMES_MESSAGING },
+          " · ",
+          { text: "memory", href: HERMES_MEMORY },
+          " · ",
+          { text: "skills", href: HERMES_SKILLS },
+          " · ",
+          { text: "MCP", href: HERMES_MCP },
+          " · ",
+          { text: "cron", href: HERMES_CRON },
+          " · ",
+          { text: "security", href: HERMES_SECURITY },
+          " · ",
+          { text: "1.0.0 post", href: HERMES_V1 },
+          " · ",
+          { text: "/learn post", href: HERMES_LEARN },
+          " · ",
+          { text: "MIT license", href: HERMES_LICENSE },
+        ],
+      ],
+    },
+  },
   {
     number: 103,
     slug: "103-codex-capture",
