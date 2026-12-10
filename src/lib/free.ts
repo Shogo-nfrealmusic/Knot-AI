@@ -656,6 +656,13 @@ const HERMES_V1 = "https://x.com/NousResearch/status/2130395444509323555";
 const HERMES_LEARN = "https://x.com/NousResearch/status/2069526242236182697";
 const HERMES_LICENSE = "https://github.com/NousResearch/hermes-agent/blob/main/LICENSE";
 
+// free/105: Sellbird (formerly Harvey, ethanplusai/sellbird). Requirements, commands and quotes are from its README, read on
+// Dec 10, 2026 (GitHub API: 10,182 stars, AGPL-3.0, last push Dec 9, 2026).
+const SELLBIRD_REPO = "https://github.com/ethanplusai/sellbird";
+const SELLBIRD_README = "https://github.com/ethanplusai/sellbird#readme";
+const SELLBIRD_DELIVERABILITY = "https://github.com/ethanplusai/sellbird/blob/main/docs/deliverability.md";
+const SELLBIRD_LICENSE = "https://github.com/ethanplusai/sellbird/blob/main/LICENSE";
+
 const drops: FreeDrop[] = [
   {
     number: 106,
@@ -761,6 +768,84 @@ const drops: FreeDrop[] = [
           { text: "/learn post", href: HERMES_LEARN },
           " · ",
           { text: "MIT license", href: HERMES_LICENSE },
+        ],
+      ],
+    },
+  },
+  {
+    number: 105,
+    slug: "105-sellbird",
+    title: "Sellbird: a free sales agent that runs on your Claude or ChatGPT plan",
+    description:
+      "The GitHub link, what you need before you start, and how to set up Sellbird (formerly Harvey), the open-source outreach agent. Written from its README, read on Dec 10, 2026.",
+    date: "2026-12-10",
+    keyword: "SELLBIRD",
+    kind: "Setup guide",
+    icon: "robot",
+    tools: [],
+    about: {
+      intro: [
+        "Sellbird (formerly Harvey) is open source (AGPL-3.0) and has about 10.2k stars on GitHub. Its README: \"Sellbird finds companies that need what you sell, finds the person who decides, checks their email address, writes each one a personal cold email, sends it and handles the replies. It runs on your own machine, and by default nothing goes out until you approve it.\" Repo: ",
+        { text: "github.com/ethanplusai/sellbird", href: SELLBIRD_REPO },
+      ],
+      chaptersLabel: "Setup",
+      chapters: [
+        {
+          title: "1. What you need first (README)",
+          bullets: [
+            "Python 3.11 or newer. The README: \"macOS ships 3.9, so run brew install python@3.13 first if python3 --version says so.\"",
+            "Claude Pro or Max with the Claude Code CLI signed in (claude login), or a ChatGPT plan with the Codex CLI.",
+            "A mailbox to send from: the README suggests Google Workspace on a separate sending domain. Microsoft 365 and SMTP work too.",
+            "Recommended by the README: warmup on that mailbox, and an address checker. Without a checker, found addresses are guesses and are never sent.",
+            "No model API key. The README: \"There's no API key and no per-token billing.\"",
+          ],
+        },
+        {
+          title: "2. Let Claude set it up (README)",
+          code: [
+            { label: "In a terminal", body: "git clone https://github.com/ethanplusai/sellbird.git\ncd sellbird\nclaude" },
+            { label: "Then say to Claude", body: "set up Sellbird for me" },
+          ],
+          bullets: [
+            "The README: the repo's CLAUDE.md \"turns Claude Code into the setup guide: it checks where you are, installs what's missing, asks what it needs and trains Sellbird on your product.\"",
+          ],
+        },
+        {
+          title: "3. Or do it yourself (README)",
+          code: [
+            { label: "Install (use python3.13, not python3)", body: "python3.13 -m venv .venv && source .venv/bin/activate && pip install -e ." },
+            { label: "Add credentials", body: "cp .env.example .env && $EDITOR .env" },
+            { label: "Learn your product from your website", body: "sellbird train https://your-company.com" },
+            { label: "Confirm what makes a good prospect", body: "sellbird signals --confirm free" },
+            { label: "Find businesses (free default source)", body: "sellbird discover" },
+            { label: "Open the dashboard and start the loop", body: "sellbird dashboard\nsellbird run" },
+          ],
+          bullets: [
+            "sellbird train writes sellbird.local.yaml. On Linux the README also covers running it with Docker.",
+          ],
+        },
+        {
+          title: "4. Nothing sends without you",
+          bullets: [
+            "The README: \"Every outgoing email waits in the Outbox for your approval until you turn on autopilot yourself.\"",
+            "It sends from your Gmail, Microsoft 365 or SMTP mailbox inside your daily limit.",
+            "To stop everything at once: sellbird sending pause",
+          ],
+        },
+      ],
+      notes: [
+        "Commands and quotes are from the Sellbird README on Dec 10, 2026 and will change. Check the README before you run them.",
+        "Cold email is regulated where you and your recipients are. The README links its own guide: Legal and deliverability.",
+        "This page is not affiliated with Sellbird.",
+        [
+          "Sources: ",
+          { text: "Sellbird on GitHub", href: SELLBIRD_REPO },
+          " · ",
+          { text: "README", href: SELLBIRD_README },
+          " · ",
+          { text: "Legal and deliverability", href: SELLBIRD_DELIVERABILITY },
+          " · ",
+          { text: "AGPL-3.0 license", href: SELLBIRD_LICENSE },
         ],
       ],
     },
