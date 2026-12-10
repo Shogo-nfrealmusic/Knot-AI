@@ -656,7 +656,119 @@ const HERMES_V1 = "https://x.com/NousResearch/status/2130395444509323555";
 const HERMES_LEARN = "https://x.com/NousResearch/status/2069526242236182697";
 const HERMES_LICENSE = "https://github.com/NousResearch/hermes-agent/blob/main/LICENSE";
 
+// free/108: Craft Anything (storytold / ArtCraft, MIT or Apache-2.0, early alpha). Everything below is from the repo's README,
+// read on Dec 10, 2026 (GitHub API: 51,210 stars, created Oct 31, 2026; latest release v0.7.0, Dec 8, 2026).
+// I have not run it myself.
+const CRAFTANY_REPO = "https://github.com/storytold/craft-anything";
+const CRAFTANY_RELEASES = "https://github.com/storytold/craft-anything/releases";
+const CRAFTANY_LATEST = "https://github.com/storytold/craft-anything/releases/latest";
+const CRAFTANY_CLAUDE_DOC = "https://github.com/storytold/craft-anything/blob/main/docs/claude-code.md";
+const CRAFTANY_STATUS = "https://github.com/storytold/craft-anything/blob/main/docs/STATUS.md";
+const CRAFTANY_MIT = "https://github.com/storytold/craft-anything/blob/main/LICENSE-MIT";
+const CRAFTANY_APACHE = "https://github.com/storytold/craft-anything/blob/main/LICENSE-APACHE";
+
 const drops: FreeDrop[] = [
+  {
+    number: 108,
+    slug: "108-craft-anything",
+    title: "Set up Craft Anything (see how a site works, then build your own)",
+    description:
+      "How to install Craft Anything, connect it to Claude Code and run your first rebuild, with the rules for using it responsibly. Written from the project's README, read on Dec 10, 2026.",
+    date: "2026-12-10",
+    keyword: "CRAFT ANYTHING",
+    kind: "Setup guide",
+    icon: "wand",
+    tools: [],
+    about: {
+      intro: [
+        "Craft Anything is an open-source tool by the ArtCraft team (storytold), dual-licensed MIT or Apache-2.0. Its README: \"See how any website, app or game works, then have AI build your own version; an open-source, clean-room engine in pure Rust.\" It is in early alpha (latest release v0.7.0, Dec 8, 2026). Below: what it does, how to install it, how to connect it to Claude Code, and the command that runs a rebuild. I have not run it myself yet.",
+      ],
+      chaptersLabel: "The setup",
+      chapters: [
+        {
+          title: "1. What it does",
+          text: [
+            "Point it at a target, say what you want, and press Start. It works in four steps:",
+          ],
+          bullets: [
+            "Study: inspect the original (its pages at every width, its code, its files, how it runs).",
+            "Build: a coding agent builds a new project, in the language, framework or engine your request names.",
+            "Check: compare the build with the original (websites at three screen widths) and list what doesn't match yet.",
+            "Ready: open, play or preview the result, or ask for changes and it refines it.",
+          ],
+        },
+        {
+          title: "2. Clean room is the default",
+          text: [
+            "In Clean room mode nothing inside the original is read, not its code, files or page source. It works from what a visitor can see: screenshots, visible text, measured layout, colours, fonts and spacing. Deep mode reads everything, for your private use.",
+            "The README is clear that Clean room is a rule about what the tool offers and refuses, not an operating-system sandbox: the coding agent you run still acts as you.",
+          ],
+        },
+        {
+          title: "3. Install it",
+          text: [
+            "The easy way: download the installer for your system from the Releases page (Windows, macOS, Linux and FreeBSD). They are still alpha.",
+            "Or build from source. This needs Rust 1.97 or newer (run rustup update first):",
+          ],
+          code: [
+            { label: "Get the code", body: "git clone https://github.com/storytold/craft-anything && cd craft-anything" },
+            { label: "Run the desktop app", body: "cargo run --release -p craft-anything" },
+            { label: "Install the CLI as craft-anything-cli", body: "cargo install --path apps/craft-anything-cli" },
+            { label: "Check the install, coding agents and engines", body: "craft-anything-cli doctor" },
+          ],
+          bullets: ["On macOS, recent app versions include the CLI inside the app; the README shows how to link to it."],
+        },
+        {
+          title: "4. Connect it to Claude Code",
+          text: [
+            "Building needs a coding agent signed in on your computer. Claude Code is supported first: Craft Anything runs your own claude program with your own sign-in and never sees your account. Codex, GitHub Copilot CLI, Grok Build and other agents are also listed, some not yet run live.",
+          ],
+          code: [
+            { label: "Connect Craft Anything to your coding-agent apps", body: "craft-anything-cli setup" },
+            { label: "Or serve its tools to any MCP client", body: "craft-anything-cli mcp" },
+          ],
+          bullets: ["Every one of its 320 tools is both a CLI command and an MCP tool."],
+        },
+        {
+          title: "5. Run a rebuild",
+          text: ["In the app, use the Make screen. From the terminal (questions are asked in the terminal), examples from the README:"],
+          code: [
+            { label: "Rebuild a website", body: "craft-anything-cli rebuild https://example.com \"Recreate this website\"" },
+            { label: "Build from a description only", body: "craft-anything-cli rebuild - \"A snake game in Rust\" --rounds 1" },
+            { label: "Keep refining an existing project", body: "craft-anything-cli rebuild https://example.com \"Make the header blue\" --continue-in \"<project folder>\"" },
+          ],
+          bullets: ["New projects go in Documents/Craft Anything. Each folder keeps the request, what was captured, the generated app and each check against the original."],
+        },
+        {
+          title: "6. Use it responsibly",
+          text: [
+            "From the README: use it on software you own or are allowed to examine. It never bypasses DRM, logins or anti-cheat. The agent is told not to copy logos, photos or text unless you confirm you own them or have permission.",
+            "Installing dependencies runs code. When the builder installs a project's packages, they can run code on your computer while they install. It asks before a new kind of command; only choose \"always allow\" for npm on a project whose dependencies you trust, or install with npm install --ignore-scripts.",
+          ],
+        },
+      ],
+      notes: [
+        "Everything here is from the Craft Anything README on Dec 10, 2026. It is early alpha and changes fast, so check the README and the status page first.",
+        "This page is not affiliated with storytold or ArtCraft.",
+        [
+          "Sources: ",
+          { text: "craft-anything on GitHub", href: CRAFTANY_REPO },
+          " · ",
+          { text: "latest release", href: CRAFTANY_LATEST },
+          " · ",
+          { text: "all releases", href: CRAFTANY_RELEASES },
+          " · ",
+          { text: "Claude Code notes", href: CRAFTANY_CLAUDE_DOC },
+          " · ",
+          { text: "status", href: CRAFTANY_STATUS },
+          " · ",
+          { text: "MIT license", href: CRAFTANY_MIT },
+          " · ",
+          { text: "Apache-2.0 license", href: CRAFTANY_APACHE },
+        ],
+      ],
+    },
+  },
   {
     number: 106,
     slug: "106-hermes-jarvis",
