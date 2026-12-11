@@ -95,12 +95,12 @@ export default function AboutPage() {
               <span>Co-Founder &amp; CTO, TPS Collective</span>
               <span className="h-3 w-px bg-neutral-300" />
               <a
-                href="https://www.instagram.com/imshogo.k/"
+                href="https://www.instagram.com/shogo.kikuchi_/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-mono text-[13px] text-warm transition-colors hover:text-text-primary"
               >
-                @imshogo.k
+                @shogo.kikuchi_
               </a>
             </p>
             <p className="mt-10 max-w-xl font-serif text-[clamp(1.5rem,2.4vw,2rem)] leading-[1.3] text-neutral-500">
