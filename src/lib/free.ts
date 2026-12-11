@@ -683,7 +683,120 @@ const CLIANY_HARNESS = "https://github.com/HKUDS/CLI-Anything/blob/main/cli-anyt
 const CLIANY_SHOTCUT = "https://github.com/HKUDS/CLI-Anything/blob/main/shotcut/agent-harness/SHOTCUT.md";
 const CLIANY_LICENSE = "https://github.com/HKUDS/CLI-Anything/blob/main/LICENSE";
 
+// free/107: MarkItDown (Microsoft, MIT). Commands and quotes are from the MarkItDown README and the markitdown-mcp README,
+// read on Dec 11, 2026 (GitHub API: 200,869 stars, last push Dec 3, 2026; latest release v0.1.10, Dec 3, 2026). PDF costs are
+// from Anthropic's PDF support docs and the Claude help article "Upload files to Claude", both checked on Dec 11, 2026.
+const MARKITDOWN_REPO = "https://github.com/microsoft/markitdown";
+const MARKITDOWN_MCP = "https://github.com/microsoft/markitdown/tree/main/packages/markitdown-mcp";
+const MARKITDOWN_OCR = "https://github.com/microsoft/markitdown/tree/main/packages/markitdown-ocr";
+const MARKITDOWN_LICENSE = "https://github.com/microsoft/markitdown/blob/main/LICENSE";
+const CLAUDE_PDF_DOCS = "https://platform.claude.com/docs/en/build-with-claude/pdf-support";
+const CLAUDE_UPLOAD_HELP = "https://support.claude.com/en/articles/8241126";
+const MCP_DESKTOP_QUICKSTART = "https://modelcontextprotocol.io/quickstart/user#for-claude-desktop-users";
+
 const drops: FreeDrop[] = [
+  {
+    number: 107,
+    slug: "107-markitdown",
+    title: "MarkItDown: turn PDFs into Markdown before Claude reads them",
+    description:
+      "Why a PDF costs twice in Claude, how to install Microsoft's free MarkItDown, and how to set up its MCP server in Claude Desktop. Written from the READMEs and Anthropic's docs, read on Dec 11, 2026.",
+    date: "2026-12-11",
+    keyword: "TOKEN",
+    kind: "Setup guide",
+    icon: "file",
+    tools: [],
+    about: {
+      intro: [
+        "MarkItDown is a free, open-source Python tool from Microsoft (MIT license, about 200.9k stars on GitHub). Its README: it converts files to Markdown \"with a focus on preserving important document structure and content as Markdown (including: headings, lists, tables, links, etc.)\" It reads PDF, Word, PowerPoint, Excel, HTML, CSV, JSON, XML, EPUB and more. Repo: ",
+        { text: "github.com/microsoft/markitdown", href: MARKITDOWN_REPO },
+      ],
+      chaptersLabel: "Setup",
+      chapters: [
+        {
+          title: "1. Why a PDF costs twice (Anthropic's docs)",
+          text: [
+            "When you send Claude a PDF, \"The system converts each page of the document into an image.\" Then \"The system extracts the text from each page and provides it alongside that page's image.\" You pay for both.",
+          ],
+          bullets: [
+            "Text: \"Each page typically uses 1,500–3,000 tokens depending on content density.\"",
+            "Image: \"Each page's image uses at most 1,568 visual tokens on every model.\"",
+            "So a 20-page contract is about 30,000–60,000 text tokens plus up to about 31,000 image tokens.",
+            "In the Claude app, PDFs of 100 pages or fewer are read as text and images. From 101 to 1,000 pages, Claude reads the text only.",
+            "Converted to Markdown first, the file goes in as text only, with no page images.",
+          ],
+        },
+        {
+          title: "2. Install it (README)",
+          text: ["You need Python 3.10 to 3.14. The README recommends a virtual environment:"],
+          code: [
+            { label: "Make and turn on a virtual environment", body: "python -m venv .venv\nsource .venv/bin/activate" },
+            { label: "Install with every file type", body: "pip install 'markitdown[all]'" },
+          ],
+          bullets: ["Only need some types? For example: pip install 'markitdown[pdf, docx, pptx]'"],
+        },
+        {
+          title: "3. Convert a file",
+          code: [
+            { label: "PDF to Markdown", body: "markitdown contract.pdf -o contract.md" },
+            { label: "Works the same for Word, Excel and PowerPoint", body: "markitdown report.docx -o report.md" },
+          ],
+          bullets: ["Upload the .md file to Claude instead of the PDF."],
+        },
+        {
+          title: "4. Or let Claude Desktop call it (markitdown-mcp)",
+          text: [
+            "markitdown-mcp is an MCP server with one tool, convert_to_markdown(uri). The README recommends Docker for Claude Desktop. Install Docker, then build the image from the repo's markitdown-mcp folder:",
+          ],
+          code: [
+            {
+              label: "Build the image",
+              body: "git clone https://github.com/microsoft/markitdown.git\ncd markitdown/packages/markitdown-mcp\ndocker build -t markitdown-mcp:latest .",
+            },
+            {
+              label: "Add this to claude_desktop_config.json (change /home/user/data to your own folder)",
+              body: '{\n  "mcpServers": {\n    "markitdown": {\n      "command": "docker",\n      "args": [\n        "run",\n        "--rm",\n        "-i",\n        "-v",\n        "/home/user/data:/workdir",\n        "markitdown-mcp:latest"\n      ]\n    }\n  }\n}',
+            },
+            { label: "Restart Claude Desktop, then ask", body: "Use markitdown to convert file:///workdir/contract.pdf to Markdown." },
+          ],
+          bullets: [
+            "The -v line mounts your folder into the container. A file in that folder is at /workdir/<name> for the tool.",
+            "It is not automatic. A PDF you drag into the chat still goes in as a PDF. The server runs only when Claude calls convert_to_markdown, so ask for it.",
+            "The README warns the tool can read any file the server can reach. Mount only the folder you need.",
+          ],
+        },
+        {
+          title: "5. Know the limits",
+          bullets: [
+            "Scanned PDFs are images of text, so they need OCR. The built-in converter does not do OCR; the README points to the markitdown-ocr plugin (it uses an AI model you connect) or Azure Document Intelligence (paid).",
+            "Charts and pictures inside a PDF do not come through as images. You get the text around them.",
+            "Complex tables can come out broken. The README says Azure's cloud options handle complex tables and scanned PDFs better.",
+            "The README: it is meant for AI tools, and \"may not be the best option for high-fidelity document conversions for human consumption.\"",
+          ],
+        },
+      ],
+      notes: [
+        "Commands and quotes are from the MarkItDown and markitdown-mcp READMEs and Anthropic's docs on Dec 11, 2026. Check them before you run anything.",
+        "This page is not affiliated with Microsoft or Anthropic.",
+        [
+          "Sources: ",
+          { text: "MarkItDown on GitHub", href: MARKITDOWN_REPO },
+          " · ",
+          { text: "markitdown-mcp", href: MARKITDOWN_MCP },
+          " · ",
+          { text: "markitdown-ocr", href: MARKITDOWN_OCR },
+          " · ",
+          { text: "MIT license", href: MARKITDOWN_LICENSE },
+          " · ",
+          { text: "Anthropic: PDF support", href: CLAUDE_PDF_DOCS },
+          " · ",
+          { text: "Claude Help: Upload files to Claude", href: CLAUDE_UPLOAD_HELP },
+          " · ",
+          { text: "Finding claude_desktop_config.json", href: MCP_DESKTOP_QUICKSTART },
+        ],
+      ],
+    },
+  },
   {
     number: 110,
     slug: "110-cli-anything",
