@@ -45,7 +45,7 @@ export const linksContent: Record<LinksMode, ModeContent> = {
     line: { before: "I build software with ", em: "AI", after: " and run it in a real business in Tokyo." },
     avatar: { src: "/links/ai-avatar.jpg", alt: "Shogo Kikuchi" },
     socials: [
-      { id: "ig_copilot", label: "Instagram @copilot_shogo", icon: "instagram", href: "https://www.instagram.com/copilot_shogo/" },
+      { id: "ig_copilot", label: "Instagram @shogo.kikuchi_", icon: "instagram", href: "https://www.instagram.com/shogo.kikuchi_/" },
       { id: "youtube_copilot", label: "YouTube @copilot_shogo", icon: "youtube", href: "https://www.youtube.com/@copilot_shogo" },
       { id: "x", label: "X @copilot_shogo", icon: "x", href: "https://x.com/copilot_shogo" },
       { id: "github", label: "GitHub", icon: "github", href: "https://github.com/Shogo-nfrealmusic" },

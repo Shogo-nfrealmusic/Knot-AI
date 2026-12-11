@@ -29,6 +29,6 @@ export const socialLinks = [
     label: "Upwork",
     href: "https://www.upwork.com/freelancers/~0136ae6e5036feafd2",
   },
-  { label: "Instagram", href: "https://www.instagram.com/imshogo.k/" },
+  { label: "Instagram", href: "https://www.instagram.com/shogo.kikuchi_/" },
   { label: "Email", href: `mailto:${site.email}` },
 ];
