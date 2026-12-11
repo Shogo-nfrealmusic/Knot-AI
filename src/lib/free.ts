@@ -743,8 +743,8 @@ const drops: FreeDrop[] = [
           title: "4. What the commands look like",
           text: ["From the Shotcut harness's own command map. You ask Claude in plain words; it runs these for you:"],
           code: [
-            { label: "Trim the first clip to 5 seconds", body: "cli-anything-shotcut timeline trim 0 0 --out 00:00:05" },
-            { label: "Fade it in", body: "cli-anything-shotcut filter add fadein-video --track 0 --clip 0" },
+            { label: "Trim the first clip to 5 seconds (track 0 is the background, so video starts at track 1)", body: "cli-anything-shotcut timeline trim 1 0 --out 00:00:05" },
+            { label: "Fade it in", body: "cli-anything-shotcut filter add fadein-video --track 1 --clip 0" },
             { label: "Export", body: "cli-anything-shotcut export render final.mp4" },
           ],
         },
