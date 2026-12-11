@@ -674,7 +674,105 @@ const SELLBIRD_README = "https://github.com/ethanplusai/sellbird#readme";
 const SELLBIRD_DELIVERABILITY = "https://github.com/ethanplusai/sellbird/blob/main/docs/deliverability.md";
 const SELLBIRD_LICENSE = "https://github.com/ethanplusai/sellbird/blob/main/LICENSE";
 
+// free/110: CLI-Anything (HKUDS, Apache-2.0). Everything below is from the repo's README and shotcut/agent-harness/SHOTCUT.md,
+// read on Dec 11, 2026 (GitHub API: 72,615 stars, created Mar 8, 2026, last push Nov 20, 2026; registry.json lists 79 CLIs).
+// I have not run it myself.
+const CLIANY_REPO = "https://github.com/HKUDS/CLI-Anything";
+const CLIANY_HUB = "https://hkuds.github.io/CLI-Anything/";
+const CLIANY_HARNESS = "https://github.com/HKUDS/CLI-Anything/blob/main/cli-anything-plugin/HARNESS.md";
+const CLIANY_SHOTCUT = "https://github.com/HKUDS/CLI-Anything/blob/main/shotcut/agent-harness/SHOTCUT.md";
+const CLIANY_LICENSE = "https://github.com/HKUDS/CLI-Anything/blob/main/LICENSE";
+
 const drops: FreeDrop[] = [
+  {
+    number: 110,
+    slug: "110-cli-anything",
+    title: "Set up CLI-Anything (give Claude Code an app with no integration)",
+    description:
+      "How to add CLI-Anything to Claude Code, build commands for an open-source app from its code or GitHub link, and install the ones that already exist. Written from the project's README, read on Dec 11, 2026.",
+    date: "2026-12-11",
+    keyword: "CLI",
+    kind: "Setup guide",
+    icon: "plug",
+    tools: [],
+    about: {
+      intro: [
+        "CLI-Anything is an open-source project by HKUDS (Apache-2.0). Its README: \"Make any software agent-ready for Pi, OpenClaw, nanobot, Cursor, Claude Code, etc.\" You give it an app's source code or GitHub link, and it builds a command-line tool (a \"CLI harness\") that Claude Code can run to do the work inside that app. Once it is built, it stays installed, so you can keep asking for more without building the connection again. Below: how to add it to Claude Code, how to build one, and how to install the ones that already exist. I have not run it myself yet.",
+      ],
+      chaptersLabel: "The setup",
+      chapters: [
+        {
+          title: "1. Add it to Claude Code",
+          text: ["CLI-Anything is a Claude Code plugin marketplace on GitHub. In Claude Code, run:"],
+          code: [
+            { label: "Add the marketplace", body: "/plugin marketplace add HKUDS/CLI-Anything" },
+            { label: "Install the plugin", body: "/plugin install cli-anything" },
+          ],
+          bullets: [
+            "You need Python 3.10 or newer.",
+            "On Windows, install Git for Windows (it includes bash) or use WSL, or some commands fail.",
+            "If you see \"Unknown skill: cli-anything\", run /reload-plugins, then check with /help cli-anything.",
+          ],
+        },
+        {
+          title: "2. Build commands for an app",
+          text: ["Point it at the app's source folder or its GitHub link:"],
+          code: [
+            { label: "/cli-anything <software-path-or-repo>", body: "/cli-anything https://github.com/mltframework/shotcut" },
+          ],
+          bullets: [
+            "Analyze: scans the source code and maps what the buttons do to the app's own functions.",
+            "Design and build: groups the commands (for Shotcut: project, media, timeline, filter, export).",
+            "Test and document, then publish: it installs as cli-anything-<app> on your PATH.",
+            "To add more later: /cli-anything:refine <path> \"<what to cover>\". There are also :test and :validate.",
+          ],
+        },
+        {
+          title: "3. Or install one that already exists",
+          text: [
+            "The project already includes harnesses such as Shotcut (video), Draw.io (diagrams) and LibreOffice (documents); its registry lists 79 CLIs. CLI-Hub installs them with one command:",
+          ],
+          code: [
+            { label: "Install the CLI-Hub package manager", body: "pip install cli-anything-hub" },
+            { label: "Browse and search", body: "cli-hub list" },
+            { label: "Install one", body: "cli-hub install <name>" },
+          ],
+          bullets: ["Some CLIs drive the real app, so install the app itself too (for example LibreOffice)."],
+        },
+        {
+          title: "4. What the commands look like",
+          text: ["From the Shotcut harness's own command map. You ask Claude in plain words; it runs these for you:"],
+          code: [
+            { label: "Trim the first clip to 5 seconds", body: "cli-anything-shotcut timeline trim 0 0 --out 00:00:05" },
+            { label: "Fade it in", body: "cli-anything-shotcut filter add fadein-video --track 0 --clip 0" },
+            { label: "Export", body: "cli-anything-shotcut export render final.mp4" },
+          ],
+        },
+        {
+          title: "5. Know the limits",
+          text: [
+            "From the README: building a harness needs a strong model; weaker or smaller models may produce incomplete CLIs that need fixing by hand. It works from source code, so apps that only ship compiled files give much weaker results.",
+          ],
+        },
+      ],
+      notes: [
+        "Everything here is from the CLI-Anything README and SHOTCUT.md on Dec 11, 2026. The project changes often, so check the README first.",
+        "This page is not affiliated with HKUDS.",
+        [
+          "Sources: ",
+          { text: "CLI-Anything on GitHub", href: CLIANY_REPO },
+          " · ",
+          { text: "CLI-Hub", href: CLIANY_HUB },
+          " · ",
+          { text: "HARNESS.md", href: CLIANY_HARNESS },
+          " · ",
+          { text: "Shotcut harness", href: CLIANY_SHOTCUT },
+          " · ",
+          { text: "Apache-2.0 license", href: CLIANY_LICENSE },
+        ],
+      ],
+    },
+  },
   {
     number: 108,
     slug: "108-craft-anything",
