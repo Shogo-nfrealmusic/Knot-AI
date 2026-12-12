@@ -702,7 +702,90 @@ const POSTIZ_QUICKSTART = "https://docs.postiz.com/quickstart";
 const POSTIZ_API = "https://docs.postiz.com/public-api";
 const POSTIZ_LICENSE = "https://github.com/gitroomhq/postiz-app/blob/main/LICENSE";
 
+// free/111: GPT-6.3 Astra. The original prompts are the text typed in OpenAI's launch video and its follow-up demo video
+// (Dec 11, 2026); the reef demo's screen says "SIMULATED SURVEY" and "Synthetic data". The rewrites are mine.
+const ASTRA_POST = "https://openai.com/index/introducing-gpt-6-3-astra/";
+
 const drops: FreeDrop[] = [
+  {
+    number: 111,
+    slug: "111-gpt63-astra",
+    title: "5 GPT-6.3 Astra demo prompts, rewritten for your own files",
+    description:
+      "Five prompts from OpenAI's GPT-6.3 Astra launch demos (Dec 11, 2026), rewritten so a business owner can paste them in with their own contracts, cost sheet, data or website.",
+    date: "2026-12-13",
+    keyword: "ASTRA",
+    kind: "5 prompts",
+    icon: "brain",
+    tools: [],
+    about: {
+      intro: [
+        "The originals come from OpenAI's launch demos for GPT-6.3 Astra on Dec 11, 2026 (",
+        { text: "OpenAI's announcement", href: ASTRA_POST },
+        "). In the demos they are about a made-up shipping company. Below, each one is rewritten so you can attach your own files. Copy a prompt, replace the parts in [brackets], and attach the file where it says [attach].",
+      ],
+      chaptersLabel: "The prompts",
+      chapters: [
+        {
+          title: "1. Find conflicting terms in your contracts",
+          code: [
+            {
+              label: "Paste this",
+              body: "Here are my contracts [attach]. List every term that conflicts between them, with the file name and clause.",
+            },
+            { label: "OpenAI's original demo prompt", body: "Find conflicting terms across all 3,000 supplier contracts." },
+          ],
+        },
+        {
+          title: "2. See what a price rise does to your margin",
+          code: [
+            {
+              label: "Paste this",
+              body: "Here's my cost sheet [attach]. If [my biggest cost] goes up 5%, what happens to my margin? Show the math.",
+            },
+            { label: "OpenAI's original demo prompt", body: "How would a 5% increase in fuel prices affect our margins?" },
+          ],
+        },
+        {
+          title: "3. Predict what will run late or short",
+          code: [
+            {
+              label: "Paste this",
+              body: "Here's my history data [attach]. What's likely to go late or run short next month, and why?",
+            },
+            { label: "OpenAI's original demo prompt", body: "Predict shipping delays using 10 years of historical data." },
+          ],
+        },
+        {
+          title: "4. Rebuild your website with a new look",
+          code: [
+            {
+              label: "Paste this",
+              body: "Here's my website [link]. Rebuild it with a completely new look, and keep every page and link.",
+            },
+            { label: "OpenAI's original demo prompt", body: "Rebuild our platform. Give us a completely new look." },
+          ],
+        },
+        {
+          title: "5. Turn a data file into an interactive dashboard",
+          code: [
+            {
+              label: "Paste this",
+              body: "Here's my data file [attach]. Help me visualize how [my key number] changed over time, as an interactive dashboard.",
+            },
+            { label: "OpenAI's original demo prompt", body: "Help me visualize the reef's health over time" },
+          ],
+          bullets: ["In OpenAI's reef demo, the screen labels the data as a simulated survey (synthetic data), not a real one."],
+        },
+      ],
+      notes: [
+        "The original prompts are quoted from OpenAI's demo videos for the Dec 11, 2026 launch. The rewritten versions are mine; they work in any AI chat that takes file uploads.",
+        "Before you upload contracts or financial files, remove anything you are not allowed to share.",
+        "This page is not affiliated with OpenAI.",
+        ["Source: ", { text: "OpenAI: Introducing GPT-6.3 Astra", href: ASTRA_POST }],
+      ],
+    },
+  },
   {
     number: 112,
     slug: "112-postiz",
