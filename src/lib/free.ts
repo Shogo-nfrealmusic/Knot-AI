@@ -694,7 +694,98 @@ const CLAUDE_PDF_DOCS = "https://platform.claude.com/docs/en/build-with-claude/p
 const CLAUDE_UPLOAD_HELP = "https://support.claude.com/en/articles/8241126";
 const MCP_DESKTOP_QUICKSTART = "https://modelcontextprotocol.io/quickstart/user#for-claude-desktop-users";
 
+// free/112: Postiz (gitroomhq, AGPL-3.0). Everything below is from the postiz-app and postiz-agent READMEs,
+// read on Dec 12, 2026 (GitHub API: 43,596 stars, last push Dec 11, 2026; npm postiz 2.0.29). I have not run it myself.
+const POSTIZ_REPO = "https://github.com/gitroomhq/postiz-app";
+const POSTIZ_AGENT = "https://github.com/gitroomhq/postiz-agent";
+const POSTIZ_QUICKSTART = "https://docs.postiz.com/quickstart";
+const POSTIZ_API = "https://docs.postiz.com/public-api";
+const POSTIZ_LICENSE = "https://github.com/gitroomhq/postiz-app/blob/main/LICENSE";
+
 const drops: FreeDrop[] = [
+  {
+    number: 112,
+    slug: "112-postiz",
+    title: "Set up Postiz (let Claude Code schedule your social posts)",
+    description:
+      "How to run the free, open-source Postiz scheduler, install its agent CLI, and let Claude Code draft and queue a week of posts. Written from the project's READMEs, read on Dec 12, 2026.",
+    date: "2026-12-12",
+    keyword: "REPO",
+    kind: "Setup guide",
+    icon: "plug",
+    tools: [],
+    about: {
+      intro: [
+        "Postiz is an open-source social media scheduler by gitroomhq (AGPL-3.0). One calendar for Instagram, TikTok, YouTube, LinkedIn, X, Threads, Bluesky and more, with analytics, AI for writing posts, a public API, and an agent CLI that Claude Code can drive. The self-hosted edition does not gate features. Below: the two ways to run it, how to connect Claude Code, and what to know before you start. I have not run it myself yet.",
+      ],
+      chaptersLabel: "The setup",
+      chapters: [
+        {
+          title: "1. Pick where Postiz runs",
+          text: [
+            "Postiz Cloud (postiz.com) is the managed version with a 7-day free trial. The open-source edition is free forever and runs on your own server: Docker, Coolify, Railway or any VPS, with Postgres, Redis and storage that you configure. Follow the official Quick Start for the self-hosted install.",
+          ],
+          bullets: [
+            "Self-hosted: you create your own developer app on each social platform and go through their approval. The README says Meta, YouTube and TikTok can take weeks.",
+            "Self-hosted AI features use your own OpenAI (or other provider) key. You pay the provider.",
+          ],
+        },
+        {
+          title: "2. Install the agent CLI",
+          text: ["The CLI is what Claude Code uses to create and schedule posts. It needs Node.js."],
+          code: [
+            { label: "Install", body: "npm install -g postiz" },
+            { label: "Sign in (opens your browser)", body: "postiz auth:login" },
+            { label: "Or use an API key (Postiz → Settings → Developers → Public API)", body: "export POSTIZ_API_KEY=your-api-key" },
+            { label: "Self-hosted only: point the CLI at your own server", body: "export POSTIZ_API_URL=https://your-postiz-server.com" },
+          ],
+        },
+        {
+          title: "3. Add Postiz to Claude Code",
+          text: ["In Claude Code, run:"],
+          code: [
+            { label: "Add the marketplace", body: "/plugin marketplace add gitroomhq/postiz-agent" },
+            { label: "Install the plugin", body: "/plugin install postiz@postiz-agent" },
+          ],
+          bullets: ["The plugin adds a postiz skill that drives the CLI, so install and sign in to the CLI first."],
+        },
+        {
+          title: "4. Ask for a week of posts",
+          text: [
+            "Connect your social accounts in the Postiz app once. Then ask Claude Code in plain words, for example: \"Draft next week's posts for my LinkedIn and X and schedule one per day at 9am.\" These are the commands it runs:",
+          ],
+          code: [
+            { label: "See your connected channels", body: "postiz integrations:list" },
+            { label: "Save a post as a draft", body: "postiz posts:create -c \"Content\" -s \"2026-12-15T09:00:00Z\" -t draft -i \"integration-id\"" },
+            { label: "Schedule it", body: "postiz posts:create -c \"Content\" -s \"2026-12-15T09:00:00Z\" -i \"integration-id\"" },
+            { label: "Check what is queued", body: "postiz posts:list" },
+          ],
+        },
+        {
+          title: "5. Automations",
+          text: [
+            "There is a public API, an official n8n custom node (n8n-nodes-postiz) and a Make.com integration, so you can trigger posts from other workflows too.",
+          ],
+        },
+      ],
+      notes: [
+        "Everything here is from the postiz-app and postiz-agent READMEs on Dec 12, 2026. The project changes often, so check the README first.",
+        "This page is not affiliated with Postiz or gitroomhq.",
+        [
+          "Sources: ",
+          { text: "postiz-app on GitHub", href: POSTIZ_REPO },
+          " · ",
+          { text: "postiz-agent (CLI and Claude Code plugin)", href: POSTIZ_AGENT },
+          " · ",
+          { text: "Quick Start", href: POSTIZ_QUICKSTART },
+          " · ",
+          { text: "Public API", href: POSTIZ_API },
+          " · ",
+          { text: "AGPL-3.0 license", href: POSTIZ_LICENSE },
+        ],
+      ],
+    },
+  },
   {
     number: 107,
     slug: "107-markitdown",
