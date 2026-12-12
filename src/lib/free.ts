@@ -764,7 +764,7 @@ const drops: FreeDrop[] = [
         {
           title: "5. Automations",
           text: [
-            "There is a public API, an official n8n custom node (n8n-nodes-postiz) and a Make.com integration, so you can trigger posts from other workflows too.",
+            "There is a public API, an n8n community node (n8n-nodes-postiz, published by Postiz's founder) and a Make.com integration, so you can trigger posts from other workflows too.",
           ],
         },
       ],
