@@ -714,7 +714,97 @@ const BILI_CLIENTS = "https://github.com/ranxianglei/billion-context/blob/master
 const BILI_LICENSE = "https://github.com/ranxianglei/billion-context/blob/master/LICENSE";
 const BILI_NPM = "https://www.npmjs.com/package/billion-context";
 
+// free/114: Graphify, RTK and Ponytail. Everything below is from their READMEs and Claude's pricing page,
+// read on Dec 14, 2026 (GitHub API: Graphify 160,492 stars, RTK 89,752, Ponytail 211,512). I have not run them myself.
+const GRAPHIFY_REPO = "https://github.com/Graphify-Labs/graphify";
+const RTK_REPO = "https://github.com/rtk-ai/rtk";
+const PONYTAIL_REPO = "https://github.com/DietrichGebert/ponytail";
+const PONYTAIL_BENCH = "https://deepusleepy.github.io/ponytail-benchmark/";
+const CLAUDE_PRICING = "https://claude.com/pricing";
+const CLAUDE_PLUGINS_DOCS = "https://code.claude.com/docs/en/discover-plugins";
+
 const drops: FreeDrop[] = [
+  {
+    number: 114,
+    slug: "114-claude-token-stack",
+    title: "Make your Claude plan last longer (Graphify, RTK and Ponytail)",
+    description:
+      "The install commands for three free GitHub tools that cut what Claude Code has to read and write: Graphify, RTK and Ponytail. Written from their READMEs, read on Dec 14, 2026.",
+    date: "2026-12-14",
+    keyword: "SAVE",
+    kind: "Setup guide",
+    icon: "cpu",
+    tools: [],
+    about: {
+      intro: [
+        "How fast you hit a Claude limit depends on the model you use, how long your chats are, and how large your files are (Claude's pricing page). These three free tools each cut a different part of that: Graphify gives Claude a map of your project, RTK shrinks the command output Claude reads, and Ponytail makes Claude write less code. Install them one at a time and check the result after each. I have not run them myself yet.",
+      ],
+      chaptersLabel: "The setup",
+      chapters: [
+        {
+          title: "1. Graphify: give Claude a map of your project",
+          text: [
+            "Graphify maps your project (code, docs, PDFs and more) into a knowledge graph that Claude can query instead of opening file after file. It needs Python 3.11.5 or newer and uv (or pipx).",
+          ],
+          code: [
+            { label: "Install (the package name has two y's)", body: "uv tool install graphifyy" },
+            { label: "Set it up for your coding assistant", body: "graphify install" },
+            { label: "Then, inside Claude Code, build the graph for this folder", body: "/graphify ." },
+          ],
+          bullets: [
+            "With pipx instead of uv: pipx install graphifyy.",
+            "The README says other graphify* packages on PyPI are not affiliated. Use graphifyy.",
+          ],
+        },
+        {
+          title: "2. RTK: shrink the command output Claude reads",
+          text: [
+            "RTK compresses test runs, diffs, logs and builds before Claude reads them. The README says up to 90% less command output, and also that a 90% cut in command output is not a 90% cut in cost.",
+          ],
+          code: [
+            { label: "Install (macOS / Linux with Homebrew)", body: "brew install rtk" },
+            { label: "Hook it into your agent, then restart the agent", body: "rtk init -g" },
+            { label: "See how much it saved", body: "rtk gain" },
+          ],
+          bullets: [
+            "Windows: winget install rtk-ai.rtk. Without Homebrew, use the install script linked in the README.",
+            "Another project named rtk exists on crates.io. Install from rtk-ai.",
+          ],
+        },
+        {
+          title: "3. Ponytail: make Claude write only the code the task needs",
+          text: ["Ponytail is a Claude Code plugin. In Claude Code, run these as two separate prompts:"],
+          code: [
+            { label: "Add the marketplace", body: "/plugin marketplace add DietrichGebert/ponytail" },
+            { label: "Install the plugin", body: "/plugin install ponytail@ponytail" },
+          ],
+          bullets: [
+            "Its creator measured 45% fewer tokens in their own test.",
+            "An independent benchmark found about 44% less code with tests still passing, but weaker handling of edge cases nobody asked for. If bad input matters, say so in your prompt.",
+            "The README says to install it only from DietrichGebert/ponytail on GitHub or @dietrichgebert/ponytail on npm.",
+          ],
+        },
+      ],
+      notes: [
+        "Everything here is from the READMEs and Claude's pricing page on Dec 14, 2026. These projects change often, so check each README first.",
+        "This page is not affiliated with Graphify Labs, RTK, Ponytail or Anthropic.",
+        [
+          "Sources: ",
+          { text: "Graphify on GitHub", href: GRAPHIFY_REPO },
+          " · ",
+          { text: "RTK on GitHub", href: RTK_REPO },
+          " · ",
+          { text: "Ponytail on GitHub", href: PONYTAIL_REPO },
+          " · ",
+          { text: "Ponytail benchmark", href: PONYTAIL_BENCH },
+          " · ",
+          { text: "Claude pricing", href: CLAUDE_PRICING },
+          " · ",
+          { text: "Claude Code plugins", href: CLAUDE_PLUGINS_DOCS },
+        ],
+      ],
+    },
+  },
   {
     number: 109,
     slug: "109-billion-context",
