@@ -706,7 +706,141 @@ const POSTIZ_LICENSE = "https://github.com/gitroomhq/postiz-app/blob/main/LICENS
 // (Dec 11, 2026); the reef demo's screen says "SIMULATED SURVEY" and "Synthetic data". The rewrites are mine.
 const ASTRA_POST = "https://openai.com/index/introducing-gpt-6-3-astra/";
 
+// free/109: billion-context (ranxianglei). Everything below is from the README, docs/clients.md and LICENSE,
+// read on Dec 13, 2026 (GitHub API: 9,331 stars, last push Dec 12, 2026). LICENSE is MIT plus an attribution term,
+// which is why GitHub reports NOASSERTION. I have not run it myself.
+const BILI_REPO = "https://github.com/ranxianglei/billion-context";
+const BILI_CLIENTS = "https://github.com/ranxianglei/billion-context/blob/master/docs/clients.md";
+const BILI_LICENSE = "https://github.com/ranxianglei/billion-context/blob/master/LICENSE";
+const BILI_NPM = "https://www.npmjs.com/package/billion-context";
+
 const drops: FreeDrop[] = [
+  {
+    number: 109,
+    slug: "109-billion-context",
+    title: "Set up billion-context (stop Claude Code's auto-compact from losing details)",
+    description:
+      "How to put billion-context between Claude Code and the API, so a long session is folded into small summaries Claude can open again, instead of one big auto-compact. Written from the project's README and docs, read on Dec 13, 2026.",
+    date: "2026-12-13",
+    keyword: "ROOM",
+    kind: "Setup guide",
+    icon: "cpu",
+    tools: [],
+    about: {
+      intro: [
+        "billion-context is an open-source proxy by ranxianglei that sits between your coding agent and the model API. When a Claude Code session gets long, the built-in auto-compact squashes the whole conversation into one summary, and details get lost. billion-context works differently: the model folds old ranges of the conversation into detailed summaries a little at a time, the exact original is kept, and Claude can open a range again or search it later. Below: how to install it, how to connect Claude Code, which tools work, and a prompt that does the setup for you. I have not run it myself yet. Repo: ",
+        { text: "github.com/ranxianglei/billion-context", href: BILI_REPO },
+      ],
+      chaptersLabel: "The setup",
+      chapters: [
+        {
+          title: "1. What it does",
+          text: ["The proxy gives the model four tools, and the model decides when to use them as the context grows:"],
+          bullets: [
+            "compress: fold a range of messages into a detailed summary.",
+            "decompress: bring a folded range back when the exact details are needed again.",
+            "search_context: keyword search over the summaries and the visible messages.",
+            "acp_status: how full the context is, and which ranges can still be folded.",
+            "The README says this is incremental, reversible and friendly to prompt caching, unlike a host's built-in summarizer.",
+          ],
+        },
+        {
+          title: "2. What the maker claims",
+          bullets: [
+            "From the maker's own paper: 174,327 model calls over 4.5 months on three machines, with zero context-window overflows on 204,800-token models.",
+            "From the README: month-long single sessions, a 100K window is enough, and about 5x fewer tokens.",
+            "These are the maker's numbers, not mine. The README also says a healthy session keeps a 96-99% prompt-cache hit rate.",
+          ],
+        },
+        {
+          title: "3. Install it (README)",
+          text: ["You need Node.js. On Linux or macOS, the README installs it with a user-level prefix (no sudo):"],
+          code: [
+            { label: "Install", body: "npm install -g billion-context --prefix=~/.local" },
+            { label: "Check it installed", body: "bili --version" },
+          ],
+          bullets: [
+            "This gives you the bili command in ~/.local/bin. If that folder is not on your PATH, add export PATH=\"$HOME/.local/bin:$PATH\" to ~/.zshrc or ~/.bashrc.",
+            "On nvm or Homebrew Node, or on Windows, the README says a plain npm install -g billion-context works.",
+            "The README says to avoid sudo. If you hit EACCES, reinstall with --prefix=~/.local.",
+          ],
+        },
+        {
+          title: "4. Connect Claude Code",
+          text: ["Pick one of these. They are the README's commands for Claude Code."],
+          code: [
+            { label: "A. Launcher: start Claude Code through the proxy, no config changed", body: "bili claude" },
+            { label: "B. Native: install once, then start claude as usual", body: "bili plugin install claude" },
+            { label: "Undo the native install", body: "bili plugin remove claude" },
+            {
+              label: "C. Or from inside Claude Code (same end state as B), then restart",
+              body: "/plugin marketplace add ranxianglei/billion-context\n/plugin install billion-context@billion-context\n/billion-context:bili-setup",
+            },
+          ],
+          bullets: [
+            "The native install writes a managed settings block, a SessionStart hook and an MCP entry for Claude Code, and turns off Claude Code's own auto-compact so the two don't both compress.",
+            "While Claude Code runs through bili, it treats the session as a third-party/API-key one. The README says Remote Control disappears from the command list. Run plain claude for sessions that need it.",
+            "In a session, /acp-cache prints a cache report with a link to a web page for that session.",
+          ],
+        },
+        {
+          title: "5. Which tools work (docs/clients.md)",
+          table: {
+            head: ["Tool", "Works?"],
+            rows: [
+              ["Claude Code in the terminal", "Yes: bili claude or bili plugin install claude"],
+              ["Claude Desktop app, Code tab", "No. It sets its own API URL and skips the proxy, and with the native install it also loses auto-compact. Use the terminal."],
+              ["Codex, OpenCode, pi, Kimi, Qwen Code, Copilot CLI, Amp, aider and more", "Yes, each has its own bili <client> launcher (see the README table)"],
+              ["Gemini CLI", "Only when you sign in with an API key (bili gemini). A personal Google (OAuth) login is not covered."],
+              ["Cursor, Windsurf and other VS Code IDEs using an HTTP proxy setting", "No compression: the traffic passes through as a blind tunnel"],
+              ["Cursor with your own OpenAI API key (Override Base URL)", "Yes, with the /bili/ URL prefix"],
+              ["Apps you sign into that hardcode their endpoint", "Usually no: the URL prefix does not apply"],
+              ["Browser-only web apps", "No: there is no local traffic to intercept"],
+            ],
+          },
+        },
+        {
+          title: "6. Any other tool with an API key: the URL prefix",
+          text: ["If your tool lets you edit its model base URL and uses an API key, start the proxy and put the proxy address in front of the URL:"],
+          code: [
+            { label: "Start the proxy", body: "bili" },
+            {
+              label: "Change the base URL (example from the README)",
+              body: "before:  https://api.openai.com/v1\nafter:   http://localhost:8787/bili/https://api.openai.com/v1",
+            },
+            { label: "Check the proxy answers", body: "curl -s http://localhost:8787/__bili/health" },
+          ],
+          bullets: ["The log is at ~/.local/state/billion-context/bili.log. After a few messages you should see compress events."],
+        },
+        {
+          title: "7. Let Claude Code set it up",
+          text: ["Paste this into Claude Code in your terminal:"],
+          code: [
+            {
+              label: "Paste this",
+              body: "Install billion-context (https://github.com/ranxianglei/billion-context) for my Claude Code. Read its README first and follow it exactly.\n1. Check that Node.js and npm are installed.\n2. Install it with: npm install -g billion-context --prefix=~/.local (if I use nvm or Homebrew Node, plain npm install -g billion-context is fine). Make sure ~/.local/bin is on my PATH. Don't use sudo.\n3. Run bili --version to confirm.\n4. Run bili plugin install claude, then tell me exactly what it changed in my Claude Code settings.\n5. Tell me to restart Claude Code in the terminal, and how to undo it (bili plugin remove claude).\nAsk me before changing anything else.",
+            },
+          ],
+        },
+      ],
+      notes: [
+        "Commands are from the billion-context README and docs/clients.md on Dec 13, 2026. The project changes often, so check the README before you run anything.",
+        "The proxy sees every request Claude Code sends to the model. It runs on your own machine.",
+        "License: MIT with an added attribution term. If you build it into a product people use, you must credit billion-context and link to the repo (see the LICENSE file).",
+        "This page is not affiliated with billion-context or Anthropic.",
+        [
+          "Sources: ",
+          { text: "billion-context on GitHub", href: BILI_REPO },
+          " · ",
+          { text: "docs/clients.md", href: BILI_CLIENTS },
+          " · ",
+          { text: "LICENSE", href: BILI_LICENSE },
+          " · ",
+          { text: "npm package", href: BILI_NPM },
+        ],
+      ],
+    },
+  },
   {
     number: 111,
     slug: "111-gpt63-astra",
