@@ -248,7 +248,7 @@ export type DropAbout = {
   why?: RichText;
 };
 
-export const INSTAGRAM_HANDLE = "copilot_shogo";
+export const INSTAGRAM_HANDLE = "shogo.kikuchi_"; // renamed from copilot_shogo on Dec 11, 2026
 export const INSTAGRAM_URL = `https://www.instagram.com/${INSTAGRAM_HANDLE}/`;
 
 /** One Kit form shared by every tool page: the email gets the Copilot OS Starter (Kit's incentive email holds the link). */
@@ -6885,7 +6885,7 @@ function Status() {
         {
           title: "Want to make your own?",
           text: [
-            "I'm putting the full method together (the prompts, the beat sheet and the source) and plan to sell it soon. Follow @copilot_shogo on Instagram to see when it's out.",
+            "I'm putting the full method together (the prompts, the beat sheet and the source) and plan to sell it soon. Follow @shogo.kikuchi_ on Instagram to see when it's out.",
           ],
         },
       ],
@@ -7248,7 +7248,7 @@ function Status() {
         {
           title: "Want to make your own?",
           text: [
-            "The full prompt, the beat sheet and the source are being packaged as a kit. DM \"KIT\" to @copilot_shogo on Instagram and you'll hear first when it's out.",
+            "The full prompt, the beat sheet and the source are being packaged as a kit. DM \"KIT\" to @shogo.kikuchi_ on Instagram and you'll hear first when it's out.",
           ],
         },
       ],

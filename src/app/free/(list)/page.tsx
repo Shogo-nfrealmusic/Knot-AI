@@ -9,7 +9,7 @@ import { twitterCard } from "@/lib/site";
 
 const title = "From the reels: tools, guides and kits | Shogo Kikuchi";
 const description =
-  "Every tool, guide and build kit from the @copilot_shogo reels in one place, grouped by reel.";
+  "Every tool, guide and build kit from the @shogo.kikuchi_ reels in one place, grouped by reel.";
 
 export const metadata: Metadata = {
   title,

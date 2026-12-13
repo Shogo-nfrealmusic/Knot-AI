@@ -11,7 +11,7 @@ export default async function Image() {
     kicker: "FREE",
     title: "From the reels:",
     rest: "tools, guides and kits.",
-    chips: [`${getDrops().length} drops`, "All free", "@copilot_shogo"],
+    chips: [`${getDrops().length} drops`, "All free", "@shogo.kikuchi_"],
     footer: "SHOGO.BUILD/FREE",
   });
 }
