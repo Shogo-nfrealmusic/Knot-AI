@@ -723,7 +723,73 @@ const PONYTAIL_BENCH = "https://deepusleepy.github.io/ponytail-benchmark/";
 const CLAUDE_PRICING = "https://claude.com/pricing";
 const CLAUDE_PLUGINS_DOCS = "https://code.claude.com/docs/en/discover-plugins";
 
+// free/116: Ruflo (ruvnet/ruflo, formerly Claude Flow). Everything below is from the README and docs/USERGUIDE.md,
+// read on Dec 14, 2026 and rechecked on Dec 15, 2026 (GitHub API: 84,382 stars, MIT, latest release v3.88.0). I have not run it myself.
+const RUFLO_REPO = "https://github.com/ruvnet/ruflo";
+const RUFLO_GUIDE = "https://github.com/ruvnet/ruflo/blob/main/docs/USERGUIDE.md";
+const RUFLO_RELEASES = "https://github.com/ruvnet/ruflo/releases";
+
 const drops: FreeDrop[] = [
+  {
+    number: 116,
+    slug: "116-ruflo-swarm",
+    title: "Run a swarm of AI agents inside Claude Code (Ruflo)",
+    description:
+      "How to install Ruflo, the free open-source tool that has queen agents run teams of specialized AI agents inside Claude Code. Written from its README and user guide, read on Dec 15, 2026.",
+    date: "2026-12-15",
+    keyword: "FLOW",
+    kind: "Setup guide",
+    icon: "robot",
+    tools: [],
+    about: {
+      intro: [
+        "Ruflo (it used to be called Claude Flow) adds a team of specialized AI agents to Claude Code. Queen agents plan and split the work, worker agents research, code, test and review, and they share one memory. It is MIT-licensed and free. The models it runs still use your own Claude Code plan. I have not run it myself yet, so start on a test project.",
+      ],
+      chaptersLabel: "The setup",
+      chapters: [
+        {
+          title: "1. Install it in your project",
+          text: ["Open a terminal in your project folder and run the command from the README:"],
+          code: [{ label: "Set Ruflo up in this folder", body: "npx ruflo@latest init" }],
+        },
+        {
+          title: "2. Give Claude Code a swarm task",
+          text: ["Open Claude Code in the same folder and ask for a swarm. This is the first task the README suggests:"],
+          code: [
+            {
+              label: "Prompt for Claude Code",
+              body: "Use a ruflo swarm to review this repo: find the riskiest module, write tests for it, and summarise what you changed.",
+            },
+          ],
+        },
+        {
+          title: "3. Or install only the Claude Code plugins",
+          text: ["If you only want the plugins, run these inside Claude Code (the README asks for Claude Code 2.1.287 or newer), one at a time:"],
+          code: [
+            { label: "Add the marketplace", body: "/plugin marketplace add ruvnet/ruflo" },
+            { label: "Install the core plugin", body: "/plugin install ruflo-core@ruflo" },
+            { label: "Optional: the console", body: "/plugin install ruflo-console@ruflo" },
+            { label: "Reload the plugins", body: "/reload-plugins" },
+            { label: "Open Ruflo", body: "/ruflo" },
+          ],
+        },
+      ],
+      notes: [
+        "The README says mods run with your account's permissions, so review their code before installing.",
+        "The 30–50% fewer tokens and the 250% longer Claude Code usage are numbers from Ruflo's own user guide, not a test I ran.",
+        "Everything here is from the README and user guide on Dec 15, 2026. Ruflo ships new versions almost daily, so check the README first.",
+        "This page is not affiliated with Ruflo or Anthropic.",
+        [
+          "Sources: ",
+          { text: "Ruflo on GitHub", href: RUFLO_REPO },
+          " · ",
+          { text: "User guide", href: RUFLO_GUIDE },
+          " · ",
+          { text: "Releases", href: RUFLO_RELEASES },
+        ],
+      ],
+    },
+  },
   {
     number: 114,
     slug: "114-claude-token-stack",
