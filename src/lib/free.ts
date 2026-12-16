@@ -729,6 +729,15 @@ const RUFLO_REPO = "https://github.com/ruvnet/ruflo";
 const RUFLO_GUIDE = "https://github.com/ruvnet/ruflo/blob/main/docs/USERGUIDE.md";
 const RUFLO_RELEASES = "https://github.com/ruvnet/ruflo/releases";
 
+// free/113: ScrapeGraphAI (ScrapeGraphAI/Scrapegraph-ai). Install steps, the config and the pipeline names are from the README,
+// read on Dec 17, 2026 (GitHub API: 33,155 stars, MIT, latest release v2.3.1 of Oct 6, 2026). The plan requirement and the
+// scheduling table are from code.claude.com (setup, scheduled tasks), read the same day. The prompts are mine. I have not run them myself.
+const SGAI_REPO = "https://github.com/ScrapeGraphAI/Scrapegraph-ai";
+const SGAI_PYPI = "https://pypi.org/project/scrapegraphai/";
+const OLLAMA_SITE = "https://ollama.com/";
+const CLAUDE_CODE_SETUP = "https://code.claude.com/docs/en/setup";
+const CLAUDE_CODE_SCHEDULE = "https://code.claude.com/docs/en/scheduled-tasks";
+
 // free/118: 17 video effects Claude Code can build in Remotion. Setup commands from remotion.dev (docs home, agent skills,
 // OffthreadVideo, license) and the rembg README, read on Dec 16, 2026. The prompts are mine.
 const REMOTION_DOCS = "https://www.remotion.dev/docs";
@@ -1060,6 +1069,101 @@ const drops: FreeDrop[] = [
           { text: "User guide", href: RUFLO_GUIDE },
           " · ",
           { text: "Releases", href: RUFLO_RELEASES },
+        ],
+      ],
+    },
+  },
+  {
+    number: 113,
+    slug: "113-scrapegraph-leads",
+    title: "Have Claude Code build you a fresh lead list every morning (ScrapeGraphAI)",
+    description:
+      "The full setup and the exact prompts to have Claude Code install ScrapeGraphAI, the free open-source scraper, and turn public business websites into a lead spreadsheet every morning. Written from its README, read on Dec 17, 2026.",
+    date: "2026-12-15",
+    keyword: "LEADS",
+    kind: "Setup guide",
+    icon: "browser",
+    tools: [],
+    about: {
+      intro: [
+        "ScrapeGraphAI is a free, MIT-licensed Python library: you tell it in plain English what to pull from a page, and an AI model does the extracting. Below is the setup from the video: Claude Code installs it, then runs it for the kind of business you are looking for and puts the results in a spreadsheet. The library and a local model cost nothing. Claude Code itself needs a paid plan (Pro, Max, Ultra, Team, Enterprise or Console). I have not run these prompts myself yet, so start with a small test.",
+      ],
+      chaptersLabel: "The setup",
+      chapters: [
+        {
+          title: "1. Get a free local model (optional, but it keeps the cost at $0)",
+          text: [
+            [
+              "ScrapeGraphAI needs an AI model to read the pages. To run one on your own computer for free, install ",
+              { text: "Ollama", href: OLLAMA_SITE },
+              " and download a model. The README's example uses llama3.2:",
+            ],
+          ],
+          code: [{ label: "Download the model the README uses", body: "ollama pull llama3.2" }],
+          bullets: [
+            "You can use OpenAI, Gemini, Groq or Azure instead (the README lists them). Those bill you per token.",
+          ],
+        },
+        {
+          title: "2. Have Claude Code install it",
+          text: [
+            "Open Claude Code in an empty folder and paste this. It asks for the same two commands the README gives (pip install scrapegraphai, then playwright install, which downloads the browser it uses to load pages), inside a virtual environment as the README recommends:",
+          ],
+          code: [
+            {
+              label: "Prompt for Claude Code",
+              body: "Install ScrapeGraphAI from https://github.com/ScrapeGraphAI/Scrapegraph-ai in this folder. Make a Python virtual environment first, then run pip install scrapegraphai and playwright install. Use my local Ollama model llama3.2 (no API keys). Turn off its anonymous telemetry with SCRAPEGRAPHAI_TELEMETRY_ENABLED=false. Then run the SmartScraperGraph example from the README once to check it works, and tell me what it printed.",
+            },
+          ],
+          bullets: [
+            "Do it yourself instead: python3 -m venv .venv, then pip install scrapegraphai, then playwright install.",
+          ],
+        },
+        {
+          title: "3. Tell it who you are looking for",
+          text: [
+            "This is the prompt from the video. Change the business type, the city and the fields to yours. It uses two of the README's pipelines: SearchGraph (search results) and SmartScraperMultiGraph (several pages with one prompt).",
+          ],
+          code: [
+            {
+              label: "Prompt for Claude Code",
+              body: "Using ScrapeGraphAI with my local Ollama model, find plumbing companies in Chicago. Use SearchGraph to find their websites, then SmartScraperMultiGraph to collect from each site: company name, website, city, and the public business email shown on the site. Only take emails the company publishes for business contact. Skip personal emails and anything behind a login. Save the results to leads.csv with one row per company, and skip companies already in the file.",
+            },
+          ],
+          bullets: [
+            "leads.csv opens in Google Sheets or Excel. Ask Claude to save it as a script (for example find_leads.py) so the next run is one command.",
+          ],
+        },
+        {
+          title: "4. Run it every morning",
+          text: [
+            [
+              "With a local model, the job has to run on your own computer, so use a Desktop scheduled task (your computer must be on) or cron. A cloud scheduled task cannot reach the Ollama on your machine (Claude Code docs: cloud tasks have no access to local files). /loop only runs while the session is open and stops after 30 days. ",
+              { text: "Scheduling options", href: CLAUDE_CODE_SCHEDULE },
+            ],
+          ],
+          code: [
+            {
+              label: "Prompt for a Desktop scheduled task (every weekday at 7:00)",
+              body: "Run find_leads.py in this folder. Add only companies that are not already in leads.csv, and tell me how many new rows were added.",
+            },
+          ],
+        },
+      ],
+      notes: [
+        "Collect public business information only, follow each site's terms, and follow the privacy and email laws where you and your leads are (for example GDPR and CAN-SPAM). The README says ScrapeGraphAI \"is meant to be used for data exploration and research purposes only.\"",
+        "There is also a paid cloud API with the same name (scrapegraphai.com). This page is about the free open-source library. The README says proxies and anti-bot handling are your responsibility with the library, so keep runs small.",
+        "Everything here is from the README and the Claude Code docs on Dec 17, 2026 (33,155 stars, latest release v2.3.1). Check the README first, because it can change.",
+        "This page is not affiliated with ScrapeGraphAI or Anthropic.",
+        [
+          "Sources: ",
+          { text: "ScrapeGraphAI on GitHub", href: SGAI_REPO },
+          " · ",
+          { text: "PyPI", href: SGAI_PYPI },
+          " · ",
+          { text: "Claude Code setup (plans)", href: CLAUDE_CODE_SETUP },
+          " · ",
+          { text: "Claude Code scheduled tasks", href: CLAUDE_CODE_SCHEDULE },
         ],
       ],
     },
