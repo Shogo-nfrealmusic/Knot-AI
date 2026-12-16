@@ -753,7 +753,7 @@ const drops: FreeDrop[] = [
     tools: [],
     about: {
       intro: [
-        "Remotion lets you write a video as React code, so Claude Code can build an effect from a plain-English prompt. Below are all 17 effects from the reel, in the same order: what happens on screen, then a prompt to paste into Claude Code. Six of them need a cutout of you (your clip with the background removed), which Remotion can't make by itself. Chapter B shows two ways to get one.",
+        "Remotion lets you write a video as React code, so Claude Code can build an effect from a plain-English prompt. Below are all 17 effects from the reel, in the same order: what happens on screen, then a prompt to paste into Claude Code. Seven of them need a cutout of you (your clip with the background removed), which Remotion can't make by itself. Chapter B shows two ways to get one.",
       ],
       chaptersLabel: "The list",
       chapters: [
@@ -761,7 +761,7 @@ const drops: FreeDrop[] = [
           title: "A. Before you start",
           text: [
             [
-              "You need Claude Code and a Remotion project. Remotion's docs say you need Node 16 or newer (or Bun 1.0.3+). Create the project with the command from ",
+              "You need Claude Code and a Remotion project. Remotion's docs say you need Node 16 or newer (or Bun 1.0.3+), and on a Mac, macOS 15 (Sequoia) or later. Create the project with the command from ",
               { text: "remotion.dev", href: REMOTION_DOCS },
               ", then open Claude Code in that folder. Adding ",
               { code: "--skills" },
@@ -775,16 +775,16 @@ const drops: FreeDrop[] = [
           ],
         },
         {
-          title: "B. Get a cutout of yourself (for Frame break, Green screen, Paper cut, Doodle boil, Cover story, Glass type)",
+          title: "B. Get a cutout of yourself (for Frame break, Green screen, Paper cut, Doodle boil, Vertigo, Cover story, Glass type)",
           text: [
-            "These six effects put things behind you, so they need the same take with the background removed, saved as a transparent video. Pick one way:",
+            "These seven effects put things behind you, so they need the same take with the background removed, saved as a transparent video. Pick one way:",
           ],
           bullets: [
             "Easiest: record in front of a green or plain, evenly lit wall, then key it out with ffmpeg (first command). Change 0x00b140 to your background's colour and raise 0.3 if green edges stay.",
             [
               "No green wall: remove the background frame by frame with ",
               { text: "rembg", href: REMBG_REPO },
-              " (free, MIT). Make empty folders called frames and cutout, run the three commands in order, and set -framerate to your clip's frame rate.",
+              " (free, MIT; its README asks for Python 3.12 or newer, below 3.15). Make empty folders called frames and cutout, run the three commands in order, and set -framerate to your clip's frame rate.",
             ],
             [
               "In Remotion, the cutout is played as a transparent video layer, for example ",
