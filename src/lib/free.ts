@@ -729,7 +729,281 @@ const RUFLO_REPO = "https://github.com/ruvnet/ruflo";
 const RUFLO_GUIDE = "https://github.com/ruvnet/ruflo/blob/main/docs/USERGUIDE.md";
 const RUFLO_RELEASES = "https://github.com/ruvnet/ruflo/releases";
 
+// free/118: 17 video effects Claude Code can build in Remotion. Setup commands from remotion.dev (docs home, agent skills,
+// OffthreadVideo, license) and the rembg README, read on Dec 16, 2026. The prompts are mine.
+const REMOTION_DOCS = "https://www.remotion.dev/docs";
+const REMOTION_SKILLS = "https://www.remotion.dev/docs/agents/skills";
+const REMOTION_OFFTHREAD = "https://www.remotion.dev/docs/offthreadvideo";
+const REMOTION_LICENSE = "https://www.remotion.dev/license";
+const REMBG_REPO = "https://github.com/danielgatis/rembg";
+
+const EFFECT_PROMPT = "Prompt for Claude Code";
+
 const drops: FreeDrop[] = [
+  {
+    number: 118,
+    slug: "118-claude-17-effects",
+    title: "17 video effects Claude Code can build for you (with a prompt for each)",
+    description:
+      "Seventeen video effects for a talking-head clip, each with a copy-paste prompt that has Claude Code build it in Remotion: Orbit, Couch wall, UI world, Frame break, Digital zoom, Phone mock-up, Checklist, Headline wall, Zoom-through cut, Chart grow, Pull-back reveal, Green screen, Paper cut, Doodle boil, Vertigo, Cover story and Glass type.",
+    date: "2026-12-16",
+    keyword: "LIST",
+    kind: "Prompt list",
+    icon: "wand",
+    tools: [],
+    about: {
+      intro: [
+        "Remotion lets you write a video as React code, so Claude Code can build an effect from a plain-English prompt. Below are all 17 effects from the reel, in the same order: what happens on screen, then a prompt to paste into Claude Code. Six of them need a cutout of you (your clip with the background removed), which Remotion can't make by itself. Chapter B shows two ways to get one.",
+      ],
+      chaptersLabel: "The list",
+      chapters: [
+        {
+          title: "A. Before you start",
+          text: [
+            [
+              "You need Claude Code and a Remotion project. Remotion's docs say you need Node 16 or newer (or Bun 1.0.3+). Create the project with the command from ",
+              { text: "remotion.dev", href: REMOTION_DOCS },
+              ", then open Claude Code in that folder. Adding ",
+              { code: "--skills" },
+              " also installs Remotion's agent skills, which teach Claude Code how Remotion works.",
+            ],
+            "Every prompt below assumes a 1080×1920 (9:16), 30 fps composition, your talking-head clip at public/clip.mp4 and, where needed, the cutout at public/cutout.webm. Paste one prompt at a time, check it in the Studio, and tell Claude Code what to change.",
+          ],
+          code: [
+            { label: "Create a Remotion project with the agent skills", body: "npx create-video@latest --skills" },
+            { label: "Open the Studio preview (inside the project)", body: "npm run dev" },
+          ],
+        },
+        {
+          title: "B. Get a cutout of yourself (for Frame break, Green screen, Paper cut, Doodle boil, Cover story, Glass type)",
+          text: [
+            "These six effects put things behind you, so they need the same take with the background removed, saved as a transparent video. Pick one way:",
+          ],
+          bullets: [
+            "Easiest: record in front of a green or plain, evenly lit wall, then key it out with ffmpeg (first command). Change 0x00b140 to your background's colour and raise 0.3 if green edges stay.",
+            [
+              "No green wall: remove the background frame by frame with ",
+              { text: "rembg", href: REMBG_REPO },
+              " (free, MIT). Make empty folders called frames and cutout, run the three commands in order, and set -framerate to your clip's frame rate.",
+            ],
+            [
+              "In Remotion, the cutout is played as a transparent video layer, for example ",
+              { code: "<OffthreadVideo transparent>" },
+              " (",
+              { text: "docs", href: REMOTION_OFFTHREAD },
+              "). Start it on the same frame as clip.mp4 so the two stay in sync.",
+            ],
+          ],
+          code: [
+            {
+              label: "Green or plain background: key it out",
+              body: 'ffmpeg -i green.mp4 -vf "colorkey=0x00b140:0.3:0.1,format=yuva420p" -c:v libvpx-vp9 -auto-alt-ref 0 -an public/cutout.webm',
+            },
+            { label: "Any background: install rembg", body: 'pip install "rembg[cpu,cli]"' },
+            { label: "Split the clip into frames", body: "ffmpeg -i public/clip.mp4 frames/%04d.png" },
+            {
+              label: "Remove the background, then join the frames into a transparent WebM",
+              body: "rembg p frames cutout\nffmpeg -framerate 30 -i cutout/%04d.png -c:v libvpx-vp9 -pix_fmt yuva420p -auto-alt-ref 0 public/cutout.webm",
+            },
+            {
+              label: "Or let Claude Code do it",
+              body: "Make a transparent cutout of public/clip.mp4 and save it as public/cutout.webm (VP9 with alpha, same frame rate and length as the clip). If the background is a solid green or plain colour, use ffmpeg's colorkey filter. Otherwise split the clip into PNG frames, remove the background with rembg (pip install \"rembg[cpu,cli]\", then rembg p), and join the frames back with libvpx-vp9 and yuva420p. Show me one frame over a checkerboard so I can check the edges.",
+            },
+          ],
+        },
+        {
+          title: "1. Orbit",
+          text: ["Your clip sits in a rounded card in the middle while two logos circle it on a dotted orbit, passing behind and in front of the card."],
+          code: [
+            {
+              label: EFFECT_PROMPT,
+              body: "Create a Remotion composition called Orbit (1080x1920, 30 fps, 4 seconds). Put public/clip.mp4 in a centred card, 720x1280, 48px rounded corners, soft shadow, on a dark gradient background. Around the card draw a dotted ellipse in SVG (900x420, stroke-dasharray 4 10, white at 40%), tilted -12 degrees. Place two 120px logos (public/logo-a.png and public/logo-b.png) on the ellipse, 180 degrees apart, making one full turn over the 4 seconds at a linear speed. When a logo is on the back half of the ellipse draw it behind the card, on the front half draw it in front (switch zIndex from the sine of its angle), and scale it between 0.8 and 1.0 for depth. The card enters from scale 0.85 with a spring (damping 14) over the first 15 frames.",
+            },
+          ],
+        },
+        {
+          title: "2. Couch wall",
+          text: ["The wall behind your card fills up with framed pictures, one after another, like a living-room gallery wall."],
+          code: [
+            {
+              label: EFFECT_PROMPT,
+              body: "Create a Remotion composition called CouchWall (1080x1920, 30 fps, 4 seconds). Background: a warm wall colour (#d9c7b0) with a subtle noise texture. In the centre, public/clip.mp4 in a 640x1138 card with 32px rounded corners. Behind the card, hang 8 picture frames (images public/frames/1.jpg to 8.jpg, 16px white mat, 10px dark wood border, small drop shadow) in a salon-style layout around the card's edges. Each frame drops in from 60px above with a spring (damping 12, stiffness 120), 5 frames after the previous one, and settles at a rotation between -3 and 3 degrees. Use a seeded random (Remotion's random()) so every render looks the same.",
+            },
+          ],
+        },
+        {
+          title: "3. UI world",
+          text: ["The clip shrinks into a chat app and lands as a message, with a file chip under it that gets a check mark (for example clip_001.mp4 ✓)."],
+          code: [
+            {
+              label: EFFECT_PROMPT,
+              body: "Create a Remotion composition called UIWorld (1080x1920, 30 fps, 5 seconds). Frames 0-20: public/clip.mp4 full screen. Frames 20-45: scale it down with Easing.bezier(0.16, 1, 0.3, 1) into a reply bubble of a chat app drawn in React: light grey background, a top bar titled 'Edit request', a user message 'Make this pop' on the right, and an assistant bubble on the left holding the video at 600px wide with 24px corners. The chat UI fades in and rises 40px while the clip shrinks. Under the video show a file chip 'clip_001.mp4' whose check mark draws in with stroke-dashoffset at frame 55 over 8 frames. Keep the video playing the whole time.",
+            },
+          ],
+        },
+        {
+          title: "4. Frame break",
+          text: ["You start inside a framed card, then the card drops and you break out over its top edge. Needs the cutout (chapter B)."],
+          code: [
+            {
+              label: EFFECT_PROMPT,
+              body: "Create a Remotion composition called FrameBreak (1080x1920, 30 fps, 4 seconds). It uses public/clip.mp4 and the same take with the background removed, public/cutout.webm (transparent). Layers, bottom to top: dark background; a white card frame 700x900 near the bottom with a 20px border; clip.mp4 clipped to the inside of the card (overflow hidden); cutout.webm as a transparent video layer, not clipped by the card, but masked with clip-path so only the part above the card's top edge shows. Start both videos on the same frame so they stay in sync. At frame 30 the card drops 80px and scales to 0.92 over 20 frames with a spring, so the person seems to climb out of the top. Add a soft 6px white glow around the cutout part.",
+            },
+          ],
+        },
+        {
+          title: "5. Digital zoom",
+          text: ["A camera viewfinder appears over the shot and it punches in to 2.0× on your face, with a 2.0× label."],
+          code: [
+            {
+              label: EFFECT_PROMPT,
+              body: "Create a Remotion composition called DigitalZoom (1080x1920, 30 fps, 3 seconds). public/clip.mp4 full screen. Overlay a viewfinder: four white corner brackets (60px long, 6px thick, 60px from the edges), a red REC dot top left that blinks every 15 frames, and a running timecode top right computed from the frame. At frame 30 zoom the clip from 1.0x to 2.0x over 12 frames with Easing.out(Easing.cubic), centred on a focus point passed as props (default x 50%, y 35%). During the zoom, a pill at the bottom centre counts from '1.0×' to '2.0×'.",
+            },
+          ],
+        },
+        {
+          title: "6. Phone mock-up",
+          text: ["The video lands inside a phone frame that swings in from the side in 3D."],
+          code: [
+            {
+              label: EFFECT_PROMPT,
+              body: "Create a Remotion composition called PhoneMockup (1080x1920, 30 fps, 4 seconds). Draw a generic phone frame in React (no brand logos): 560x1160, 80px corner radius, 18px black bezel, a pill-shaped camera cut-out at the top, a thin highlight along one side. Put public/clip.mp4 inside the screen with object-fit cover. Background: soft radial gradient. The phone enters from the right: translateX 600px to 0 and rotateY 35 to -8 degrees with perspective 1400px, over 24 frames with a spring (damping 15), then eases to rotateY 0 for the rest of the shot. Add a soft shadow under the phone that gets sharper as it lands.",
+            },
+          ],
+        },
+        {
+          title: "7. Checklist",
+          text: ["A frosted checklist appears above you, and each step gets ticked off as you talk."],
+          code: [
+            {
+              label: EFFECT_PROMPT,
+              body: "Create a Remotion composition called Checklist (1080x1920, 30 fps, 5 seconds). public/clip.mp4 full screen with a 25% dark gradient at the top. Above the head, a frosted card (backdrop-filter blur 20px, white at 18%, 28px corners) with three items from props, default ['Drop your clips', 'Pick a style', 'Hit render']. Each item slides in from the left (x -40 to 0, opacity 0 to 1, 10 frames, ease-out) at a start frame from props (default 0, 30, 60). 12 frames after an item appears, its checkbox fills green, the check mark draws with stroke-dashoffset over 8 frames, and the text drops to 50% opacity. I will set the start frames to match what I say.",
+            },
+          ],
+        },
+        {
+          title: "8. Headline wall",
+          text: ["Newspaper headline clippings slap onto the wall behind your card, one after another."],
+          code: [
+            {
+              label: EFFECT_PROMPT,
+              body: "Create a Remotion composition called HeadlineWall (1080x1920, 30 fps, 4 seconds). Background: off-white paper. In the centre, public/clip.mp4 in a 640x1138 card. Behind it, build 10 newspaper clippings from a headlines array in props: bold serif headline, two grey lines of placeholder body text, a torn bottom edge (clip-path polygon with a seeded jagged edge) and a rotation between -6 and 6 degrees. They land one every 4 frames: scale 1.3 to 1 and opacity 0 to 1 over 6 frames with a hard ease-out, and the card shakes 2px on each landing. Only use the headlines I pass in; the default ones must be obviously made up.",
+            },
+          ],
+        },
+        {
+          title: "9. Zoom-through cut",
+          text: ["The camera rushes into the shot with a blur and comes out the other side in the next clip."],
+          code: [
+            {
+              label: EFFECT_PROMPT,
+              body: "Create a Remotion composition called ZoomThrough (1080x1920, 30 fps, 2 seconds) with two clips, public/clip.mp4 and public/clip2.mp4, one after the other using <Series>. In the last 8 frames of the first clip, scale it from 1 to 3 with Easing.in(Easing.exp) and raise a blur from 0 to 24px. In the first 8 frames of the second clip, scale from 3 to 1 with Easing.out(Easing.exp) and lower the blur from 24px to 0. Add a 2-frame white flash (opacity 0 to 0.35 to 0) right at the cut.",
+            },
+          ],
+        },
+        {
+          title: "10. Chart grow",
+          text: ["A bar chart grows up from the bottom of the frame next to you, with the last number counting up."],
+          code: [
+            {
+              label: EFFECT_PROMPT,
+              body: "Create a Remotion composition called ChartGrow (1080x1920, 30 fps, 4 seconds). public/clip.mp4 full screen. In the bottom 40% of the frame, draw 5 bars from a values array in props (default [12, 25, 41, 68, 100]): 110px wide, 30px apart, rounded tops, gradient fill. Each bar grows from 0 with spring({ damping: 12, stiffness: 90 }), 4 frames after the previous one. The last bar's label counts up with interpolate and toLocaleString. Put a small caption 'Sample data' under the axis unless I pass in real numbers.",
+            },
+          ],
+        },
+        {
+          title: "11. Pull-back reveal",
+          text: ["The camera pulls back and shows you were inside a video editor all along, with a timeline under the shot."],
+          code: [
+            {
+              label: EFFECT_PROMPT,
+              body: "Create a Remotion composition called PullBack (1080x1920, 30 fps, 4 seconds). Frames 0-25: public/clip.mp4 full screen. Frames 25-55: scale it from 1 to 0.55 with Easing.inOut(Easing.cubic) into the preview window of an editor UI drawn in React: a dark (#1b1b1f) window, a toolbar on top, a media bin with 4 thumbnails, an inspector panel, and under the preview a timeline with three coloured tracks (video blue, audio green, text purple) and a playhead that moves with the frame. Fade the UI in while the clip shrinks, so it reads as the camera pulling back.",
+            },
+          ],
+        },
+        {
+          title: "12. Green screen",
+          text: ["The background behind you turns green-screen green, then a new scene wipes in behind you. Needs the cutout (chapter B)."],
+          code: [
+            {
+              label: EFFECT_PROMPT,
+              body: "Create a Remotion composition called GreenScreen (1080x1920, 30 fps, 4 seconds). It uses public/clip.mp4, the same take with the background removed as public/cutout.webm (transparent), and a new background image public/bg.jpg. Frames 0-20: the original clip. Frames 20-30: fade in a solid #00b140 layer between the clip and the cutout, so it looks like a green screen. Frames 30-42: wipe public/bg.jpg in from left to right behind the cutout (animate a clip-path inset from 100% to 0%) with Easing.inOut(Easing.quad). Soften the cutout's edge by about 1px so it sits in the new scene. Start both videos on the same frame.",
+            },
+          ],
+        },
+        {
+          title: "13. Paper cut",
+          text: ["You get a thick white cut-paper outline and stand on a paper background, moving like stop-motion. Needs the cutout (chapter B)."],
+          code: [
+            {
+              label: EFFECT_PROMPT,
+              body: "Create a Remotion composition called PaperCut (1080x1920, 30 fps, 4 seconds) using public/cutout.webm (my clip with the background removed) as a transparent video layer. Background: a kraft-paper texture (SVG feTurbulence over beige #e8dcc4) with two torn pastel paper shapes. Give the cutout a white sticker outline about 10px thick (stack drop-shadow filters in 8 directions) plus a flat shadow (drop-shadow 8px 12px 0 rgba(0,0,0,0.18)). For a stop-motion feel, change its rotation to a seeded random value between -1.5 and 1.5 degrees and hold each pose for 3 frames. It enters with a spring from scale 0 that overshoots slightly.",
+            },
+          ],
+        },
+        {
+          title: "14. Doodle boil",
+          text: ["Hand-drawn doodles (a crown, stars, hearts) appear around you and wobble like hand-drawn animation. Needs the cutout (chapter B)."],
+          code: [
+            {
+              label: EFFECT_PROMPT,
+              body: "Create a Remotion composition called DoodleBoil (1080x1920, 30 fps, 4 seconds) using public/clip.mp4 and the same take with the background removed, public/cutout.webm (transparent). Layers: clip, then doodles that go behind me (3 stars, 2 hearts, sparkle lines), then the cutout, then a crown on top of my head. Doodles are SVG paths with an 8px white stroke and round caps. Each one draws in with stroke-dashoffset over 10 frames, 3 frames after the previous one. Make them 'boil': every 4 frames switch between 3 versions of each path whose points are moved by seeded noise of up to 4px. Take the head position (x, y) from props so I can place the crown. Start both videos on the same frame.",
+            },
+          ],
+        },
+        {
+          title: "15. Vertigo",
+          text: ["A dolly zoom: you stay the same size while the space behind you stretches away, inside a box of perspective lines. Needs the cutout (chapter B)."],
+          code: [
+            {
+              label: EFFECT_PROMPT,
+              body: "Create a Remotion composition called Vertigo (1080x1920, 30 fps, 3 seconds) using public/clip.mp4 and public/cutout.webm (same take, background removed). Bottom layer: clip.mp4 darkened 40%, scaling from 1.4 to 1 over the shot. On top of it, a tunnel of perspective lines in SVG: 12 rectangles receding to a vanishing point at head height, joined at the corners, thin white lines at 30%. Over the 90 frames, push the rectangles outward (scale 1 to 2.2 with Easing.inOut(Easing.sin)) so the space seems to stretch. On top, the cutout stays exactly the same size and position. Start both videos on the same frame.",
+            },
+          ],
+        },
+        {
+          title: "16. Cover story",
+          text: ["You become a magazine cover: a big title behind your head, cover lines around you, and a headline like NO EDITOR NEEDED. Needs the cutout (chapter B)."],
+          code: [
+            {
+              label: EFFECT_PROMPT,
+              body: "Create a Remotion composition called CoverStory (1080x1920, 30 fps, 4 seconds) using public/clip.mp4 and public/cutout.webm (same take, background removed). Layers: clip.mp4 blurred 30px and darkened as the background; a masthead from props (default 'CREATOR') in a condensed serif, about 300px, red, across the top so my head covers part of it; the cutout; then cover lines on top: 'NO EDITOR NEEDED' bottom left in heavy white sans, three smaller lines with yellow underlines, an issue date and a barcode block bottom right. The masthead letters drop in one by one, 2 frames apart (y -80 to 0, spring). Cover lines slide in from the left between frames 30 and 60. Add light paper grain over everything. Start both videos on the same frame.",
+            },
+          ],
+        },
+        {
+          title: "17. Glass type",
+          text: ["Huge frosted-glass words glide across the frame behind you, blurring the scene through the letters. Needs the cutout (chapter B)."],
+          code: [
+            {
+              label: EFFECT_PROMPT,
+              body: "Create a Remotion composition called GlassType (1080x1920, 30 fps, 4 seconds) using public/clip.mp4 and public/cutout.webm (same take, background removed). Bottom: clip.mp4. Middle: a line of huge bold text from props (default 'MADE WITH CODE', about 360px) at chest height that looks like frosted glass: use an SVG <mask> with the text to show a copy of the clip blurred 24px and brightened 25%, plus a thin white inner edge at 40% and a soft highlight gradient. The text scrolls right to left at 12px per frame and loops. Top: the cutout, so the letters pass behind me. Start all videos on the same frame.",
+            },
+          ],
+        },
+      ],
+      notes: [
+        "These prompts are starting points. Claude Code may need a follow-up or two (timing, sizes, colours) to match your clip, so check each one in the Studio before you render.",
+        [
+          "Remotion is free for individuals and companies of up to three people; larger companies need a company license (",
+          { text: "Remotion license", href: REMOTION_LICENSE },
+          ").",
+        ],
+        "Only use logos, photos and footage you have the rights to.",
+        "Commands checked on remotion.dev and the rembg README on Dec 16, 2026. This page is not affiliated with Remotion, rembg or Anthropic.",
+        [
+          "Sources: ",
+          { text: "Remotion docs", href: REMOTION_DOCS },
+          " · ",
+          { text: "Remotion agent skills", href: REMOTION_SKILLS },
+          " · ",
+          { text: "OffthreadVideo", href: REMOTION_OFFTHREAD },
+          " · ",
+          { text: "rembg on GitHub", href: REMBG_REPO },
+        ],
+      ],
+    },
+  },
   {
     number: 116,
     slug: "116-ruflo-swarm",
