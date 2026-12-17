@@ -748,7 +748,152 @@ const REMBG_REPO = "https://github.com/danielgatis/rembg";
 
 const EFFECT_PROMPT = "Prompt for Claude Code";
 
+// free/119: five free GitHub repos. What each one is, its license and its first steps are from its README (MiniMind: README_en),
+// read on Dec 18, 2026. Stars from the GitHub API on Dec 18, 2026: OpenClaude 34,821, Invidious 26,401, OpenMAIC 47,730,
+// Academic Research Skills 61,031, MiniMind 77,321 (247,304 in all). I have not run them myself.
+const OPENCLAUDE_REPO = "https://github.com/Twigpine/openclaude";
+const INVIDIOUS_REPO = "https://github.com/iv-org/invidious";
+const INVIDIOUS_INSTANCES = "https://instances.invidious.io";
+const INVIDIOUS_INSTALL = "https://docs.invidious.io/installation/";
+const OPENMAIC_REPO = "https://github.com/THU-MAIC/OpenMAIC";
+const OPENMAIC_SITE = "https://open.maic.chat/";
+const ARS_REPO = "https://github.com/Imbad0202/academic-research-skills";
+const MINIMIND_REPO = "https://github.com/jingyaogong/minimind";
+const MINIMIND_README_EN = "https://github.com/jingyaogong/minimind/blob/master/README_en.md";
+const MINIMIND_DATASET = "https://www.modelscope.cn/datasets/gongjy/minimind_dataset/files";
+
 const drops: FreeDrop[] = [
+  {
+    number: 119,
+    slug: "119-five-free-repos",
+    title: "5 free GitHub repos and how to start each one",
+    description:
+      "OpenClaude, Invidious, OpenMAIC, Academic Research Skills and MiniMind: what each one does, the link, its stars and license, and the first commands from its README. Written from the five READMEs, read on Dec 18, 2026.",
+    date: "2026-12-18",
+    keyword: "TOOLS",
+    kind: "Setup guide",
+    icon: "cube",
+    tools: [],
+    about: {
+      intro: [
+        "Five free, open-source repos from the reel, with 247,304 GitHub stars between them on Dec 18, 2026. For each one: what it is, the link, its license, and how to start, with the first steps from its own README. Free to download does not always mean free to run or free for any use, so read the license line under each one. I have not run them myself.",
+      ],
+      chaptersLabel: "The five repos",
+      chapters: [
+        {
+          title: "1. OpenClaude: a coding-agent CLI that runs on many models",
+          text: [
+            [{ text: "Twigpine/openclaude", href: OPENCLAUDE_REPO }, " · 34,821 stars on Dec 18, 2026 · MIT for its contributors' changes (see below)"],
+            "Its README: \"an open-source coding-agent CLI for cloud and local model providers.\" It started from the Claude Code codebase and keeps one terminal workflow (prompts, tools, agents, MCP, slash commands) across OpenAI-compatible APIs, Gemini, GitHub Models, Codex, Ollama and other backends. For Ollama, the README says \"Local inference with no API key.\"",
+          ],
+          code: [
+            { label: "Install (needs Node.js 24.22.1 or newer)", body: "npm install -g @twigpine/openclaude@latest" },
+            { label: "Start it", body: "openclaude" },
+            { label: "Inside OpenClaude, set up your model provider (for example Ollama)", body: "/provider" },
+          ],
+          bullets: [
+            "If the install later reports ripgrep not found, install ripgrep and check that rg --version works in the same terminal (README).",
+            "License: \"MIT for OpenClaude contributors' modifications; the derived Claude Code remains Anthropic's.\" The README also says it \"is not affiliated with, endorsed by, or sponsored by Anthropic.\"",
+          ],
+        },
+        {
+          title: "2. Invidious: YouTube with no ads and no tracking",
+          text: [
+            [{ text: "iv-org/invidious", href: INVIDIOUS_REPO }, " · 26,401 stars on Dec 18, 2026 · AGPL-3.0"],
+            "An open-source alternative front-end to YouTube. Its feature list includes no ads, no tracking, no JavaScript required, subscriptions independent from Google, and an audio-only mode.",
+          ],
+          bullets: [
+            [
+              "Watch now, nothing to install: pick a public instance from ",
+              { text: "instances.invidious.io", href: INVIDIOUS_INSTANCES },
+              " and start watching (the README's quick start).",
+            ],
+            "Bring your subscriptions: it imports subscriptions from YouTube, NewPipe and FreeTube.",
+            ["Run your own server: follow the ", { text: "installation guide", href: INVIDIOUS_INSTALL }, "."],
+            "Public instances are run by third parties, and the README takes no responsibility for them, so pick one you trust.",
+          ],
+        },
+        {
+          title: "3. OpenMAIC: an AI classroom for any topic",
+          text: [
+            [{ text: "THU-MAIC/OpenMAIC", href: OPENMAIC_REPO }, " · 47,730 stars on Dec 18, 2026 · MIT"],
+            "From the THU-MAIC team at Tsinghua University. Its README: it \"turns any topic or document into a rich, interactive classroom experience\", taught by \"AI teachers and AI classmates who can speak, draw on a whiteboard, and engage in real-time discussions\" with you.",
+            "The code is free, but it needs an AI model to run: an API key for a model provider (the example config needs only OPENAI_API_KEY), or Lemonade, a local provider the README says needs no API key. To skip the setup, the README's hosted mode uses an access code from open.maic.chat.",
+          ],
+          code: [
+            { label: "Clone and install (needs Node.js 22.19+, pnpm 10+ and PostgreSQL 16)", body: "git clone https://github.com/THU-MAIC/OpenMAIC.git\ncd OpenMAIC\npnpm install" },
+            { label: "Copy the config, then put your API key in .env.local", body: "cp .env.example .env.local\ncp openmaic.example.yml openmaic.yml" },
+            { label: "Start a database in Docker, then uncomment the DATABASE_URL line in .env.local", body: "pnpm db:up" },
+            { label: "Run it and open http://localhost:3000", body: "pnpm dev" },
+          ],
+          bullets: [["Hosted version and live demo: ", { text: "open.maic.chat", href: OPENMAIC_SITE }]],
+        },
+        {
+          title: "4. Academic Research Skills: a research assistant inside Claude Code",
+          text: [
+            [{ text: "Imbad0202/academic-research-skills", href: ARS_REPO }, " · 61,031 stars on Dec 18, 2026 · CC BY-NC 4.0 (non-commercial use only)"],
+            "Its README: \"A comprehensive suite of Claude Code skills for academic research.\" It does the grunt work (\"hunting down references, formatting citations, verifying data, checking logical consistency\") and stops for your confirmation at every stage.",
+            "You need Claude Code (the README asks for a recent version). Run these inside Claude Code, one at a time:",
+          ],
+          code: [
+            { label: "Add the marketplace", body: "/plugin marketplace add Imbad0202/academic-research-skills" },
+            { label: "Install the plugin", body: "/plugin install academic-research-skills" },
+            { label: "Then plan your paper step by step", body: "/ars-plan" },
+          ],
+          bullets: [
+            "License: CC BY-NC 4.0, so it is free for non-commercial use only.",
+            "On claude.ai or Claude Desktop (paid plans), the README says to add the same repository under Customize → Plugins. Hooks and plugin agents do not run in plain chat there.",
+            "The README is clear about who is responsible: \"You remain the author, and you answer for every claim you submit.\"",
+          ],
+        },
+        {
+          title: "5. MiniMind: train a small language model from scratch",
+          text: [
+            [{ text: "jingyaogong/minimind", href: MINIMIND_REPO }, " · 77,321 stars on Dec 18, 2026 · Apache-2.0"],
+            [
+              "MiniMind trains a language model of about 64M parameters from scratch in plain PyTorch. Its ",
+              { text: "English README", href: MINIMIND_README_EN },
+              " estimates pretraining plus fine-tuning on the mini datasets at about 2.31 hours on one RTX 3090, for about 3 CNY of GPU rental (roughly $0.45). The \"2 hours\" in its headline is one epoch of the fine-tuning stage alone.",
+            ],
+          ],
+          code: [
+            {
+              label: "Get the code and install the requirements (the README's command)",
+              body: "git clone --depth 1 https://github.com/jingyaogong/minimind\ncd minimind && pip install -r requirements.txt -i https://mirrors.aliyun.com/pypi/simple",
+            },
+            { label: "Want to chat with the finished model first? Run it in Ollama", body: "ollama run jingyaogong/minimind-3" },
+            { label: "Train: pretraining, then fine-tuning", body: "cd trainer\npython train_pretrain.py\npython train_full_sft.py" },
+            { label: "Back in the minimind folder, talk to the model you trained (the README says the .pth files must be in ./out/)", body: "python eval_llm.py --weight full_sft" },
+          ],
+          bullets: [
+            [
+              "Before training, download pretrain_t2t_mini.jsonl and sft_t2t_mini.jsonl from the ",
+              { text: "dataset page", href: MINIMIND_DATASET },
+              " into the ./dataset folder.",
+            ],
+            "It is made for an NVIDIA GPU with CUDA. The README says you can use CPU or MPS (Apple) instead, but training speed and compatibility differ significantly.",
+          ],
+        },
+      ],
+      notes: [
+        "Free to download, with conditions: Academic Research Skills is CC BY-NC 4.0 (non-commercial only) and needs Claude Code; OpenMAIC is MIT but needs an API key or an access code to run; OpenClaude's Claude Code-derived parts remain Anthropic's.",
+        "Stars are from GitHub on Dec 18, 2026 and change every day. Commands are from each README on the same day. Check the README first, because they change.",
+        "This page is not affiliated with OpenClaude, Invidious, OpenMAIC, Academic Research Skills, MiniMind or Anthropic.",
+        [
+          "Sources: ",
+          { text: "OpenClaude", href: OPENCLAUDE_REPO },
+          " · ",
+          { text: "Invidious", href: INVIDIOUS_REPO },
+          " · ",
+          { text: "OpenMAIC", href: OPENMAIC_REPO },
+          " · ",
+          { text: "Academic Research Skills", href: ARS_REPO },
+          " · ",
+          { text: "MiniMind", href: MINIMIND_REPO },
+        ],
+      ],
+    },
+  },
   {
     number: 118,
     slug: "118-claude-17-effects",
